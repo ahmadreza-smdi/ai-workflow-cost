@@ -1,0 +1,17 @@
+Review time for AI replies
+Ahmadreza Samadi, 18 December 2026
+
+Open review-en.html, review-fa.html or review-ar.html locally with JavaScript enabled.
+The three pages of the PDF give a printable version. Calculations work offline.
+Following a source link opens the public website. A local text export contains your inputs.
+
+The examples use fictional figures. No company supplied measurements.
+Keep the task, approval rule and batch fixed. Retain any required checks.
+Prepared with AI assistance.
+
+Source and assumptions
+https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/main/examples/review-time
+
+The calculator code is distributed under the repository's MIT license in LICENSE.
+The embedded Sora and Vazirmatn fonts retain their own terms in OFL.txt.
+Ahmadreza Samadi retains the AS mark. No rights to use the mark are granted here.

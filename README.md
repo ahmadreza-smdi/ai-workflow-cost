@@ -6,6 +6,14 @@ An offline, dependency-free Python CLI by [Ahmadreza Samadi](https://a-samadi.co
 
 Count what the whole attempt costs, then divide by distinct results accepted under a stated criterion. Retries and failed attempts still cost money. This utility totals your ledger; it does not decide whether a result is correct.
 
+## How much time can a second review take?
+
+A team can send 80 of 100 AI replies. If another eight qualify after a second review, how long can that review take before the cost per usable reply rises? In this fictional example, **ten minutes across the whole batch**. With two dirhams of additional tool costs, the limit falls to six minutes.
+
+[Work through the calculation](examples/review-time/) · [فارسی](examples/review-time/fa.md) · [العربية](examples/review-time/ar.md) · [Printable guide](examples/review-time/Samadi-AI-review-time.pdf) · [Download the offline calculators](https://github.com/ahmadreza-smdi/ai-workflow-cost/raw/refs/heads/main/examples/AI-review-time.zip)
+
+The calculators test assumptions before an experiment. The ledger records what happened. Keep the acceptance rule fixed and retain required reviews.
+
 ## Try the fictional example
 
 Python 3.10 or newer; no install, account, API key or network connection required.
