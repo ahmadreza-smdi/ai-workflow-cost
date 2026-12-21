@@ -1,0 +1,46 @@
+{
+  "dataset": "BANKING77",
+  "authors": "Casanueva, Temčinas, Gerz, Henderson & Vulić (2020)",
+  "paper": "https://aclanthology.org/2020.nlp4convai-1.5/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Tokenized and classified. Only aggregate comparisons and derived sampling distributions included.",
+  "at": "2026-12-21T18:05:25+03:30",
+  "design": "39ff7075f3c0a390ce85eb006fc4960a5201868716e8c322fb5ad70395d8b341",
+  "items": [
+    {
+      "name": "LICENSE",
+      "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/LICENSE",
+      "blob": "2f244ac814036ecd9ba9f69782e89ce6b1dca9eb",
+      "sha256": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661",
+      "bytes": 18650
+    },
+    {
+      "name": "README.md",
+      "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/README.md",
+      "blob": "0e7582c34f022fbbfc113d53ba3bb35376ea60ee",
+      "sha256": "7b9ce9069931cc2de89dce8c7ffb53d07806cf413601ccf133b9af5227b3a373",
+      "bytes": 4735
+    },
+    {
+      "name": "categories.json",
+      "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/categories.json",
+      "blob": "cdd2a5c77a4079a455f8fb7e751d1ecee0e2a5a4",
+      "sha256": "53261da888122daf2d120d925458631d9619e15d82e56052e7a42e535ce32b63",
+      "bytes": 2036
+    },
+    {
+      "name": "test.csv",
+      "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/test.csv",
+      "blob": "799687a8367359432985b8b13d85a2baf73f92dd",
+      "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+      "bytes": 239961
+    },
+    {
+      "name": "train.csv",
+      "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/train.csv",
+      "blob": "98e2543cf482d0dca7bfb175ebe35d98efad95be",
+      "sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+      "bytes": 839073
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "samadi2026reviewaudit",
+    "type": "report",
+    "title": "Can you measure AI errors by reviewing the hardest cases?",
+    "author": [
+      {
+        "given": "Ahmadreza",
+        "family": "Samadi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          21
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/review-audit-v1.0.0/examples/audit",
+    "language": "en",
+    "note": "Review audit 1.0.0. Secondary analysis of BANKING77 by Casanueva et al. (2020)."
+  }
+]

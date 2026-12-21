@@ -6,6 +6,12 @@ An offline, dependency-free Python CLI by [Ahmadreza Samadi](https://a-samadi.co
 
 Count what the whole attempt costs, then divide by distinct results accepted under a stated criterion. Retries and failed attempts still cost money. This utility totals your ledger; it does not decide whether a result is correct.
 
+## Can you measure AI errors by reviewing the hardest cases?
+
+The 308 closest calls contained **206 mismatches (66.9%)**. Across all 3,080 English BANKING77 requests the same model disagreed with the reference labels **20.1%** of the time. [Compare the three review plans](https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/review-audit-v1.0.0/examples/audit) and see what changes when 62 checks go to a random sample.
+
+[Offline calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/review-audit-v1.0.0/Samadi-Review-Audit.html) · [Code, tables and tests](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/review-audit-v1.0.0/Samadi-Review-Audit.zip) · [فارسی](examples/audit/README.fa.md) · [العربية](examples/audit/README.ar.md)
+
 ## How reliable is an AI support agent after two successful tests?
 
 In one historical τ²-bench telecom example, **8 of 30 tasks that passed twice failed at least one of two further checks**. Retesting used 42 additional calls and withheld three tasks that passed both checks. The [full comparison](https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/v0.3.0/examples/retest) covers four configurations, the same 114 simulated tasks and every choice of screening runs.

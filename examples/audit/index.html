@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>What can your AI review tell you? · Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#102f39;background:#f6faf9;font:100%/1.6 "Helvetica Neue",Arial,sans-serif;--teal:#075c53;--rule:#afc7c6}
+:root[dir=rtl]{font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+body{margin:auto;max-width:70rem;padding:clamp(1rem,3vw,2.4rem);overflow-wrap:anywhere}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+header{border-block-end:1px solid var(--rule);padding-block-end:1rem}
+a{color:var(--teal);font-weight:700;text-decoration-thickness:1px;text-underline-offset:.25em}
+nav,.tabs{display:flex;flex-wrap:wrap;gap:.42rem}
+button,input{font:inherit;color:inherit;background:white;border:1px solid #527674;border-radius:.56rem;min-height:2.8rem}
+button{cursor:pointer;padding:.48rem .85rem;font-weight:600}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:hover{box-shadow:0 0 0 2px var(--teal)}
+:focus-visible{outline:3px solid #ac4500;outline-offset:4px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.95rem,4vw,3.35rem);letter-spacing:-.036em;line-height:1.12;max-width:24ch;margin:1.5rem 0 .75rem}
+h2{font-size:1.25rem}
+[dir=rtl] h1{letter-spacing:normal;line-height:1.55}
+.lead{max-width:67ch;font-size:1.09rem;color:#355561}
+.tabs{margin-block:1.4rem .8rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-block:1.3rem}
+section{min-width:0;background:white;border:1px solid var(--rule);padding:clamp(1rem,2.3vw,1.8rem);border-radius:1.05rem}
+section p, section label{display:block;margin-block-start:.7rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:.75rem}
+input[type=text]{width:100%;margin-block-start:.32rem;font-size:1.16rem;font-weight:650;padding:.55rem .7rem;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+[dir=rtl] input[type=text]{text-align:right}
+input[type=checkbox]{min-height:1.3rem;width:1.3rem;accent-color:var(--teal);vertical-align:middle;margin:0;margin-inline-end:.65rem}
+#out{color:white;background:#103b43;border-color:#103b43}
+#out strong{font-size:clamp(1.6rem,3.1vw,2.6rem);line-height:1.26;display:block;font-variant-numeric:tabular-nums;color:#abf4d9;margin-top:.17rem}
+#out p{margin-block-start:1rem}
+#out .line{border-block-start:1px solid #6c989b;padding-block-start:.9rem;margin-block-start:1rem}
+#example{color:#234953;background:#e0f3f5;border-inline-start:4px solid var(--teal);padding:.8rem 1rem}
+#err{color:#ffe3ab;font-weight:bold}
+#fine{max-width:80ch;color:#355561}
+footer{padding-block:1.1rem;border-block-start:1px solid var(--rule);margin-top:1.2rem}
+[hidden]{display:none}
+@media(max-width:46rem){.grid{grid-template-columns:1fr}h1{max-width:none}}
+@media(max-width:23rem){.pair{grid-template-columns:1fr}}
+@media print{body{padding:0}nav,.tabs{display:none}#out,#out strong,#err{color:#102f39;background:white}section{break-inside:avoid}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<header><a href="https://a-samadi.com/about.html" id="by">Ahmadreza Samadi</a>
+<nav aria-label="Language"><button type="button" lang="en">English</button><button type="button" lang="fa">فارسی</button><button type="button" lang="ar">العربية</button></nav>
+</header>
+<main>
+<h1 id="title">What can your AI review tell you?</h1>
+<p id="lead" class="lead"></p>
+<noscript>Enable JavaScript locally for calculations or use audit.py in the study kit.</noscript>
+<div class="tabs"><button id="hard"></button><button id="mix"></button><button id="random"></button><button id="own"></button></div>
+<p id="example"></p>
+<div class="grid">
+<section aria-labelledby="entry">
+<h2 id="entry"></h2>
+<label><span id="nn"></span><input id="n" type="text" inputmode="numeric" autocomplete="off"></label>
+<div class="pair">
+<label><span id="kk"></span><input id="k" type="text" inputmode="numeric" autocomplete="off"></label>
+<label><span id="tt"></span><input id="t" type="text" inputmode="numeric" autocomplete="off"></label>
+</div>
+<div class="pair">
+<label><span id="ss"></span><input id="s" type="text" inputmode="numeric" autocomplete="off"></label>
+<label><span id="xx"></span><input id="x" type="text" inputmode="numeric" autocomplete="off"></label>
+</div>
+<label><input id="ok" type="checkbox"><span id="confirm"></span></label>
+<p id="help"></p>
+</section>
+<section id="out" aria-labelledby="answers">
+<h2 id="answers"></h2>
+<div role="status" aria-atomic="true">
+<p id="err" hidden></p>
+<div id="totals">
+<p><span id="raw"></span><strong id="rate"></strong><span id="found"></span></p>
+<p class="line"><span id="pop"></span><strong id="estimate"></strong><span id="reason"></span></p>
+<p class="line"><span id="limits"></span><strong id="bounds"></strong><span id="why"></span></p>
+</div>
+</div>
+</section>
+</div>
+<p id="fine"></p>
+</main>
+<footer><a id="read" href="https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/review-audit-v1.0.0/examples/audit"></a>
+<a id="data" href="https://aclanthology.org/2020.nlp4convai-1.5/" lang="en">BANKING77 · Casanueva et al. (2020)</a>
+<a href="https://creativecommons.org/licenses/by/4.0/" lang="en">CC BY 4.0</a></footer>
+<script>
+"use strict";
+const copy={
+ en:{
+ title:"What can your AI review tell you?",lead:"A team checks 308 support requests. Its review queue can tell it where the model struggles. Can it also say how often the model is wrong?",
+ by:"Ahmadreza Samadi",lang:"Language",hard:"Priority only",mix:"Mixed review",random:"Random only",own:"My counts",entry:"Review counts",nn:"Total cases in the batch",kk:"Priority cases checked",tt:"Flags in priority cases",ss:"Other cases checked",xx:"Flags in other cases",
+ confirm:"After fixing the priority group, we drew the other cases uniformly at random from the entire remainder, without replacement.",
+ help:"Count each case once. Check every priority case and every sampled case against one rule. Use whole numbers up to one billion.",
+ answers:"What the counts support",raw:"Flag rate among reviewed cases",pop:"Estimated flag rate across the batch",limits:"Possible range across the batch",why:"The extremes assume none or all of the unchecked cases would be flagged. These are logical bounds, not a confidence interval.",
+ none:"Unknown",stop:"The unchecked cases could be different. Use a random sample from the remainder to estimate the full rate.",known:"Every case was checked. This is the observed rate.",
+ weight:"The other checks represent all remaining cases. A small sample can give a very imprecise estimate, even with zero flags.",
+ invalid:"Enter whole numbers. Check at least one case, stay within the batch size and keep flags within each group.",count:"{a} flags in {b} checks. {c} unchecked.",
+ hardText:"BANKING77 · The 308 smallest score gaps include 206 disagreements with published labels. Checking all 3,080 shows a 20.1% disagreement rate. The priority queue alone cannot recover it.",
+ mixText:"Illustration · 159 flags in 246 priority cases and 8 in 62 others. Assume a random draw for this calculation. Across possible draws, the middle 95% of estimates spans about 12.6% to 28.9%. The known batch rate is 20.1%.",
+ randomText:"Illustration · Assume all 308 checks were random. This fixed example has 64 flags. Across possible draws, the middle 95% of estimates spans about 15.9% to 24.4%. The known batch rate is 20.1%.",
+ ownText:"Enter totals only. Leave the sampling box clear if selection was by convenience or some sampled cases went unchecked.",
+ fine:"Examples compare a simple routing model with public English labels that can contain errors. The two example subsets are fixed for illustration. Calculations run locally. Only the links below and the author link open external pages.",
+ read:"Study and method ↗"
+ },
+ fa:{
+ title:"از بازبینی پاسخ‌های هوش مصنوعی چه می‌فهمیم؟",lead:"تیم پشتیبانی ۳۰۸ درخواست را بررسی می‌کند. صف بازبینی نشان می‌دهد مدل کجا بیشتر مشکل دارد. آیا از همین صف می‌شود نرخ خطا در کل درخواست‌ها را هم فهمید؟",
+ by:"احمدرضا صمدی",lang:"زبان",hard:"فقط اولویت‌دار",mix:"ترکیبی",random:"فقط تصادفی",own:"داده‌های من",entry:"تعداد درخواست‌ها",nn:"کل درخواست‌های این مجموعه",kk:"موارد اولویت‌دار بررسی‌شده",tt:"مغایرت در این گروه",ss:"سایر موارد بررسی‌شده",xx:"مغایرت در سایر موارد",
+ confirm:"پس از تعیین گروه اولویت‌دار، بقیهٔ نمونه را از بین تمام موارد باقی‌مانده به‌صورت تصادفی، با احتمال برابر و بدون جایگذاری انتخاب کردیم.",
+ help:"هر درخواست را یک بار بشمارید. همهٔ موارد اولویت‌دار و همهٔ موارد نمونه را با یک معیار بررسی کنید. عدد صحیح تا یک میلیارد وارد کنید.",
+ answers:"نتیجهٔ بازبینی",raw:"درصد مغایرت در موارد بررسی‌شده",pop:"برآورد درصد مغایرت در کل مجموعه",limits:"دامنهٔ ممکن برای کل مجموعه",why:"دو حد نشان می‌دهند اگر هیچ‌کدام یا همهٔ موارد بررسی‌نشده مغایرت داشته باشند، نرخ کل چقدر می‌شود. این دامنه معنای آماریِ فاصلهٔ اطمینان را ندارد.",
+ none:"نامشخص",stop:"موارد بررسی‌نشده ممکن است متفاوت باشند. برای برآورد نرخ کل، از بقیهٔ موارد نمونهٔ تصادفی بگیرید.",known:"همهٔ موارد بررسی شده‌اند. این نرخ مشاهده‌شده است.",
+ weight:"نرخ مغایرت نمونهٔ تصادفی را به کل گروه باقی‌مانده تعمیم می‌دهیم. حتی اگر هیچ مغایرتی پیدا نشود، نمونهٔ کوچک می‌تواند برآوردی بسیار نادقیق بدهد.",
+ invalid:"عدد صحیح وارد کنید. دست‌کم یک درخواست را بررسی کنید. تعداد بررسی‌ها نباید از کل موارد و تعداد مغایرت‌ها نباید از تعداد بررسی‌های هر گروه بیشتر باشد.",count:"{a} مغایرت در {b} بررسی. {c} مورد بررسی نشده است.",
+ hardText:"در داده‌های BANKING77 از بین ۳۰۸ مورد با کمترین فاصلهٔ دو امتیاز برتر، ۲۰۶ مورد با برچسب منتشرشده مغایرت داشت. بررسی هر ۳٬۰۸۰ مورد، نرخ ۲۰٫۱٪ را نشان داد. گروه اولویت‌دار به‌تنهایی برای برآورد این نرخ کافی نیست.",
+ mixText:"مثال محاسباتی با فرض نمونه‌گیری تصادفی از بقیهٔ موارد. در گروه اولویت‌دار ۱۵۹ مغایرت از ۲۴۶ مورد و در گروه دیگر ۸ مغایرت از ۶۲ مورد دیده می‌شود. صدک‌های ۲٫۵ و ۹۷٫۵ برآوردها حدود ۱۲٫۶٪ و ۲۸٫۹٪ است. نرخ کل ۲۰٫۱٪ است.",
+ randomText:"مثال محاسباتی با فرض انتخاب تصادفی هر ۳۰۸ مورد. در این نمونهٔ ثابت ۶۴ مغایرت داریم. صدک‌های ۲٫۵ و ۹۷٫۵ برآوردها حدود ۱۵٫۹٪ و ۲۴٫۴٪ است. نرخ کل ۲۰٫۱٪ است.",
+ ownText:"فقط تعداد را وارد کنید. اگر انتخاب بر اساس دسترسی بوده یا بخشی از نمونه بررسی نشده است، گزینهٔ نمونه‌گیری تصادفی را علامت نزنید.",
+ fine:"این مثال‌ها خروجی یک مدل سادهٔ دسته‌بندی را با برچسب‌های عمومیِ درخواست‌های انگلیسی مقایسه می‌کنند. این برچسب‌ها ممکن است خطا داشته باشند. دو نمونهٔ محاسباتی ثابت‌اند. محاسبات روی دستگاه شما انجام می‌شود. فقط پیوند نام نویسنده و پیوندهای زیر صفحات خارجی را باز می‌کنند.",
+ read:"مطالعه و روش کار ↗"
+ },
+ ar:{
+ title:"ماذا تكشف مراجعة قرارات الذكاء الاصطناعي؟",lead:"يراجع فريق الدعم ٣٠٨ طلبات. تكشف قائمة المراجعة الحالات التي يصعب على النموذج تصنيفها. فهل تبيّن أيضًا نسبة الأخطاء في جميع الطلبات؟",
+ by:"أحمدرضا صمدي",lang:"اللغة",hard:"الأولوية فقط",mix:"مراجعة مختلطة",random:"عينة عشوائية فقط",own:"أرقامي",entry:"أعداد الطلبات",nn:"إجمالي الطلبات في الدفعة",kk:"طلبات الأولوية التي روجعت",tt:"الاختلافات في هذه المجموعة",ss:"الطلبات الأخرى التي روجعت",xx:"الاختلافات في الطلبات الأخرى",
+ confirm:"بعد تحديد مجموعة الأولوية، سحبنا العينة الأخرى عشوائيًا من جميع الطلبات المتبقية باحتمالات متساوية ومن دون إرجاع.",
+ help:"احسب كل طلب مرة واحدة. راجع كل طلب في مجموعة الأولوية وفي العينة وفق معيار واحد. أدخل أعدادًا صحيحة حتى مليار.",
+ answers:"ماذا تقول الأرقام؟",raw:"نسبة الاختلاف بين الطلبات المراجعة",pop:"النسبة التقديرية للاختلاف في الدفعة كلها",limits:"النطاق الممكن للدفعة كلها",why:"يفترض الحد الأدنى عدم وجود اختلاف في أي طلب لم يُراجع، والحد الأعلى وجود اختلاف فيها جميعًا. لا يمثّل النطاق فترة ثقة إحصائية.",
+ none:"غير معروفة",stop:"قد تختلف الطلبات التي لم تُراجع. اسحب عينة عشوائية من الطلبات المتبقية لتقدير النسبة الإجمالية.",known:"شملت المراجعة كل الطلبات. هذه هي النسبة المرصودة.",
+ weight:"نطبّق نسبة الاختلاف في العينة العشوائية على كل الطلبات المتبقية. قد يكون التقدير غير دقيق مع عينة صغيرة حتى لو لم يظهر أي اختلاف.",
+ invalid:"أدخل أعدادًا صحيحة وراجع طلبًا واحدًا على الأقل. تأكد من أن عدد المراجعات لا يتجاوز حجم الدفعة وأن عدد الاختلافات لا يتجاوز عدد المراجعات في كل مجموعة.",count:"{a} اختلافًا في {b} مراجعة. بقي {c} من دون مراجعة.",
+ hardText:"في بيانات BANKING77 اختلف التصنيف عن الفئة المنشورة في ٢٠٦ من الطلبات الـ٣٠٨ ذات أصغر فارق بين أعلى درجتين. بفحص الطلبات الـ٣٬٠٨٠ كلها نجد النسبة ٢٠٫١٪. مجموعة الأولوية وحدها لا تكفي لتقديرها.",
+ mixText:"مثال حسابي يفترض اختيار عينة عشوائية من الباقي. ظهر ١٥٩ اختلافًا في ٢٤٦ طلبًا ذا أولوية و٨ اختلافات في ٦٢ طلبًا آخر. يقع المئينان ٢٫٥ و٩٧٫٥ للتقديرات عند نحو ١٢٫٦٪ و٢٨٫٩٪. النسبة الإجمالية ٢٠٫١٪.",
+ randomText:"مثال حسابي يفترض اختيار الطلبات الـ٣٠٨ عشوائيًا. تضم هذه العينة الثابتة ٦٤ اختلافًا. يقع المئينان ٢٫٥ و٩٧٫٥ للتقديرات عند نحو ١٥٫٩٪ و٢٤٫٤٪. النسبة الإجمالية ٢٠٫١٪.",
+ ownText:"أدخل الأعداد فقط. اترك خيار السحب العشوائي فارغًا إذا اخترت الطلبات لسهولة الوصول إليها أو لم تراجع العينة كاملة.",
+ fine:"تقارن الأمثلة تصنيفات نموذج بسيط بفئات منشورة لطلبات إنجليزية قد تتضمن تسمياتها أخطاء. ثبّتنا العينتين للتوضيح. تُجرى الحسابات على جهازك. يفتح رابط المؤلف والروابط أدناه صفحات خارجية عند الضغط عليها.",
+ read:"الدراسة والمنهج ↗"
+ }
+};
+const el=id=>document.getElementById(id);
+const ids=["n","k","t","s","x"];
+const sets={hard:[3080,308,206,0,0],mix:[3080,246,159,62,8],random:[3080,0,0,308,64],own:["","","","",""]};
+let lang=["fa","ar"].includes(location.hash.slice(1))?location.hash.slice(1):"en";
+let mode="hard";
+function number(v){
+ const text=v.trim().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16));
+ return /^[0-9]{1,10}$/.test(text)&&Number(text)<=1e9?Number(text):NaN;
+}
+function compute(n,k,t,s,x,confirmed){
+ if(![n,k,t,s,x].every(v=>Number.isInteger(v)&&v>=0&&v<=1e9)||k+s===0||k+s>n||t>k||x>s)return null;
+ const found=t+x, unseen=n-k-s, rate=found/(k+s);
+ const estimate=!unseen?found/n:s&&confirmed?(t+(n-k)*x/s)/n:null;
+ return {found,unseen,rate,estimate,lower:found/n,upper:(found+unseen)/n};
+}
+function render(){
+ const c=copy[lang],locale=lang==="ar"?"ar-EG":lang;
+ const pct=v=>new Intl.NumberFormat(locale,{style:"percent",maximumFractionDigits:2}).format(v);
+ const fmt=v=>new Intl.NumberFormat(locale).format(v);
+ const put=(id,t)=>{el(id).textContent=t};
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="en"?"ltr":"rtl";
+ document.title=c.title+" · "+c.by;
+ document.querySelector("nav").setAttribute("aria-label",c.lang);
+ for(const btn of document.querySelectorAll("nav button"))btn.setAttribute("aria-pressed",String(btn.lang===lang));
+ for(const key of Object.keys(sets))el(key).setAttribute("aria-pressed",String(mode===key));
+ for(const [key,value]of Object.entries(c))if(el(key))put(key,value);
+ put("example",c[mode+"Text"]);
+ el("read").href="https://github.com/ahmadreza-smdi/ai-workflow-cost/"+(lang==="en"?"tree":"blob")+"/review-audit-v1.0.0/examples/audit"+(lang==="en"?"":"/README."+lang+".md");
+ const [n,k,t,s,x]=ids.map(id=>number(el(id).value));
+ const r=compute(n,k,t,s,x,el("ok").checked);
+ el("totals").hidden=!r;
+ el("err").hidden=!!r;
+ if(!r){put("err",c.invalid);return}
+ put("err","");
+ put("rate",pct(r.rate));
+ put("found",c.count.replace("{a}",fmt(r.found)).replace("{b}",fmt(k+s)).replace("{c}",fmt(r.unseen)));
+ put("estimate",r.estimate===null?c.none:pct(r.estimate));
+ put("reason",!r.unseen?c.known:r.estimate===null?c.stop:c.weight);
+ put("bounds",pct(r.lower)+" – "+pct(r.upper));
+}
+function select(key){
+ mode=key;
+ ids.forEach((id,i)=>{el(id).value=sets[key][i]});
+ el("ok").checked=key==="mix"||key==="random";
+ render();
+ if(key==="own")el("n").focus();
+}
+for(const btn of document.querySelectorAll("nav button"))btn.onclick=()=>{lang=btn.lang;render()};
+for(const key of Object.keys(sets))el(key).onclick=()=>select(key);
+for(const id of ids)el(id).oninput=()=>{
+ if(mode!=="own")el("ok").checked=false;
+ mode="own";render();
+};
+el("ok").onchange=()=>{mode="own";render()};
+select("hard");
+</script>
+</body>
+</html>

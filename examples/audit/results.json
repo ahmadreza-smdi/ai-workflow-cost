@@ -1,0 +1,106 @@
+{
+  "train": 10003,
+  "labels": 77,
+  "n": 3080,
+  "mismatches": 619,
+  "rate": 0.20097402597402597,
+  "budget": 308,
+  "diagnostics": {
+    "vocabulary": 2341,
+    "score_ties_at_top": 0,
+    "no_known_tokens": 0,
+    "same_tokens_in_train": 25,
+    "train_overlap_with_other_label": 0,
+    "repeated_test_rows_after_first": 4,
+    "test_sequences_with_multiple_labels": 1,
+    "train_sequences_with_multiple_labels": 1
+  },
+  "comparisons": [
+    {
+      "priority": 0,
+      "priority_flags": 0,
+      "random_reviews": 308,
+      "expected_found": 61.9,
+      "expected_missed": 557.1,
+      "expected_reviewed_rate": 0.200974025974,
+      "found_q025": 49,
+      "found_q975": 75,
+      "mean_estimate": 0.200974025974,
+      "estimate_sd": 0.021665405661,
+      "estimate_q025": 0.159090909091,
+      "estimate_q975": 0.243506493506
+    },
+    {
+      "priority": 246,
+      "priority_flags": 159,
+      "random_reviews": 62,
+      "expected_found": 169.063514467184,
+      "expected_missed": 449.936485532816,
+      "expected_reviewed_rate": 0.548907514504,
+      "found_q025": 164,
+      "found_q975": 175,
+      "mean_estimate": 0.200974025974,
+      "estimate_sd": 0.042623198597,
+      "estimate_q025": 0.125827398408,
+      "estimate_q975": 0.289076246334
+    },
+    {
+      "priority": 308,
+      "priority_flags": 206,
+      "random_reviews": 0,
+      "expected_found": 206.0,
+      "expected_missed": 413.0,
+      "expected_reviewed_rate": 0.668831168831,
+      "found_q025": 206,
+      "found_q975": 206,
+      "mean_estimate": null,
+      "estimate_sd": null,
+      "estimate_q025": null,
+      "estimate_q975": null
+    }
+  ],
+  "illustrations": [
+    {
+      "priority": 0,
+      "priority_flags": 0,
+      "other": 308,
+      "other_flags": 64,
+      "reviewed": 308,
+      "found": 64,
+      "unseen": 2772,
+      "reviewed_rate": 0.2077922077922078,
+      "lower": 0.02077922077922078,
+      "upper": 0.9207792207792208,
+      "estimated_rate": 0.2077922077922078,
+      "basis": "simple_random_remainder"
+    },
+    {
+      "priority": 246,
+      "priority_flags": 159,
+      "other": 62,
+      "other_flags": 8,
+      "reviewed": 308,
+      "found": 167,
+      "unseen": 2772,
+      "reviewed_rate": 0.5422077922077922,
+      "lower": 0.05422077922077922,
+      "upper": 0.9542207792207792,
+      "estimated_rate": 0.17034981147884376,
+      "basis": "simple_random_remainder"
+    },
+    {
+      "priority": 308,
+      "priority_flags": 206,
+      "other": 0,
+      "other_flags": 0,
+      "reviewed": 308,
+      "found": 206,
+      "unseen": 2772,
+      "reviewed_rate": 0.6688311688311688,
+      "lower": 0.06688311688311688,
+      "upper": 0.9668831168831169,
+      "estimated_rate": null,
+      "basis": "bounds_only"
+    }
+  ]
+}

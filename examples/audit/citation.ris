@@ -1,0 +1,14 @@
+TY  - RPRT
+AU  - Samadi, Ahmadreza
+TI  - Can you measure AI errors by reviewing the hardest cases?
+T2  - Review audit
+PB  - GitHub
+PY  - 2026
+DA  - 2026/12/21
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/review-audit-v1.0.0/examples/audit
+LA  - en
+KW  - AI evaluation
+KW  - Stratified sampling
+KW  - Customer support
+N1  - Review audit 1.0.0. Secondary analysis of BANKING77 by Casanueva et al. (2020).
+ER  -
