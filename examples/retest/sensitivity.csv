@@ -1,0 +1,5 @@
+agent,step_limit_runs,excluded_tasks,retained_tasks,cleared_b,flagged_b,flagged_pct_b
+claude-3-7-sonnet-20250219,1,1,113,506,158,31.23
+gpt-4.1-2025-04-14,3,3,111,354,90,25.42
+gpt-4.1-mini-2025-04-14,32,26,88,386,146,37.82
+o4-mini-2025-04-16,0,0,114,450,90,20.00

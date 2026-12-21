@@ -1,0 +1,13 @@
+TY  - RPRT
+AU  - Samadi, Ahmadreza
+TI  - What does a second test buy for an AI support agent?
+T2  - AI workflow cost ledger
+PY  - 2026
+DA  - 2026/12/21
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/main/examples/retest
+LA  - en
+KW  - AI evaluation
+KW  - Customer support
+KW  - Retesting
+N1  - Secondary analysis of the June 2025 telecom simulations by Barres et al. (arXiv 2506.07982). Include the Git commit used.
+ER  -

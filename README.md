@@ -6,6 +6,12 @@ An offline, dependency-free Python CLI by [Ahmadreza Samadi](https://a-samadi.co
 
 Count what the whole attempt costs, then divide by distinct results accepted under a stated criterion. Retries and failed attempts still cost money. This utility totals your ledger; it does not decide whether a result is correct.
 
+## How reliable is an AI support agent after two successful tests?
+
+In one historical τ²-bench telecom example, **8 of 30 tasks that passed twice failed at least one of two further checks**. Retesting used 42 additional calls and withheld three tasks that passed both checks. The [full comparison](examples/retest/) covers four configurations, the same 114 simulated tasks and every choice of screening runs.
+
+[Download the offline calculator](https://raw.githubusercontent.com/ahmadreza-smdi/ai-workflow-cost/main/examples/retest/Samadi-Retest.zip) · [See the calculations](examples/retest/METHOD.md) · [فارسی](examples/retest/fa.md) · [العربية](examples/retest/ar.md)
+
 ## Two AI workflows accept 80 invoices each. Are they the same 80?
 
 For the same 100 invoices, two workflows can each spend $50, accept 80 and cost **$0.625 per accepted result**. Yet they can disagree on **as many as 40 invoices**. Before switching, ask which invoices pass only your current process and what a delay on those would cost.

@@ -1,0 +1,5 @@
+agent,tasks,pass_0,pass_1,pass_2,pass_3,pass_4,cleared_a,flagged_a,flagged_pct_a,cleared_b,flagged_b,flagged_pct_b,defined_splits,min_pct_b,max_pct_b,extra_tests,flags_removed,withheld_both_pass,tests_per_flag_removed
+claude-3-7-sonnet-20250219,114,34,17,10,24,29,675,255,37.78,512,164,32.03,12,21.62,39.58,675,91,72,7.42
+gpt-4.1-2025-04-14,114,57,14,9,12,22,468,168,35.90,354,90,25.42,12,21.43,31.25,468,78,36,6.00
+gpt-4.1-mini-2025-04-14,114,36,18,18,22,20,600,294,49.00,408,168,41.18,12,39.39,42.86,600,126,66,4.76
+o4-mini-2025-04-16,114,46,15,12,11,30,576,183,31.77,450,90,20.00,12,14.29,26.83,576,93,33,6.19

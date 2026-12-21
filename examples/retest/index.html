@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What does a second test buy? · Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#102f3a;font:100%/1.53 Sora,"Helvetica Neue",Arial,sans-serif;background:#eef7fe}
+body{margin:0;background:linear-gradient(125deg,#e1f7f1,#eef7fe 58%,#f3f9ff);min-height:100vh}
+main,footer{max-width:70rem;padding:1.75rem clamp(1rem,4vw,3rem);margin:auto}
+header{margin-bottom:1.45rem}
+header>p:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:.88rem;color:#005a56;font-weight:700}
+a{color:#005a56;text-underline-offset:.2em}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,4.4vw,3.55rem);line-height:1.09;letter-spacing:-.043em;margin:.55em 0 .28em;max-width:22em;text-wrap:balance}
+h2{font-size:1.22rem;line-height:1.25;letter-spacing:-.02em}
+header p:last-child{max-width:49rem;font-size:1.06rem}
+.grid{display:grid;grid-template-columns: minmax(0, .94fr) minmax(0,1.22fr);gap:1.2rem}
+section,details{padding:clamp(1rem,2.4vw,1.8rem);border-radius:1.4rem;background:white;border:1px solid #ccdfe3;overflow-wrap:anywhere;min-width:0}
+label,legend{font-weight:700;font-size:.95rem}
+fieldset{container-type:inline-size;border:0;padding:0;min-width:0;margin:1.3rem 0 0}
+legend{padding:0}
+select,input,button{background:white;color:inherit;font:inherit;border:1px solid #577785;padding:.52rem;border-radius:.55rem;width:100%;margin-top:.3rem;min-height:2.8rem}
+input{font-variant-numeric:tabular-nums;text-align:center;padding:.3rem .1rem}
+input[aria-invalid=true]{border:2px solid #922f18}
+option{color:#102f3a}button{background:#103d49;color:white;font-weight:650;cursor:pointer;border:none;margin-top:1.2rem}
+button:hover{background:#005a56}
+:focus-visible{outline:3px solid #953709;outline-offset:3px}
+#counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(4rem,1fr));gap:.5rem;text-align:center;margin-top:.7rem}
+.hint,footer,details p{font-size:.91rem;color:#395967}.hint{margin-top:.5rem}
+#alert{color:#922f18;font-weight:700}
+#alert:not(:empty){margin-top:.7rem}
+.result{font-variant-numeric:tabular-nums}
+#caption{font-size:.9rem;font-weight:700;color:#006658;margin-bottom:.3rem}
+.track{background:#dce7ed;border-radius:1rem;height:.94rem;overflow:hidden;margin:.28rem 0 .2rem}
+.track span{background:#395967;display:block;height:100%}
+#barB{background:#087267}
+.key{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .75rem;margin-top:.7rem}
+strong{font-size:1.48rem;letter-spacing:-.03em}
+.value{font-size:.9rem;color:#395967}
+#budget{background:#e2f5ef;border-radius:.8rem;margin-top:1.1rem;padding:.85rem 1rem}
+#budget b{display:block;color:#005a56;font-size:1.1rem;margin-bottom:.25rem}
+details{margin-top:1.2rem;padding-block:1.1rem}details p{max-width:53rem;margin-top:.8rem}
+summary{cursor:pointer;font-weight:700}
+footer{padding-top:0}footer p{max-width:56rem;margin-top:.65rem}
+[hidden]{display:none!important}
+@media(max-width:50rem){.grid{grid-template-columns:minmax(0,1fr)}main{max-width:40rem;padding-top:1rem}footer{max-width:40rem}}
+@container (max-width:22rem){#counts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:13rem){#counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body,html{background:white}.grid{display:block}section{break-inside:avoid}button{display:none}main,footer{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p><a href="https://a-samadi.com/about.html">Ahmadreza Samadi</a><span>AI workflow cost ledger</span></p>
+<h1>What does a second test buy?</h1>
+<p>Take four runs of each support task. Use one or two to screen each task and reserve two for checking. How many tasks pass the screen but fail at least one check?</p>
+</header>
+<noscript>Enable JavaScript locally for the calculator. The study also includes the results in CSV and Markdown.</noscript>
+<div class="grid">
+<section aria-label="Screening inputs">
+<label for="source">Load an example</label>
+<select id="source">
+<option>GPT-4.1</option><option>Claude 3.7 Sonnet</option><option>GPT-4.1 mini</option><option>o4-mini</option><option>Six fictional tasks</option><option>My counts</option>
+</select>
+<p class="hint" id="origin"></p>
+<fieldset aria-describedby="help">
+<legend>Tasks by number of passes</legend>
+<p class="hint" id="help">Count each task once. The labels show passes out of four. Edit the counts to try your own results.</p>
+<div id="counts">
+<label>0 / 4<input id="n0" inputmode="numeric" value="57"></label>
+<label>1 / 4<input id="n1" inputmode="numeric" value="14"></label>
+<label>2 / 4<input id="n2" inputmode="numeric" value="9"></label>
+<label>3 / 4<input id="n3" inputmode="numeric" value="12"></label>
+<label>4 / 4<input id="n4" inputmode="numeric" value="22"></label>
+</div>
+</fieldset>
+<p id="alert" role="alert"></p>
+<button type="button" id="reset">Restore GPT-4.1 example</button>
+<p class="hint">Results update as you type. All calculations run on this device. No uploads or analytics.</p>
+</section>
+<section class="result" aria-label="Screening results" aria-live="polite" aria-atomic="true">
+<p id="caption"></p>
+<h2>Share of cleared cases with a failed check</h2>
+<div id="figures" hidden>
+<div class="key"><b>Require one pass</b><strong id="rateA"></strong></div>
+<div class="track" aria-hidden="true"><span id="barA"></span></div>
+<p class="value" id="a"></p>
+<div class="key"><b>Require two passes</b><strong id="rateB"></strong></div>
+<div class="track" aria-hidden="true"><span id="barB"></span></div>
+<p class="value" id="b"></p>
+<div id="budget"><b id="price"></b><span id="trade"></span></div>
+<p class="hint">Each task appears in 12 choices of the two screening runs. The totals count repeated decisions about the same tasks.</p>
+</div>
+</section>
+</div>
+<details>
+<summary>How to read the counts and compare costs</summary>
+<p>Try every ordered choice of a first and second run. Clear a task after its first pass under the first rule. The second rule gives each first-pass task one more test and clears only double passes. Both rules use the same two leftover runs to flag a task if either fails.</p>
+<p>The bars divide flags by clearances after summing the counts. Divide extra screening calls by flags removed to get the cost in test calls. A removed flag means a task failed the extra screen and at least one check. It says nothing about actual incidents prevented.</p>
+<p>Example for GPT-4.1 using only runs 0 and 1 to screen. Of 42 first passes, 17 failed a check. Retesting all 42 left 30 double passes, of which eight failed a check. The retest also withheld three tasks that passed both checks. The panel combines all 12 choices.</p>
+<p>No cleared cases means no rate. If the second test removes no flags, cost per flag removed is undefined. Retain any required reviews.</p>
+</details>
+</main>
+<footer>
+<p>Historical simulations from <a href="https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final">Sierra Research’s τ²-bench archive</a>, June 2025. These outcomes cannot predict customer incidents or rank current products.</p>
+<p><a href="https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/main/examples/retest">Method, data and code</a> · Analysis by Ahmadreza Samadi, 21 December 2026. Prepared with AI assistance.</p>
+</footer>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const fill = (id, value) => {get(id).textContent = value;};
+const presets = [[57,14,9,12,22],[34,17,10,24,29],[36,18,18,22,20],[46,15,12,11,30],[1,1,1,2,1]];
+const source = get("source");
+const fields = [0,1,2,3,4].map(i=>get("n"+i));
+const num = n=>n.toLocaleString("en-US");
+function rate(letter, numerator, denominator) {
+    const value = denominator ? 100*numerator/denominator : 0;
+    get("bar"+letter).style.width = value+"%";
+    fill("rate"+letter, denominator ? value.toFixed(2)+"%" : "Undefined");
+    fill(letter.toLowerCase(), denominator ? num(numerator)+" flagged out of "+num(denominator)+" cleared" : "No clearances under this rule.");
+}
+function refresh() {
+    const i = source.selectedIndex;
+    fill("origin",i<4 ? "τ²-bench · Simulated telecom support, June 2025." :
+        i===4 ? "A fictional example from sample.csv." : "Custom inputs. Only enter counts, with no case details.");
+    const values = fields.map(f=>{
+        const ok = /^(0|[1-9]\d{0,5})$/.test(f.value.trim());
+        f.setAttribute("aria-invalid",String(!ok));
+        return ok ? Number(f.value) : NaN;
+    });
+    const total = values.reduce((a,b)=>a+b,0);
+    get("figures").hidden = !total;
+    fill("alert",Number.isNaN(total) ? "Use a whole number from 0 to 999999 in each box, with no leading zeros." :
+        total ? "" : "Enter at least one task.");
+    fill("caption",total ? num(total)+(total===1?" task":" tasks")+" · 12 screening choices" : "Waiting for valid counts");
+    if (!total) return;
+    const [,one,two,three,four] = values;
+    const tests = 3*(one+2*two+3*three+4*four);
+    const flaggedB = 2*two+6*three;
+    const removed = 3*one+4*two;
+    rate("A",flaggedB+removed,tests);
+    rate("B",flaggedB,flaggedB+12*four);
+    fill("price",removed ? (tests/removed).toFixed(2)+" extra tests per flag removed" : "No flags removed");
+    fill("trade",num(tests)+" extra tests removed "+num(removed)+" flags. The second rule also withheld "+
+         num(3*three)+" cases that passed both checks.");
+}
+function loadExample(i){
+    source.selectedIndex=i;
+    fields.forEach((f,j)=>{f.value=i===5?"0":presets[i][j];});
+    refresh();
+}
+source.addEventListener("change",()=>loadExample(source.selectedIndex));
+fields.forEach(f=>f.addEventListener("input",()=>{source.selectedIndex=5;refresh();}));
+get("reset").addEventListener("click",()=>loadExample(0));
+loadExample(0);
+</script>
+</body>
+</html>
