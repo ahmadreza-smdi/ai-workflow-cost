@@ -10,6 +10,8 @@ Count what the whole attempt costs, then divide by distinct results accepted und
 
 In one historical τ²-bench telecom example, **8 of 30 tasks that passed twice failed at least one of two further checks**. Retesting used 42 additional calls and withheld three tasks that passed both checks. The [full comparison](https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/v0.3.0/examples/retest) covers four configurations, the same 114 simulated tasks and every choice of screening runs.
 
+Try the retest calculator in your browser. The counts stay on your device. [English](https://a-samadi.com/tools/ai-support-retest/) · [فارسی](https://a-samadi.com/fa/tools/ai-support-retest/) · [العربية](https://a-samadi.com/ar/tools/ai-support-retest/)
+
 [Download the offline calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.3.0/Samadi-Retest.zip) · [See the calculations](examples/retest/METHOD.md) · [فارسی](examples/retest/fa.md) · [العربية](examples/retest/ar.md)
 
 ## Two AI workflows accept 80 invoices each. Are they the same 80?
