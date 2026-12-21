@@ -1,0 +1,27 @@
+[
+  {
+    "id": "samadi2026retest",
+    "type": "report",
+    "title": "What does a second test buy for an AI support agent?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          21
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "version": "0.3.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/v0.3.0/examples/retest",
+    "language": "en",
+    "note": "AI workflow cost ledger, version 0.3.0. Secondary analysis of simulated telecom calls from Barres et al. (arXiv 2506.07982)."
+  }
+]

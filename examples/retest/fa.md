@@ -16,7 +16,7 @@
 
 ## روش استفاده
 
-[فایل فشردهٔ ماشین‌حساب](https://raw.githubusercontent.com/ahmadreza-smdi/ai-workflow-cost/main/examples/retest/Samadi-Retest.zip) را دریافت و از حالت فشرده خارج کنید. فایل `index.html` را در مرورگر باز کنید. رابط کاربری انگلیسی است و محاسبه روی دستگاه شما انجام می‌شود.
+[فایل فشردهٔ ماشین‌حساب](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.3.0/Samadi-Retest.zip) را دریافت و از حالت فشرده خارج کنید. فایل `index.html` را در مرورگر باز کنید. رابط کاربری انگلیسی است و محاسبه روی دستگاه شما انجام می‌شود.
 
 هر کار را با شرایط و معیار ثابت چهار بار امتحان کنید. در پنج کادر، از چپ به راست، تعداد کارهایی را وارد کنید که به ترتیب صفر، یک، دو، سه یا چهار بار قبول شده‌اند. هر کار را فقط یک بار بشمارید. نتیجهٔ ثبت‌نشده را مردودی حساب نکنید.
 
@@ -25,3 +25,5 @@
 [گزارش انگلیسی](README.md) · [جدول نتایج](results.csv) · [داده‌های اصلی شبیه‌سازی](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final) · [روش محاسبه](METHOD.md)
 
 این تحلیل با کمک هوش مصنوعی تهیه شده و بازبینی مستقل نشده است.
+
+مشخصات ارجاع به این تحلیل · [RIS](citation.ris) · [BibTeX](citation.bib) · [CSL JSON](citation.csl.json)

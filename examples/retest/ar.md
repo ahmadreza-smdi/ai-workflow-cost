@@ -16,7 +16,7 @@
 
 ## استخدام الحاسبة
 
-نزّل [ملف الحاسبة المضغوط](https://raw.githubusercontent.com/ahmadreza-smdi/ai-workflow-cost/main/examples/retest/Samadi-Retest.zip) وفك الضغط ثم افتح `index.html` في المتصفح. الواجهة بالإنجليزية وتُجرى الحسابات على جهازك دون رفع البيانات.
+نزّل [ملف الحاسبة المضغوط](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.3.0/Samadi-Retest.zip) وفك الضغط ثم افتح `index.html` في المتصفح. الواجهة بالإنجليزية وتُجرى الحسابات على جهازك دون رفع البيانات.
 
 اختبر كل مهمة أربع مرات بالإعدادات ومعيار القبول نفسيهما. أدخل في الحقول الخمسة، من اليسار إلى اليمين، عدد المهام التي لم تنجح قط، ثم التي نجحت مرة واحدة، ثم مرتين، ثم ثلاث مرات، ثم أربع مرات. احسب كل مهمة مرة واحدة فقط. إذا غابت نتيجة إحدى المحاولات فاستكمل البيانات قبل الحساب.
 
@@ -25,3 +25,5 @@
 [الدراسة بالإنجليزية](README.md) · [النتائج](results.csv) · [بيانات المحاكاة الأصلية](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final) · [طريقة الحساب](METHOD.md)
 
 أُعدّ التحليل بمساعدة الذكاء الاصطناعي ولم يخضع لمراجعة مستقلة.
+
+بيانات الاستشهاد بهذا التحليل · [RIS](citation.ris) · [BibTeX](citation.bib) · [CSL JSON](citation.csl.json)

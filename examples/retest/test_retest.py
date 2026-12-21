@@ -90,5 +90,54 @@ class ReplayTests(unittest.TestCase):
             self.assertEqual((min(rates), max(rates)), (float(row["min_pct_b"]), float(row["max_pct_b"])))
 
 
+class CitationTests(unittest.TestCase):
+    def test_credit_and_pinned_urls(self):
+        import json
+        import re
+        folder = Path(__file__).parent
+        title = "What does a second test buy for an AI support agent?"
+        fixed = "https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/v0.3.0/examples/retest"
+        ris = (folder / "citation.ris").read_text(encoding="utf-8").splitlines()
+        self.assertEqual((ris[0], ris[-1]), ("TY  - RPRT", "ER  -"))
+        for field in ("AU  - Samadi, Ahmadreza", "TI  - " + title, "PY  - 2026",
+                      "UR  - " + fixed, "DA  - 2026/12/21"):
+            self.assertEqual(ris.count(field), 1)
+        bib = (folder / "citation.bib").read_text(encoding="utf-8")
+        self.assertEqual(bib.count("{"), bib.count("}"))
+        self.assertIn("author = {Samadi, Ahmadreza}", bib)
+        self.assertIn("title = {" + title + "}", bib.replace("{AI}", "AI"))
+        self.assertIn("url = {" + fixed + "}", bib)
+        self.assertIn("year = {2026}", bib)
+        entry, = json.loads((folder / "citation.csl.json").read_text(encoding="utf-8"))
+        self.assertEqual(entry["URL"], fixed)
+        self.assertEqual(entry["title"], title)
+        self.assertEqual(entry["version"], "0.3.0")
+        self.assertEqual(entry["issued"]["date-parts"], [[2026, 12, 21]])
+        self.assertEqual(entry["author"], [{"given": "Ahmadreza", "family": "Samadi"}])
+        self.assertIn("@techreport{" + entry["id"] + ",", bib)
+        for text in (bib, "\n".join(ris), entry["note"]):
+            self.assertIn("0.3.0", text)
+            self.assertIn("2506.07982", text)
+        for filename in ("README.md", "fa.md", "ar.md"):
+            doc = (folder / filename).read_text(encoding="utf-8")
+            for ext in ("ris", "bib", "csl.json"):
+                self.assertIn("](citation." + ext + ")", doc)
+            self.assertIn("/releases/download/v0.3.0/Samadi-Retest.zip", doc)
+
+    def test_kit_matches_files(self):
+        import build
+        import zipfile
+        data = build.package()
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(len(archive.namelist()), 18)
+            for name in build.FILES:
+                self.assertEqual(archive.read("Samadi-Retest/" + name),
+                                 (rt.HERE / name).read_text(encoding="utf-8").encode("utf-8"))
+        bundled = rt.HERE / "Samadi-Retest.zip"
+        if bundled.is_file():
+            self.assertEqual(bundled.read_bytes(), data)
+
+
 if __name__ == "__main__":
     unittest.main()

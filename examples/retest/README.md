@@ -2,7 +2,7 @@
 
 **[Ahmadreza Samadi](https://a-samadi.com/about.html) · 21 December 2026**
 
-[Download the offline calculator](https://raw.githubusercontent.com/ahmadreza-smdi/ai-workflow-cost/main/examples/retest/Samadi-Retest.zip) · [فارسی](fa.md) · [العربية](ar.md) · [Results](results.csv) · [Method](METHOD.md)
+[Download the offline calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.3.0/Samadi-Retest.zip) · [فارسی](fa.md) · [العربية](ar.md) · [Results](results.csv) · [Method](METHOD.md)
 
 A supplier demonstrates the same support task twice. The agent succeeds both times. How much confidence should a buyer take from that?
 
@@ -42,7 +42,7 @@ One configuration had 32 runs that reached their step limit. The [additional che
 
 ## Try it with your own counts
 
-1. [Download the ZIP](https://raw.githubusercontent.com/ahmadreza-smdi/ai-workflow-cost/main/examples/retest/Samadi-Retest.zip), extract it and open `index.html` in a browser. The calculator works offline. Choosing a source loads an example. Edit the five counts to use your own figures.
+1. [Download the ZIP](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.3.0/Samadi-Retest.zip), extract it and open `index.html` in a browser. The calculator works offline. Choosing a source loads an example. Edit the five counts to use your own figures.
 2. Run each task four times with the same setup and scoring rule. Count how many tasks passed zero, one, two, three or four times. Include each task once. Resolve missing or unscored runs before using the calculator.
 3. For a breakdown by trial, follow the [Python instructions](METHOD.md) with anonymous task keys. The included six-task sample is fictional. Its two flag rates are equal even though the stricter rule removes seven flags across the splits. Look at the counts as well as the percentages.
 
@@ -54,4 +54,6 @@ The analysis uses historical configurations with a simulated user. It cannot ran
 
 **Suggested citation**
 
-Samadi, Ahmadreza (2026). [What does a second test buy for an AI support agent?](https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/main/examples/retest) AI workflow cost ledger, GitHub. Include the commit you used. [Citation file](citation.ris) · [Analysis plan](DESIGN.md) · [48 split results](splits.csv) · [Source checksums](sources.json)
+Samadi, Ahmadreza (2026). [What does a second test buy for an AI support agent?](https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/v0.3.0/examples/retest) AI workflow cost ledger, version 0.3.0, GitHub.
+
+[RIS](citation.ris) · [BibTeX](citation.bib) · [CSL JSON](citation.csl.json) · [Analysis plan](DESIGN.md) · [48 split results](splits.csv) · [Source checksums](sources.json)

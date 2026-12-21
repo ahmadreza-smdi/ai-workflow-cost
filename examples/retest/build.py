@@ -4,7 +4,7 @@ from pathlib import Path
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-FILES = ("DESIGN.md METHOD.md README.md ar.md build.py citation.ris fa.md index.html "
+FILES = ("DESIGN.md METHOD.md README.md ar.md build.py citation.bib citation.csl.json citation.ris fa.md index.html "
          "results.csv retest.py sample.csv sensitivity.csv sources.json splits.csv test_retest.py").split()
 
 

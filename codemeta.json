@@ -2,7 +2,7 @@
   "@context": "https://w3id.org/codemeta/4.0",
   "@type": "SoftwareSourceCode",
   "name": "AI workflow cost ledger",
-  "description": "Offline Python cost calculator for AI workflows. Count retries, failures and review costs per accepted result, then compare which cases passed both workflows. Developed with AI assistance using fictional examples.",
+  "description": "Offline Python calculator for AI cost per accepted result. Count retries, failures and review costs, compare workflows by task and study retest effort using historical simulated support calls. Developed with AI assistance.",
   "codeRepository": "https://github.com/ahmadreza-smdi/ai-workflow-cost",
   "url": "https://a-samadi.com/writing/ai-cost-per-verified-result.html",
   "author": {
@@ -17,5 +17,8 @@
   "programmingLanguage": "Python",
   "runtimePlatform": "Python 3.10 or newer",
   "readme": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/main/README.md",
-  "issueTracker": "https://github.com/ahmadreza-smdi/ai-workflow-cost/issues"
+  "issueTracker": "https://github.com/ahmadreza-smdi/ai-workflow-cost/issues",
+  "version": "0.3.0",
+  "dateModified": "2026-12-21",
+  "releaseNotes": "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.3.0"
 }

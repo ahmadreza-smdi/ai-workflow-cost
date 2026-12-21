@@ -8,9 +8,9 @@ Count what the whole attempt costs, then divide by distinct results accepted und
 
 ## How reliable is an AI support agent after two successful tests?
 
-In one historical τ²-bench telecom example, **8 of 30 tasks that passed twice failed at least one of two further checks**. Retesting used 42 additional calls and withheld three tasks that passed both checks. The [full comparison](examples/retest/) covers four configurations, the same 114 simulated tasks and every choice of screening runs.
+In one historical τ²-bench telecom example, **8 of 30 tasks that passed twice failed at least one of two further checks**. Retesting used 42 additional calls and withheld three tasks that passed both checks. The [full comparison](https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/v0.3.0/examples/retest) covers four configurations, the same 114 simulated tasks and every choice of screening runs.
 
-[Download the offline calculator](https://raw.githubusercontent.com/ahmadreza-smdi/ai-workflow-cost/main/examples/retest/Samadi-Retest.zip) · [See the calculations](examples/retest/METHOD.md) · [فارسی](examples/retest/fa.md) · [العربية](examples/retest/ar.md)
+[Download the offline calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.3.0/Samadi-Retest.zip) · [See the calculations](examples/retest/METHOD.md) · [فارسی](examples/retest/fa.md) · [العربية](examples/retest/ar.md)
 
 ## Two AI workflows accept 80 invoices each. Are they the same 80?
 
@@ -152,7 +152,7 @@ Developed with AI assistance and synthetic CLI tests. No performed customer eval
 
 ## Software metadata and attribution
 
-[codemeta.json](codemeta.json) describes this repository and identifies Ahmadreza Samadi as its author, with the personal biography as an identity link. The metadata describes the repository without assigning a release version. For version-specific credit, use the CITATION.cff from the revision you actually used.
+[codemeta.json](codemeta.json) describes this repository and identifies Ahmadreza Samadi as its author, with the personal biography as an identity link. Version 0.3.0 includes the telecom retest study and the earlier invoice comparison. For version-specific credit, use the CITATION.cff from the revision you actually used.
 
 ## More public tools by [Ahmadreza Samadi](https://a-samadi.com/about.html)
 
@@ -163,6 +163,12 @@ Developed with AI assistance and synthetic CLI tests. No performed customer eval
 Read each project's input rules and limits before use. Running one tool does not verify another tool's inputs or results.
 
 ## How to cite
+
+For the software, cite Samadi, Ahmadreza (2026). [AI workflow cost ledger, version 0.3.0](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.3.0). GitHub.
+
+For the support study, cite Samadi, Ahmadreza (2026). [What does a second test buy for an AI support agent?](https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/v0.3.0/examples/retest) AI workflow cost ledger, version 0.3.0. [RIS](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.3.0/Samadi-Retest.ris) · [BibTeX](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.3.0/Samadi-Retest.bib) · [CSL JSON](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.3.0/Samadi-Retest.csl.json)
+
+The study reuses historical simulations by [Barres and colleagues](https://arxiv.org/abs/2506.07982). Credit the benchmark separately when discussing the source data.
 
 For the invoice example, cite Samadi, Ahmadreza (2026). [AI workflow cost ledger, version 0.2.0](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.2.0). GitHub.
 

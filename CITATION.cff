@@ -1,13 +1,22 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it and retain the MIT notice."
+message: "Cite this version for the software. For the support study, use the separate references in examples/retest. Retain the MIT notice."
 type: software
 title: AI workflow cost ledger
 authors:
   - family-names: Samadi
     given-names: Ahmadreza
     website: "https://a-samadi.com/about.html"
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-21
 license: MIT
 repository-code: https://github.com/ahmadreza-smdi/ai-workflow-cost
-url: https://a-samadi.com/writing/ai-cost-per-verified-result.html
+url: https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.3.0
+abstract: >-
+  Offline calculator for the cost of an accepted AI result, including retries,
+  failed attempts and review. Compare workflow decisions by task and examine
+  retest costs in an analysis of simulated telecom support calls.
+keywords:
+  - AI evaluation
+  - workflow cost
+  - customer support
+  - retesting
