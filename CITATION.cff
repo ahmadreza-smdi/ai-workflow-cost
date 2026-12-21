@@ -6,8 +6,8 @@ authors:
   - family-names: Samadi
     given-names: Ahmadreza
     website: "https://a-samadi.com/about.html"
-version: 0.1.2
-date-released: 2026-10-17
+version: 0.2.0
+date-released: 2026-12-21
 license: MIT
 repository-code: https://github.com/ahmadreza-smdi/ai-workflow-cost
 url: https://a-samadi.com/writing/ai-cost-per-verified-result.html

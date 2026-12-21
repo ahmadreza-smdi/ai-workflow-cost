@@ -2,7 +2,7 @@
   "@context": "https://w3id.org/codemeta/4.0",
   "@type": "SoftwareSourceCode",
   "name": "AI workflow cost ledger",
-  "description": "Offline, dependency-free Python CLI for totaling attempt costs and calculating cost per distinct caller-accepted result, including retries and failed attempts. Developed with AI assistance; examples are fictional.",
+  "description": "Offline Python cost calculator for AI workflows. Count retries, failures and review costs per accepted result, then compare which cases passed both workflows. Developed with AI assistance using fictional examples.",
   "codeRepository": "https://github.com/ahmadreza-smdi/ai-workflow-cost",
   "url": "https://a-samadi.com/writing/ai-cost-per-verified-result.html",
   "author": {

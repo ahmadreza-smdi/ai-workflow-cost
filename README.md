@@ -6,6 +6,14 @@ An offline, dependency-free Python CLI by [Ahmadreza Samadi](https://a-samadi.co
 
 Count what the whole attempt costs, then divide by distinct results accepted under a stated criterion. Retries and failed attempts still cost money. This utility totals your ledger; it does not decide whether a result is correct.
 
+## Two AI workflows accept 80 invoices each. Are they the same 80?
+
+For the same 100 invoices, two workflows can each spend $50, accept 80 and cost **$0.625 per accepted result**. Yet they can disagree on **as many as 40 invoices**. Before switching, ask which invoices pass only your current process and what a delay on those would cost.
+
+[Download the interactive example](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.2.0/Samadi-Acceptance-Overlap.html) · [Data, code and tests](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.2.0/Samadi-Acceptance-Overlap.zip) · [English](examples/overlap/) · [فارسی](examples/overlap/fa.md) · [العربية](examples/overlap/ar.md)
+
+Open the HTML file locally to explore all 21 possible count tables. The figures are fictional. To check other totals, run `python3 -B accepted_overlap.py counts 100 80 80` with the case count followed by the two acceptance counts. To measure actual differences, [compare two local ledgers by result ID](examples/overlap/). The tool reports the recorded decisions. A reviewer still needs to check which decisions were right.
+
 ## How much time can a second review take?
 
 A team can send 80 of 100 AI replies. If another eight qualify after a second review, how long can that review take before the cost per usable reply rises? In this fictional example, **ten minutes across the whole batch**. With two dirhams of additional tool costs, the limit falls to six minutes.
@@ -138,7 +146,7 @@ Developed with AI assistance and synthetic CLI tests. No performed customer eval
 
 ## Software metadata and attribution
 
-[codemeta.json](codemeta.json) describes this repository and identifies Ahmadreza Samadi as its author, with the personal biography as an identity link. The metadata describes the repository without assigning a release version. For version-specific credit, use the CITATION.cff from the revision you actually used. This documentation addition does not create a new release or DOI.
+[codemeta.json](codemeta.json) describes this repository and identifies Ahmadreza Samadi as its author, with the personal biography as an identity link. The metadata describes the repository without assigning a release version. For version-specific credit, use the CITATION.cff from the revision you actually used.
 
 ## More public tools by [Ahmadreza Samadi](https://a-samadi.com/about.html)
 
@@ -149,5 +157,7 @@ Developed with AI assistance and synthetic CLI tests. No performed customer eval
 Read each project's input rules and limits before use. Running one tool does not verify another tool's inputs or results.
 
 ## How to cite
+
+For the invoice example, cite Samadi, Ahmadreza (2026). [AI workflow cost ledger, version 0.2.0](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.2.0). GitHub.
 
 By [Ahmadreza Samadi](https://a-samadi.com/about.html). Cite the specific release or exact commit used: Samadi, Ahmadreza. “AI workflow cost ledger.” GitHub, `ahmadreza-smdi/ai-workflow-cost`, version/commit, accessed YYYY-MM-DD. Use the repository’s `CITATION.cff` where applicable. A citation identifies the artifact; it does not establish independent review, source verification or use in a company.

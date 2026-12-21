@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Which invoices passed? · Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#102f3a;--sub:#395967;--mint:#006658;--rim:#b9d1d1;--panel:#fff}
+body{margin:0;color:var(--ink);background:linear-gradient(123deg,#e1f7f1,#eef7fe 65%,#f3f9ff);font:16px/1.53 "Helvetica Neue",Arial,sans-serif}
+html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+body>header,main,footer{width:min(1040px,92%);margin:auto}
+header,nav,footer,.presets,.endpoints,figure figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{padding:21px 0;border-bottom:1px solid var(--rim)}
+a{color:#005a56;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+header>a{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.monogram{font-size:14px;letter-spacing:-.03em;display:inline-grid;place-items:center;width:37px;height:37px;color:white;background:#103d49;border-radius:50%}
+button{color:inherit;cursor:pointer;background:white;font:inherit;font-weight:600;line-height:1.25;border:1px solid #82a6a7;padding:9px 14px;border-radius:32px;min-height:40px}
+button:hover{background:#e2f5ef}
+button[aria-pressed=true]{color:white;background:#103d49;border-color:#103d49}
+:focus-visible{outline:3px solid #97440e;outline-offset:4px}
+nav button{font-size:14px;padding:8px 13px}
+h1,h2,p,figure,dl,dd{margin:0}
+main{padding:clamp(24px,4vw,47px) 0 24px}
+.eyebrow{font-weight:700;color:var(--mint);font-size:14px}
+:lang(en) .eyebrow{text-transform:uppercase;letter-spacing:.11em}
+h1{font-size:clamp(32px,4.2vw,52px);line-height:1.18;margin:9px 0 13px;letter-spacing:-.04em}
+html[dir=rtl] h1{line-height:1.46;letter-spacing:normal}
+.intro{max-width:79ch;font-size:clamp(17px,2vw,20px);color:var(--sub)}
+.panel{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;margin-top:27px;padding:clamp(18px,3.8vw,40px);gap:clamp(22px,6vw,65px);background:white;border:1px solid #cce0df;border-radius:24px;box-shadow:0 12px 32px #2c59620a}
+h2{font-size:21px;line-height:1.4}
+.result{display:flex;align-items:center;gap:15px;margin-bottom:12px}
+#changes{font-size:clamp(60px,8vw,86px);font-weight:700;color:var(--mint);line-height:1.1;letter-spacing:-.045em;min-width:2ch;text-align:center;direction:ltr}
+html[dir=rtl] #changes{letter-spacing:normal}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;padding-block:19px;border-block:1px solid #d5e4e6}
+dt{display:flex;gap:8px;align-items:center;color:var(--sub);font-size:15px;font-weight:500}
+dd{font-size:27px;font-weight:700;line-height:1.2;margin-inline-start:31px;margin-top:3px}
+i{border-radius:4px;display:grid;place-items:center;font-style:normal;font-weight:700;line-height:1}
+dt i{flex:none;width:23px;height:23px;font:700 14px/1 Arial}
+.both{color:white;background:#087267}
+.current{background:#ffcf88;color:#492809}
+.offer{background:#b4d7ff;color:#113e6d}
+.neither{background:#e4eaee;color:#44545e}
+label{display:block;font-weight:600;margin-top:20px}
+input{display:block;width:100%;margin:1px 0;accent-color:#006658;cursor:pointer;height:36px}
+.endpoints{font-variant-numeric:tabular-nums;margin:-7px 0 16px;color:var(--sub);font-size:14px}
+.presets{justify-content:flex-start}
+.presets button{font-size:15px}
+figure{min-width:0}
+#tiles{display:grid;gap:clamp(2px,.34vw,5px);grid-template-columns:repeat(10,1fr);aspect-ratio:1;font-size:clamp(13px,1.55vw,18px)}
+#tiles i{font-family:Arial,sans-serif}
+figcaption{margin-top:11px;color:var(--sub);font-size:14px}
+.note{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.note h2{font-size:18px;margin-bottom:5px}
+.note p,footer{color:var(--sub)}
+footer{padding-block:18px 26px;border-top:1px solid var(--rim);font-size:14px;gap:15px}
+footer p{max-width:62ch}
+footer div{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:735px){.panel,.note{grid-template-columns:1fr;gap:22px}figure{width:min(100%,410px);margin:auto}header{padding-block:14px;gap:12px}.intro{font-size:17px}h2{font-size:18px}.presets{gap:7px}.presets button{font-size:14px;padding:9px 12px}dt{font-size:14px}.result{gap:10px}#tiles{font-size:clamp(12px,4vw,18px)}}
+@media(max-width:360px){dl{gap:12px 5px}dt{font-size:13px;gap:4px}dd{margin-inline-start:27px}nav{gap:6px}nav button{padding-inline:10px}.panel{padding:13px}}
+@media print{body{background:white}header nav,.presets,input,label,.endpoints{display:none}.panel{grid-template-columns:1fr 1fr;break-inside:avoid;box-shadow:none;padding:15px}.note{gap:12px}i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<a id="author" href="https://a-samadi.com/about.html"><span class="monogram" aria-hidden="true" dir="ltr">AS</span><span id="name">Ahmadreza Samadi</span></a>
+<nav id="languages" aria-label="Language">
+<button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+<button type="button" lang="fa" data-lang="fa" aria-pressed="false">فارسی</button>
+<button type="button" lang="ar" data-lang="ar" aria-pressed="false">العربية</button>
+</nav>
+</header>
+<main>
+<p class="eyebrow" id="kicker">AI workflow costs · Fictional example</p>
+<h1 id="title">Which invoices passed?</h1>
+<p class="intro" id="intro">Two workflows route the same 100 invoices. Each costs $50. Reviewers approve 80 routes in each without corrections. That’s $0.625 per accepted result either way.</p>
+<noscript><p>Between 60 and 80 invoices can pass both workflows. The decision can differ on 0 to 40 invoices. Enable JavaScript for the interactive example or read the included guides in English, فارسی and العربية.</p></noscript>
+<section class="panel" aria-labelledby="headline" hidden id="panel" style="display:none">
+<div>
+<div class="result" aria-live="polite" aria-atomic="true"><span id="changes">40</span><h2 id="headline">invoices with different decisions</h2></div>
+<dl>
+<div><dt><i class="both" aria-hidden="true">✓</i><span id="bothLabel">Both accept</span></dt><dd id="both">60</dd></div>
+<div><dt><i class="neither" aria-hidden="true">–</i><span id="neitherLabel">Neither accepts</span></dt><dd id="neither">0</dd></div>
+<div><dt><i class="current" aria-hidden="true">A</i><span id="currentLabel">Current only</span></dt><dd id="current">20</dd></div>
+<div><dt><i class="offer" aria-hidden="true">B</i><span id="offerLabel">Offer only</span></dt><dd id="offer">20</dd></div>
+</dl>
+<label for="move" id="prompt">How many pass only the current workflow?</label>
+<input type="range" min="0" max="20" value="20" step="1" id="move" dir="ltr">
+<div class="endpoints" aria-hidden="true" dir="ltr"><span id="low">0</span><span id="high">20</span></div>
+<div class="presets"><button type="button" id="same">Same 80</button><button type="button" id="most">Most changes</button></div>
+</div>
+<figure>
+<div id="tiles" aria-hidden="true" dir="ltr"></div>
+<figcaption><span id="square">Each square is one invoice</span><span id="total">100 invoices</span></figcaption>
+</figure>
+</section>
+<div class="note">
+<section><h2 id="why">Why at most 40?</h2><p id="reason">Only 20 invoices fail to pass each workflow. If those two groups never overlap, 20 pass only A and 20 pass only B. If the groups match, every decision stays the same.</p></section>
+<section><h2 id="ask">What to ask before switching</h2><p id="question">Ask for the IDs that passed only the current workflow. Which need a second review, and what would a delay cost? The labels alone cannot tell you which decision was right.</p></section>
+</div>
+</main>
+<footer><p id="credit">Ahmadreza Samadi · AI workflow cost ledger v0.2.0 · Fictional data. Developed with AI assistance.</p>
+<div><a id="guide" href="https://a-samadi.com/studies/business-ai/">Buyer’s guide</a><a id="source" href="https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.2.0">Data and code</a></div>
+</footer>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const ids = ["name","kicker","title","intro","headline","bothLabel","neitherLabel","currentLabel","offerLabel","prompt","same","most","square","total","why","reason","ask","question","credit","guide","source"];
+const words = {en:ids.map(id=>el(id).textContent),
+fa:[
+"احمدرضا صمدی","هزینهٔ فرایندهای هوش مصنوعی · مثال فرضی","کدام فاکتورها تأیید شدند؟",
+"دو فرایند همان ۱۰۰ فاکتور را به واحدهای مربوط می‌فرستند. هزینهٔ هر فرایند ۵۰ دلار است. در هر کدام، بازبین مسیر ۸۰ فاکتور را بدون اصلاح تأیید می‌کند. هزینهٔ هر نتیجهٔ پذیرفته‌شده در هر دو فرایند ۰٫۶۲۵ دلار است.",
+"فاکتور با تصمیم متفاوت","تأیید در هر دو","تأیید در هیچ‌کدام","فقط فرایند فعلی","فقط فرایند پیشنهادی",
+"چند فاکتور فقط در فرایند فعلی تأیید می‌شوند؟","همان ۸۰ فاکتور","بیشترین تفاوت","هر مربع یک فاکتور است","۱۰۰ فاکتور",
+"چرا حداکثر ۴۰ فاکتور؟","در هر فرایند فقط ۲۰ فاکتور تأیید نمی‌شود. اگر این دو گروه هیچ عضو مشترکی نداشته باشند، ۲۰ فاکتور فقط در فرایند فعلی و ۲۰ فاکتور فقط در فرایند پیشنهادی تأیید می‌شود. اگر هر دو گروه یکسان باشند، هیچ تصمیمی تغییر نمی‌کند.",
+"پیش از تغییر فرایند چه بپرسیم؟","شناسهٔ فاکتورهایی را بخواهید که فقط در فرایند فعلی تأیید شده‌اند. کدام‌یک به بازبینی دوباره نیاز دارند و تأخیر چقدر هزینه دارد؟ از روی برچسب‌ها به‌تنهایی نمی‌توان فهمید کدام تصمیم درست بوده است.",
+"احمدرضا صمدی · دفتر ثبت هزینهٔ فرایندهای هوش مصنوعی، نسخهٔ ۰٫۲٫۰ · داده‌ها فرضی‌اند. این ابزار با کمک هوش مصنوعی ساخته شده است.","راهنمای خرید","داده‌ها و کد"
+],
+ar:[
+"أحمدرضا صمدي","تكاليف سير العمل بالذكاء الاصطناعي · مثال افتراضي","أيّ الفواتير حظيت بالموافقة؟",
+"يوجّه كل مسار عمل الفواتير المئة نفسها إلى الأقسام المعنية بتكلفة ٥٠ دولارًا. في كل مسار، وافق المراجع على توجيه ٨٠ فاتورة دون تعديل. لذلك تبلغ تكلفة النتيجة المقبولة ٠٫٦٢٥ دولار في الحالتين.",
+"فاتورة اختلف القرار بشأنها","قبول في المسارين","رفض في المسارين","الحالي فقط","المقترح فقط",
+"كم فاتورة قُبلت في المسار الحالي فقط؟","نفس الفواتير الثمانين","أكبر اختلاف","كل مربع يمثل فاتورة واحدة","١٠٠ فاتورة",
+"لماذا لا يتجاوز الاختلاف ٤٠ فاتورة؟","يرفض كل مسار توجيه ٢٠ فاتورة فقط. إذا لم يكن بين المجموعتين أي فاتورة مشتركة، ينفرد كل مسار بقبول ٢٠ فاتورة. وإذا تطابقت المجموعتان، تتطابق القرارات كلها.",
+"ماذا تسأل قبل تغيير المسار؟","اطلب معرّفات الفواتير التي قُبلت في المسار الحالي وحده. أيّها يحتاج إلى مراجعة ثانية وكم سيكلّف التأخير؟ لا تكفي قرارات القبول وحدها لمعرفة أيّ المسارين أصاب.",
+"أحمدرضا صمدي · سجل تكاليف سير العمل بالذكاء الاصطناعي، الإصدار ٠٫٢٫٠ · البيانات افتراضية. طُوّرت الأداة بمساعدة الذكاء الاصطناعي.","دليل الشراء","البيانات والكود"
+]};
+let fmt;
+const tiles=Array.from({length:100},()=>el("tiles").appendChild(document.createElement("i")));
+function draw(){
+ const shifts=Number(el("move").value);
+ for(const [id,n] of Object.entries({both:80-shifts,neither:20-shifts,current:shifts,offer:shifts,changes:2*shifts,low:0,high:20})){
+   el(id).textContent=fmt.format(n);
+ }
+ el("move").setAttribute("aria-valuetext",fmt.format(shifts));
+ tiles.forEach((tile,i)=>{
+   const a=i<80, b=i>=shifts && i<80+shifts;
+   tile.className=a?(b?"both":"current"):(b?"offer":"neither");
+   tile.textContent=a?(b?"✓":"A"):(b?"B":"–");
+ });
+}
+function language(code){
+ document.documentElement.lang=code;
+ document.documentElement.dir=code==="en"?"ltr":"rtl";
+ ids.forEach((id,i)=>el(id).textContent=words[code][i]);
+ const base="https://a-samadi.com/"+(code==="en"?"":code+"/");
+ el("author").href=base+"about.html";
+ el("guide").href=base+"studies/business-ai/";
+ document.title=el("title").textContent+" · "+el("name").textContent;
+ el("languages").setAttribute("aria-label",({en:"Language",ar:"اللغة",fa:"زبان"})[code]);
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===code)));
+ fmt=new Intl.NumberFormat(({en:"en",ar:"ar-u-nu-arab",fa:"fa-u-nu-arabext"})[code]);
+ draw();
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>language(b.dataset.lang)));
+el("move").addEventListener("input",draw);
+el("same").onclick=()=>{el("move").value=0;draw()};
+el("most").onclick=()=>{el("move").value=20;draw()};
+language("en");
+el("panel").hidden=false;
+el("panel").style.removeProperty("display");
+</script>
+</body>
+</html>
