@@ -53,6 +53,9 @@ For a repository test that reports different bytes in an extracted example and i
 
 ## Plan a manual-versus-AI experiment without Python
 
+> [!WARNING]
+> **Check the result ID before counting a retry.** In a recalculation of the fictional v0.1.1 example, the workbook accepted `record-1*` when only `record-1` matched the pattern. The $5 charge raised cost per accepted result from $9.20 to $11.70 while the status stayed “Ready”. Entries beyond the 10 result rows or 30 attempt rows can also go uncounted. [Check your rows locally](examples/workbook-check.html) or [follow the manual check](docs/workbook-start.md#check-a-retry). On GitHub, download the raw HTML file and open it locally.
+
 [Download the AI workflow experiment workbook](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.1.1/AI-Workflow-Experiment.xlsx) or open its [versioned source file](examples/AI-Workflow-Experiment.xlsx).
 
 This companion adds a paired-results worksheet and a full attempt ledger. Define one task, batch, period, currency and acceptance rule, then record each workflow's final outcome for each result. Include every retry and failed attempt. Editable labor minutes and hourly rates produce labor costs; model, tool and other non-labor costs are separate inputs. Do not enter the same labor cost again under other costs.
@@ -63,9 +66,9 @@ Use the [workbook starting guide](docs/workbook-start.md) for exact input-cell r
 
 The worked example is entirely fictional. Manual review costs 24 currency units for three accepted results, or 8 each. The AI workflow costs 18.40 for two accepted results and one rejected result, or 9.20 per accepted result. The AI batch is cheaper in total but has fewer accepted results. These are arithmetic teaching examples, not measured productivity, company performance or a recommendation to choose either workflow.
 
-Read accepted share and pending outcomes beside cost. Labor effort and elapsed time have separate fields. The sum of per-result elapsed times is **not** calendar duration for a parallel batch. Results marked pending have unknown final elapsed time. Missing costs, invalid numbers, unmatched IDs and duplicate result/attempt IDs make dependent totals unavailable. Explicit zero stays zero; zero accepted results give undefined unit cost (`n.a.`). "Recorded batch complete" checks recorded inputs only; it does not certify experimental fairness or output correctness.
+Read accepted share and pending outcomes beside cost. Labor effort and elapsed time have separate fields. The sum of per-result elapsed times is **not** calendar duration for a parallel batch. Results marked pending have unknown final elapsed time. The worksheet checks for missing costs, invalid numbers and ID conflicts. A “Ready” status can miss the cases described above. Explicit zero stays zero; zero accepted results give undefined unit cost (`n.a.`). "Recorded batch complete" checks recorded inputs only; it does not certify experimental fairness or output correctness.
 
-Workbook formulas passed 20 synthetic calculation/input-change checks, and the three sheets were visually reviewed. Exported formula definitions and cached values were inspected. Excel desktop and Google Sheets native recalculation were not tested. The workbook has no macros or external-workbook links. It is developed with AI assistance and covered by this repository's MIT licence. The CLI interface is unchanged in v0.1.1.
+The original release passed 20 synthetic checks before the additional cases above were tested, and the three sheets were visually reviewed. Exported formula definitions and cached values were inspected. Excel desktop and Google Sheets native recalculation were not tested. The workbook has no macros or external-workbook links. It is developed with AI assistance and covered by this repository's MIT licence. The CLI interface is unchanged in v0.1.1.
 
 ## Work through three counting cases
 

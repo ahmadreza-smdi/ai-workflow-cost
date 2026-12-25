@@ -1,6 +1,34 @@
 # Use the experiment workbook without Python
 
+> [!WARNING]
+> The v0.1.1 workbook can accept a mistyped result ID containing a wildcard. Entries outside its input ranges can also be absent from the total. Reconcile your complete batch before trusting a “Ready” status. [Download the offline row checker](../examples/workbook-check.html) using **Download raw file** on GitHub.
+
 By [Ahmadreza Samadi](https://a-samadi.com/about.html). This guide describes the existing [v0.1.1 Excel workbook](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.1.1/AI-Workflow-Experiment.xlsx). Its sample records, rates and costs are fictional.
+
+## Check a retry
+
+Use this test on a disposable copy of the fictional example. Keep private records off GitHub.
+
+1. Confirm the two accepted AI results in `Compare!C16`. The full cost in `C20` is $18.40 and the unit cost in `C21` is $9.20.
+2. Enter `AI`, `record-1`, `3`, `5`, `0`, `0`, `0` across `Attempts!A14:G14`. This valid retry takes the full cost to $23.40. The two accepted results now cost $11.70 each.
+3. Change only `B14` to `record-1*`. No such result appears in `Results!A7:A9`. Stop and reconcile the reference before including or excluding the charge. In an Artifact Tool recalculation of the released file, `K14` and `Compare!C14` still showed “Ready” and the unit cost stayed at $11.70. The count formula uses the typed ID as a matching criterion.
+4. In a fresh copy, put the valid retry in row 37 instead of row 14. Row 37 is outside the calculation. The example still showed $9.20. Check the last populated row even if the template looks complete.
+
+These observations concern a fictional workbook recalculated in Artifact Tool. Native Excel and Google Sheets behavior has not been verified. The original file and its formulas are unchanged.
+
+## Check pasted rows offline
+
+Open the downloaded HTML file in a browser on a private device. The four example buttons run the checks above, including an out-of-range charge placed farther down in row 101. To check a real batch, clear the examples. Use anonymous IDs and preserve the same spelling on both sheets. Unhide rows, remove filters and include gaps. Copy the complete blocks from row 7 through the last entry, even if the data extends beyond the template.
+
+- Copy `Results` columns A through C, without a header or evidence notes.
+- Copy `Attempts` columns A through G, without a header or formulas.
+- Enter both hourly rates from `Compare!B12:C12`. Select **Check rows**.
+
+The checker treats tabs as field separators. Confirm copied values retain the intended precision. Use nonnegative decimal numbers with up to nine digits before the point and six after it. For a completed batch it totals all attempts, including failures and retries, and divides each workflow's cost by that workflow's accepted results. It rounds displayed costs to two decimals. It withholds a comparison while outcomes are pending.
+
+The checker uses stricter rules than the workbook. IDs must match exactly and use up to 120 letters, combining marks, digits, dots, underscores or hyphens. A wildcard or a collision in case or Unicode normalization requires investigation. Do not remove characters to force a match. Compare the original records, reconcile any omitted or extra charges and document corrections. A clean check cannot detect rows you did not paste, verify underlying decisions or evaluate elapsed time. The page does not upload entries. Your clipboard or browser may keep text.
+
+To verify the companion calculation from a trusted repository copy, run `node tests/workbook-check.cjs` with Node.js 18 or later. The test uses built-in modules and fictional inputs. It exercises the checker independently of spreadsheet recalculation.
 
 ## 1. Save a private copy and define the comparison
 

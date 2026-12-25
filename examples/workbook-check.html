@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Does the retry belong here? · Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#102839;background:linear-gradient(120deg,#e5faf3,#f1f6ff) fixed;font:16px/1.5 system-ui,sans-serif}
+main,header,footer{margin:auto;width:min(1080px,94%)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:21px 0 14px;border-bottom:1px solid #abc8ce;color:#18565c;font-weight:630}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.13;letter-spacing:-.045em;margin:24px 0 10px}
+h2{font-size:20px;margin:0 0 8px;line-height:1.25;letter-spacing:-.02em}
+p{margin:6px 0}p,li{max-width:82ch}
+small,.note,footer{font-size:14px;color:#395467}
+.pair,.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair{margin:14px 0}
+section,aside{border-radius:20px;padding:clamp(14px,2.2vw,22px);background:white;border:1px solid #b9d6db;min-width:0}
+.examples{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:17px 0 10px}
+button,textarea,input{color:inherit;font:inherit;max-width:100%;border:1px solid #809aa8;border-radius:10px;background:white;padding:9px 12px}
+button{font-size:14px;font-weight:600;min-height:45px;cursor:pointer}
+button:hover{background:#dcf8ec;border-color:#00665a}
+:focus-visible{outline:3px solid #245fcc;outline-offset:3px}
+button.primary{background:#075550;color:white;border-color:#075550;font-size:16px}
+button.primary:hover{background:#093c46}
+input,textarea{display:block;width:100%;margin:6px 0 12px}
+textarea{height:118px;min-height:78px;resize:vertical;font:14px/1.6 ui-monospace,monospace;tab-size:3;white-space:pre;overflow:auto;background:#f8fcff}
+#attempts{height:194px}
+label{display:block;font-size:15px;font-weight:640;margin-top:8px}
+aside{background:#102d3a;color:#edf9ff}
+aside p{font-size:15px;color:#d3e8ee}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin:14px 0}
+th,td{text-align:end;padding:10px 3px;border-bottom:1px solid #46666e;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+th:first-child{text-align:start;width:42%}
+td{font-size:18px}
+tr:last-child td{color:#9ff0d5;font-weight:700;font-size:21px}
+#problem{color:#ffdeab;font-weight:650}
+summary{font-weight:650;cursor:pointer;padding:8px 0}
+#why{padding:0 4px}
+li{margin:6px 0}
+.status{font-size:13px;color:#96efd3;font-weight:650;letter-spacing:.025em;margin:0 0 15px}
+footer{padding:17px 0 32px}
+code{font-size:.95em}
+[hidden]{display:none!important}
+@media(max-width:780px){.pair{grid-template-columns:1fr}.examples button{flex:1 1 auto}.rates{gap:8px}td,tr:last-child td{font-size:16px}th{font-size:14px}section,aside{padding:16px}}
+@media print{button,.examples,input,textarea,label,.rates{display:none}.pair{display:block}.pair section{display:none}aside,aside *{color:#102839!important;background:white}}
+</style>
+</head>
+<body>
+<header><span>Ahmadreza Samadi</span><span>AI workflow cost · Offline check</span></header>
+<main>
+<h1>Does the retry belong here?</h1>
+<p>A $5 retry raises the cost per accepted result from $9.20 to $11.70 in this fictional batch. Change just one character in its result ID and the charge needs investigation.</p>
+<p class="note">Use anonymous IDs on a private device. The file runs locally and sends no data. Your clipboard and browser can retain text. Clear the fields when finished.</p>
+<div class="examples" role="group" aria-label="Fictional examples">
+<button id="base">Original example</button>
+<button id="retry">Add a valid $5 retry</button>
+<button id="mistake">Try an unmatched ID</button>
+<button id="overflow">Try a charge in row 101</button>
+</div>
+<p class="note">Examples replace the inputs. The checker asks before replacing custom entries.</p>
+<noscript>Enable JavaScript in the saved local file to run the calculation. The starting guide also gives a manual check.</noscript>
+<div class="pair">
+<section aria-labelledby="input-title">
+<h2 id="input-title">Check the entire batch</h2>
+<p class="note" id="how">Copy from row 7 through the last populated row, including gaps, with no filters or headers. Use tabs between columns. Entries beyond the workbook limits stop the check.</p>
+<label for="results">Results · A to C</label>
+<small id="rc">ID, Manual outcome, AI outcome</small>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" id="results" aria-describedby="how rc" wrap="off"></textarea>
+<label for="attempts">Attempts · A to G</label>
+<small id="ac">Workflow, result ID, attempt ID, model, tool, other, labor minutes</small>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" id="attempts" aria-describedby="how ac" wrap="off"></textarea>
+<div class="rates">
+<label for="manual">Manual rate per hour<input id="manual" inputmode="decimal" autocomplete="off" placeholder="Compare B12"></label>
+<label for="ai">AI rate per hour<input id="ai" inputmode="decimal" autocomplete="off" placeholder="Compare C12"></label>
+</div>
+<div class="examples">
+<button class="primary" id="check">Check rows</button>
+<button id="clear">Clear all</button>
+</div>
+</section>
+<aside aria-labelledby="title">
+<div aria-live="polite" aria-atomic="true">
+<p class="status" id="badge">Waiting for rows</p>
+<h2 id="title">No calculation yet</h2>
+<p id="problem"></p>
+<div id="out" hidden>
+<table><thead><tr><th scope="col">Measure</th><th scope="col">Manual</th><th scope="col">AI</th></tr></thead><tbody id="numbers"></tbody></table>
+<p id="result"></p>
+</div>
+</div>
+<p id="limits">A passing check covers only the rows you supplied. Verify IDs and costs against the original records. The checker cannot see hidden, filtered or omitted rows or confirm a reviewer’s decision.</p>
+</aside>
+</div>
+<div id="why">
+<details open><summary>What does this check?</summary>
+<p>The attempt must point to one listed result. Worksheet criteria can treat an asterisk as a wildcard. This check requires exact, case-sensitive IDs and flags IDs that are unsafe to compare in the original template. Correct the reference against the source before using the total. Never silently drop an orphan charge.</p>
+<ul>
+<li>Use the same batch, currency and acceptance rule for both workflows. Enter up to 10 results and 30 attempts. Mark each final outcome as <code>accepted</code>, <code>rejected</code> or <code>error</code>. A pending outcome pauses the comparison.</li>
+<li>Use unambiguous IDs with letters, digits, hyphens, dots or underscores. Keep the original spelling and any leading zeros. A new attempt ID must be unique within its workflow and result. Keep distinct records separate even if their names look similar.</li>
+<li>Enter nonnegative numbers with a decimal point if needed, up to nine integer digits and six fractional digits. Remove currency signs and grouping separators. Confirm the copied precision against the original values. A blank amount is unknown. Use zero only for a known zero.</li>
+<li>Each attempt costs the sum of its three charges plus labor minutes times the hourly rate divided by 60. Include failed attempts and retries. Divide the total by the number of accepted results. No acceptances means the unit cost is undefined. Only displayed costs are rounded to two decimals.</li>
+</ul></details>
+</div>
+</main>
+<footer>Ahmadreza Samadi · a-samadi.com · Prepared with AI assistance · Fictional example · MIT</footer>
+<script id="calculation">
+'use strict';
+function calculate(results, attempts, manualRate, aiRate) {
+ const workflows=['Manual','AI'], million=1000000n, divisor=60n*million*million;
+ const fail=message=>{throw new Error(message)};
+ const amount=(v,label)=>{
+  if(typeof v!=='string'||!/^[0-9]{1,9}(?:\.[0-9]{1,6})?$/.test(v))fail(label+' needs a nonnegative number. Use a decimal point and no currency sign. Check blank amounts against the source.');
+  const [int,dec='']=v.split('.');
+  return BigInt(int)*million+BigInt(dec.padEnd(6,'0'));
+ };
+ const rates=[amount(manualRate,'Manual hourly rate'),amount(aiRate,'AI hourly rate')];
+ function parse(raw, sheet, size, limit){
+  if(raw.length>200000)fail(sheet+' input is too long. Check the selected range.');
+  const list=[];
+  for(const [index,line] of raw.replace(/\r\n?/g,'\n').split('\n').entries()){
+   if(!line.replace(/\t/g,''))continue;
+   const label=sheet+' row '+(index+7);
+   if(index>=limit)fail(label+' is outside rows 7–'+(6+limit)+'. Reconcile the complete batch before comparing costs.');
+   const parts=line.split('\t');
+   if(parts.length!==size)fail(label+' needs exactly '+size+' tab-separated columns. Start in column A without the header.');
+   list.push([label,parts]);
+  }
+  if(!list.length)fail('Supply the complete '+sheet+' range starting at row 7.');
+  return list;
+ }
+ function id(v,label){
+  if(!v||v.length>120||!/^[\p{L}\p{M}\p{N}_.-]+$/u.test(v))fail(label+' needs a plain ID. Verify special characters and spaces against the original. A wildcard may match another row.');
+  return v;
+ }
+ const fold=x=>x.normalize('NFC').toUpperCase();
+ const ref=new Map(),used=new Set(),flows=[new Set(),new Set()],accepted=[0,0],sums=[0n,0n],counts=[0,0];
+ const inventory=parse(results,'Results',3,10),charges=parse(attempts,'Attempts',7,30);
+ for(const [label,[key,m,a]] of inventory){
+  id(key,label+' A');
+  if(ref.has(fold(key)))fail(label+' repeats a result ID or differs only in case or Unicode composition.');
+  ref.set(fold(key),{key,label});
+  for(const [i,value] of [m,a].entries()){
+   if(value==='pending')fail(label+' has a pending outcome. Finish the review before comparing the batch.');
+   if(!['accepted','rejected','error'].includes(value))fail(label+' needs a final outcome for '+workflows[i]+'.');
+   if(value==='accepted')accepted[i]++;
+  }
+ }
+ for(const [label,[flow,key,attempt,model,tool,other,mins]] of charges){
+  const i=workflows.indexOf(flow);
+  if(i===-1)fail(label+' A must read Manual or AI.');
+  id(key,label+' B');
+  const matched=ref.get(fold(key));
+  if(!matched||matched.key!==key)fail(label+' B must match one result ID exactly. Verify the reference before counting this charge.');
+  id(attempt,label+' C');
+  const idx=JSON.stringify([flow,key,fold(attempt)]);
+  if(used.has(idx))fail(label+' repeats an attempt ID for this result and workflow.');
+  used.add(idx);flows[i].add(key);counts[i]++;
+  const fees=amount(model,label+' D')+amount(tool,label+' E')+amount(other,label+' F');
+  sums[i]+=fees*60n*million+amount(mins,label+' G')*rates[i];
+ }
+ for(const {key,label} of ref.values())for(const i of [0,1])if(!flows[i].has(key))fail(label+' needs a matching '+workflows[i]+' attempt.');
+ const money=(n,k)=>{
+  const d=divisor*BigInt(k),cents=(n*100n+d/2n)/d;
+  return (cents/100n).toString()+'.'+String(cents%100n).padStart(2,'0');
+ };
+ return {size:inventory.length,counts,accepted,total:sums.map(v=>money(v,1)),unit:sums.map((v,i)=>accepted[i]?money(v,accepted[i]):'n.a.')};
+}
+</script>
+<script>
+'use strict';
+const get=id=>document.getElementById(id),inputs=['results','attempts','manual','ai'].map(get);
+const original=['record-1\taccepted\taccepted\nrecord-2\taccepted\taccepted\nrecord-3\taccepted\trejected',
+'Manual\trecord-1\t1\t0\t0\t0\t20\nManual\trecord-2\t1\t0\t0\t0\t20\nManual\trecord-3\t1\t0\t0\t0\t20\nAI\trecord-1\t1\t0.1\t0\t0\t10\nAI\trecord-1\t2\t0.1\t0\t0\t15\nAI\trecord-2\t1\t0.1\t0\t0\t15\nAI\trecord-3\t1\t0.1\t0\t0\t5','24','24'];
+let custom=false;
+function invalidate(){
+ get('numbers').replaceChildren();get('out').hidden=true;get('problem').textContent='';get('result').textContent='';
+ get('title').textContent='Run the check to see totals';get('badge').textContent='Waiting for a check';
+}
+function run(){
+ invalidate();
+ try{
+  const a=calculate(...inputs.map(n=>n.value));
+  for(const [name,data] of [['Results',[a.size,a.size]],['Attempts',a.counts],['Accepted',a.accepted],['Full cost',a.total],['Per accepted result',a.unit]]){
+   const row=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=name;row.append(th);
+   for(const value of data){const td=document.createElement('td');td.textContent=value;row.append(td)}
+   get('numbers').append(row);
+  }
+  get('out').hidden=false;get('title').textContent='Cost per accepted result';
+  get('badge').textContent=custom?'Supplied rows · Checks passed':'Fictional example · Checks passed';
+  get('result').textContent=(a.accepted.includes(0)?'No accepted results means no unit cost. ':'')+'Displayed costs use the same currency as the inputs. Compare the number of accepted results too.';
+ }catch(e){
+  get('badge').textContent='Totals withheld';get('title').textContent='Check the source record';get('problem').textContent=e.message;
+ }
+}
+function fill(mode){
+ if(custom&&inputs.some(n=>n.value)&&!confirm('Replace the current entries with a fictional example?'))return;
+ const v=original.slice();
+ if(mode!=='base')v[1]+='\n'.repeat(mode==='overflow'?88:1)+'AI\t'+(mode==='mistake'?'record-1*':'record-1')+'\t3\t5\t0\t0\t0';
+ inputs.forEach((n,i)=>{n.value=v[i];n.scrollTop=0});custom=false;run();
+}
+for(const n of inputs)n.addEventListener('input',()=>{custom=true;invalidate()});
+for(const k of ['base','retry','mistake','overflow'])get(k).onclick=()=>fill(k);
+get('check').onclick=run;
+get('clear').onclick=()=>{if(custom&&inputs.some(n=>n.value)&&!confirm('Clear all entered rows and rates?'))return;for(const n of inputs)n.value='';custom=false;invalidate();inputs[0].focus()};
+fill('base');
+</script>
+</body></html>
