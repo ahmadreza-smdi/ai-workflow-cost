@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Cost per resolved ticket · Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:1.3rem;max-width:57rem;color:#153646;background:#f5fbfa;font:1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header,nav,.presets{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+nav,.presets{justify-content:flex-start}header{border-bottom:1px solid #aac6c6;padding-bottom:1rem}
+button,input{font:inherit;border:1px solid #64868a;border-radius:.55rem;background:white;color:inherit;min-height:44px;padding:.45rem .8rem}
+button{cursor:pointer;font-weight:600}button:hover{background:#d6f4eb}button[aria-pressed=true]{color:white;background:#125664}
+:focus-visible{outline:3px solid #963e0e;outline-offset:3px}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.25;margin:1.4rem 0 .4rem}
+p{margin:.5rem 0 1rem}strong,a,.sub{color:#075866}a{text-underline-offset:.18em}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+fieldset{min-width:0;margin:0;padding:1rem;border:1px solid #a6c4c6;border-radius:1rem;background:white}
+legend{font-size:1.15rem;font-weight:bold;padding-inline:.5rem;background:#d7f0f9;border-radius:.5rem}
+label,dl>div{display:flex;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+input{width:9rem;max-width:52%;text-align:right;font-variant-numeric:tabular-nums}input[aria-invalid=true]{border:2px solid #a02b00}
+dl{margin:.85rem 0 0;padding-top:.85rem;border-top:1px solid #bdd6d6}
+dd{font-size:1.18rem;font-weight:700;margin:0;max-width:60%;font-variant-numeric:tabular-nums}
+dl>div:last-child{display:block;color:#165962;margin:0}dl>div:last-child dd{max-width:100%}
+#status{background:#d9f6ec;margin:1rem 0;padding:1rem;border-inline-start:5px solid #107563;border-radius:.45rem}
+#status.invalid{background:#ffeadb;border-color:#913900}h2{font-size:1rem;margin:0}#decision{display:block;font-size:1.2rem}
+footer{margin-top:1.3rem;border-top:1px solid #aac6c6;padding-top:.75rem}
+@media(max-width:43rem){.plans{grid-template-columns:1fr}body{padding:.85rem}fieldset{padding:.8rem}}
+</style>
+</head>
+<body>
+<header><strong id="by">Ahmadreza Samadi</strong><nav dir="ltr"><button id="en" lang="en">English</button><button id="fa" lang="fa">فارسی</button><button id="ar" lang="ar">العربية</button></nav></header>
+<main>
+<h1 id="title">Cost per resolved ticket</h1>
+<noscript>Enable JavaScript for the offline calculator. برای محاسبه جاوااسکریپت را فعال کنید. فعّل جافاسكربت للحساب.</noscript>
+<p id="intro"></p>
+<div class="presets"><strong id="try"></strong><button id="below" dir="ltr">$74.66</button><button id="above" dir="ltr">$74.67</button><button id="base" dir="ltr">$72.00</button></div>
+<p id="instructions"></p>
+<div class="plans">
+<fieldset><legend id="Aplan"></legend>
+<label><span id="ApriceLabel"></span><input id="Aprice" inputmode="decimal" dir="ltr" type="text" autocomplete="off"></label>
+<label><span id="AclearLabel"></span><input id="Aclear" inputmode="numeric" dir="ltr" type="text" autocomplete="off"></label>
+<label><span id="ApendingLabel"></span><input id="Apending" inputmode="numeric" dir="ltr" type="text" autocomplete="off"></label>
+<dl>
+<div><dt id="AbestLabel"></dt><dd id="Abest" dir="ltr"></dd></div>
+<div><dt id="AworstLabel"></dt><dd id="Aworst" dir="ltr"></dd></div>
+<div><dt id="AcapLabel"></dt><dd id="Acap" dir="ltr"></dd></div>
+</dl></fieldset>
+<fieldset><legend id="Bplan"></legend>
+<label><span id="BpriceLabel"></span><input id="Bprice" inputmode="decimal" dir="ltr" type="text" autocomplete="off"></label>
+<label><span id="BclearLabel"></span><input id="Bclear" inputmode="numeric" dir="ltr" type="text" autocomplete="off"></label>
+<label><span id="BpendingLabel"></span><input id="Bpending" inputmode="numeric" dir="ltr" type="text" autocomplete="off"></label>
+<dl>
+<div><dt id="BbestLabel"></dt><dd id="Bbest" dir="ltr"></dd></div>
+<div><dt id="BworstLabel"></dt><dd id="Bworst" dir="ltr"></dd></div>
+<div><dt id="BcapLabel"></dt><dd id="Bcap" dir="ltr"></dd></div>
+</dl></fieldset>
+</div>
+<section id="status" role="status" aria-atomic="true"><h2 id="result"></h2><strong id="decision"></strong></section>
+<p id="explain"></p><p id="why"></p><p id="clearRule"></p>
+</main>
+<footer><span class="sub" id="sub"></span> · v1.0.0<p id="local"></p><a id="learn" rel="noreferrer" href="https://a-samadi.com/studies/ai-cost-per-resolution/"></a></footer>
+<script>
+"use strict";
+const words = {
+  "en": {
+    "title": "Cost per resolved ticket",
+    "intro": "Can one cent change which AI support plan costs less? Try both prices, then enter your own counts.",
+    "by": "Ahmadreza Samadi",
+    "sub": "Offline calculator",
+    "try": "Fictional example · Set B to",
+    "instructions": "Compare the same batch and currency. Count each issue once. Include review and follow-up in the fixed price. No new fixes can enter the batch.",
+    "clearRule": "Count a fix as confirmed only after the full follow-up period without a return. Pending fixes are still inside that period. Exclude unfixed issues and any fix that failed the check.",
+    "plan": "Plan",
+    "price": "Fixed batch price",
+    "clear": "Confirmed fixes",
+    "pending": "Pending fixes",
+    "best": "Lowest cost per fix",
+    "worst": "Highest cost per fix",
+    "cap": "Highest batch price that guarantees a lower cost per fix",
+    "A": "A costs less per fix in every outcome.",
+    "B": "B costs less per fix in every outcome.",
+    "either": "Either plan could cost less. Wait for more results.",
+    "tie": "Both plans cost the same per fix in every outcome.",
+    "A_or_tie": "A costs less or ties with B.",
+    "B_or_tie": "B costs less or ties with A.",
+    "zero_possible": "At least one plan could finish with zero confirmed fixes. Its unit cost would be undefined.",
+    "error": "Check both prices and counts. Use 0 to 1,000,000 per price and per plan’s total count. Use whole counts and at most two decimal places for prices. Omit thousands separators.",
+    "explain": "The low figure counts every pending fix. The high figure counts none. The price limit holds the other offer fixed. A dash means no value applies. The decision uses exact amounts before rounding.",
+    "why": "In the example, A could finish with 6 fixes while B finishes with 8. Both 56 ÷ 6 and 74.67 ÷ 8 display as 9.33. The first is slightly lower.",
+    "learn": "Read the original support study online",
+    "local": "Calculations stay on this device. The example uses simulated tickets. No supplier was tested.",
+    "result": "Decision"
+  },
+  "fa": {
+    "title": "هزینهٔ هر درخواست حل‌شده",
+    "intro": "آیا یک سنت تفاوت می‌تواند نتیجهٔ مقایسهٔ دو طرح پشتیبانی با هوش مصنوعی را عوض کند؟ هر دو قیمت را امتحان کنید و بعد اعداد خودتان را وارد کنید.",
+    "by": "احمدرضا صمدی",
+    "sub": "ماشین‌حساب آفلاین",
+    "try": "مثال فرضی · مبلغ طرح B",
+    "instructions": "گروه درخواست‌ها و واحد پول باید یکسان باشند. هر مشکل را یک بار بشمارید. هزینهٔ بازبینی و پیگیری را در مبلغ ثابت بگنجانید. پس از شروع مقایسه راه‌حل تازه‌ای به مجموعه اضافه نکنید.",
+    "clearRule": "فقط راه‌حلی را تأییدشده بشمارید که تا پایان مهلت پیگیری، مشکل آن برنگشته باشد. اگر مهلت هنوز تمام نشده است، راه‌حل در انتظار تأیید است. موارد حل‌نشده یا مردود را در هیچ‌یک از دو شمارش نیاورید.",
+    "plan": "طرح",
+    "price": "مبلغ ثابت کل",
+    "clear": "موارد تأییدشده",
+    "pending": "در انتظار تأیید",
+    "best": "کمترین هزینه برای هر مورد",
+    "worst": "بیشترین هزینه برای هر مورد",
+    "cap": "بیشترین مبلغ کل که هزینهٔ کمتر برای هر مورد را تضمین می‌کند",
+    "A": "هزینهٔ هر مورد در طرح A در همهٔ حالت‌ها کمتر است.",
+    "B": "هزینهٔ هر مورد در طرح B در همهٔ حالت‌ها کمتر است.",
+    "either": "ممکن است هر یک از دو طرح ارزان‌تر باشد. منتظر نتایج بیشتری بمانید.",
+    "tie": "در همهٔ حالت‌ها هزینهٔ هر مورد در دو طرح یکسان است.",
+    "A_or_tie": "طرح A ارزان‌تر یا هم‌هزینه با B است.",
+    "B_or_tie": "طرح B ارزان‌تر یا هم‌هزینه با A است.",
+    "zero_possible": "ممکن است دست‌کم یک طرح در پایان هیچ مورد تأییدشده‌ای نداشته باشد. در آن حالت هزینهٔ هر مورد تعریف نمی‌شود.",
+    "error": "مبلغ هر طرح و مجموع تعداد موارد آن باید بین صفر و یک میلیون باشد. تعداد را به عدد صحیح و قیمت را با حداکثر دو رقم اعشار و بدون جداکنندهٔ هزارگان بنویسید.",
+    "explain": "کمترین هزینه با تأیید همهٔ موارد در انتظار و بیشترین هزینه با رد همهٔ آن‌ها به دست می‌آید. سقف قیمت با ثابت ماندن پیشنهاد دیگر محاسبه می‌شود. خط تیره یعنی عددی وجود ندارد. مقایسه با اعداد دقیق و پیش از گرد کردن است.",
+    "why": "در مثال، ممکن است A شش مورد و B هشت مورد تأییدشده داشته باشد. حاصل تقسیم ۵۶ بر ۶ و ۷۴٫۶۷ بر ۸ هر دو به صورت ۹٫۳۳ نمایش داده می‌شود. عدد اول اندکی کمتر است.",
+    "learn": "مطالعهٔ اصلی پشتیبانی را آنلاین بخوانید",
+    "local": "محاسبات روی همین دستگاه انجام می‌شود. درخواست‌ها فرضی‌اند. هیچ ارائه‌دهنده‌ای آزمایش نشده است.",
+    "result": "نتیجه"
+  },
+  "ar": {
+    "title": "تكلفة كل طلب تم حلّه",
+    "intro": "هل يغيّر سنت واحد نتيجة المقارنة بين خطتَي دعم بالذكاء الاصطناعي؟ جرّب السعرين ثم أدخل أرقامك.",
+    "by": "أحمدرضا صمدي",
+    "sub": "حاسبة دون اتصال",
+    "try": "مثال افتراضي · سعر الخطة B",
+    "instructions": "استخدم الطلبات نفسها والعملة نفسها. احسب كل مشكلة مرة واحدة. أدرج المراجعة والمتابعة في السعر الثابت. لا تضف حلولًا جديدة بعد بدء المقارنة.",
+    "clearRule": "لا تؤكّد الحل إلا بعد مرور فترة المتابعة كاملة دون عودة المشكلة. يظل الحل قيد المتابعة ما دامت الفترة لم تنتهِ. استبعد المشكلات التي لم تُحل والحلول التي فشلت في الاختبار.",
+    "plan": "الخطة",
+    "price": "السعر الثابت للمجموعة",
+    "clear": "حلول مؤكدة",
+    "pending": "حلول قيد المتابعة",
+    "best": "أدنى تكلفة للحل",
+    "worst": "أعلى تكلفة للحل",
+    "cap": "أعلى سعر للمجموعة يضمن تكلفة أقل لكل حل",
+    "A": "تكلفة الحل في الخطة A أقل في جميع الحالات.",
+    "B": "تكلفة الحل في الخطة B أقل في جميع الحالات.",
+    "either": "قد تكون أيّ من الخطتين أقل تكلفة. انتظر المزيد من النتائج.",
+    "tie": "تكلفة الحل متساوية في الخطتين في جميع الحالات.",
+    "A_or_tie": "الخطة A أقل تكلفة من B أو مساوية لها.",
+    "B_or_tie": "الخطة B أقل تكلفة من A أو مساوية لها.",
+    "zero_possible": "قد تنتهي خطة واحدة على الأقل بلا حلول مؤكدة. عندئذ لا يمكن حساب التكلفة لكل حل.",
+    "error": "أدخل سعر كل خطة ومجموع عدد حالاتها بين صفر ومليون. استخدم أعدادًا صحيحة للحالات ومنزلتين عشريتين على الأكثر للأسعار، دون فواصل الآلاف.",
+    "explain": "تفترض التكلفة الدنيا تأكيد جميع الحلول المعلّقة والعليا عدم تأكيد أيّ منها. يُحسب حد السعر مع ثبات العرض الآخر. تعني الشرطة أنه لا توجد قيمة مناسبة. تتم المقارنة قبل التقريب.",
+    "why": "في المثال قد تنتهي A بستة حلول مؤكدة وB بثمانية. يُعرض حاصل قسمة ٥٦ على ٦ وقسمة ٧٤٫٦٧ على ٨ بالرقم نفسه، ٩٫٣٣. القيمة الأولى أقل بقليل.",
+    "learn": "اقرأ الدراسة الأصلية للدعم على الإنترنت",
+    "local": "تجري الحسابات على هذا الجهاز. الطلبات افتراضية ولم يُختبر أي مزوّد.",
+    "result": "النتيجة"
+  }
+};
+const links = {
+  "en": "https://a-samadi.com/studies/ai-cost-per-resolution/",
+  "fa": "https://a-samadi.com/fa/studies/ai-cost-per-resolution/",
+  "ar": "https://a-samadi.com/ar/studies/ai-cost-per-resolution/"
+};
+const el = id => document.getElementById(id);
+let language = "en";
+const fmt = cents => Math.floor(cents / 100) + "." + String(cents % 100).padStart(2, "0");
+const unit = (c, n) => n ? fmt(Math.floor((c * 2 + n) / (n * 2))) : "—";
+
+function value(field, price) {
+  const x = field.value.trim().replace(/[۰-۹٠-٩]/g, digit => digit.charCodeAt(0) % 16)
+    .replace(/٫/g, ".");
+  const good = price ? /^[0-9]{1,7}(\.[0-9]{1,2})?$/.test(x) : /^[0-9]{1,7}$/.test(x);
+  const [whole, part = ""] = x.split(".");
+  const n = !good ? NaN : price ? Number(whole) * 100 + Number(part.padEnd(2, "0")) : Number(whole);
+  const ok = n <= (price ? 100000000 : 1000000);
+  field.setAttribute("aria-invalid", String(!ok));
+  return ok ? n : NaN;
+}
+
+function read(p) {
+  const fee = value(el(p+"price"), true);
+  const clear = value(el(p+"clear"), false);
+  const possible = clear + value(el(p+"pending"), false);
+  if (possible > 1000000) {
+    for (const id of ["clear", "pending"]) el(p+id).setAttribute("aria-invalid", "true");
+  }
+  return {fee, clear, possible, ok: Number.isFinite(fee) && possible <= 1000000};
+}
+
+function verdict(a, b) {
+  if (!a.ok || !b.ok) return "error";
+  if (!a.clear || !b.clear) return "zero_possible";
+  // All integer products stay below 10^14 + 1.
+  const hi = a.fee * b.possible - b.fee * a.clear;
+  const lo = a.fee * b.clear - b.fee * a.possible;
+  if (hi < 0) return "A";
+  if (lo > 0) return "B";
+  if (hi === 0 && lo === 0) return "tie";
+  if (hi === 0) return "A_or_tie";
+  if (lo === 0) return "B_or_tie";
+  return "either";
+}
+
+function render() {
+  const a = read("A"), b = read("B");
+  const key = verdict(a, b);
+  const valid = key !== "error";
+  for (const [p, x, y] of [["A", a, b], ["B", b, a]]) {
+    el(p+"best").textContent = valid ? unit(x.fee, x.possible) : "—";
+    el(p+"worst").textContent = valid ? unit(x.fee, x.clear) : "—";
+    el(p+"cap").textContent = valid && x.clear && y.clear && y.fee
+      ? fmt(Math.floor((y.fee * x.clear - 1) / y.possible)) : "—";
+  }
+  el("status").className = valid ? "" : "invalid";
+  el("decision").textContent = words[language][key];
+}
+
+function select(l) {
+  language = l;
+  const w = words[l];
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "en" ? "ltr" : "rtl";
+  document.title = w.title + " · " + w.by;
+  for (const id of Object.keys(words)) el(id).setAttribute("aria-pressed", String(l === id));
+  for (const key of ["by","title","intro","try","instructions","result","clearRule","explain","why","learn","local","sub"])
+    el(key).textContent = w[key];
+  for (const p of ["A","B"]) {
+    el(p+"plan").textContent = w.plan + " " + p;
+    for (const key of ["price","clear","pending","best","worst","cap"])
+      el(p+key+"Label").textContent = w[key];
+  }
+  el("learn").href = links[l];
+  render();
+}
+
+function example(price) {
+  for (const [id, n] of Object.entries({Aprice:"56.00", Aclear:5, Apending:1, Bprice:price, Bclear:8, Bpending:1}))
+    el(id).value = String(n);
+  render();
+}
+for (const l of Object.keys(words)) el(l).addEventListener("click", () => select(l));
+for (const [id, n] of [["below","74.66"],["above","74.67"],["base","72.00"]])
+  el(id).addEventListener("click", () => example(n));
+for (const p of ["A","B"]) for (const k of ["price","clear","pending"]) el(p+k).addEventListener("input", render);
+example("74.66");
+select("en");
+</script>
+</body></html>

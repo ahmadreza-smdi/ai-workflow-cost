@@ -6,6 +6,12 @@ An offline, dependency-free Python CLI by [Ahmadreza Samadi](https://a-samadi.co
 
 Count what the whole attempt costs, then divide by distinct results accepted under a stated criterion. Retries and failed attempts still cost money. This utility totals your ledger; it does not decide whether a result is correct.
 
+## Can a one-cent change affect the cost per resolved ticket?
+
+**Both plans can show $9.33 per fix.** In this fictional trial, A has five confirmed fixes and B has eight. Each has one left to check. At $74.66 for the batch, B costs less per fix in all four outcomes. At $74.67, A can win. [Trace the seven-day follow-up](https://a-samadi.com/studies/ai-cost-per-resolution/).
+
+[Download the offline calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/resolution-cost-v1.0.0/Samadi-Resolution-Cost.html) · [Check the numbers](examples/resolution/README.md) · [فارسی](examples/resolution/README.fa.md) · [العربية](examples/resolution/README.ar.md)
+
 ## What does it cost to finish the last case?
 
 **In this fictional test, two support teams each resolve two of four tickets.** A spends $24 and B spends $20. The repair left in B’s queue costs $8. The return left in A’s costs $2. Add the same address check to both and A finishes for $2 less. [Check the six examples](examples/completion/README.md) · [فارسی](examples/completion/README.fa.md) · [العربية](examples/completion/README.ar.md)

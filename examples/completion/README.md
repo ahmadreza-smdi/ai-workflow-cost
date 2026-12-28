@@ -6,6 +6,8 @@
 
 [Offline calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost.html) · [Complete ZIP](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost-1.0.zip) · [Download a citation](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost.ris)
 
+[What if a resolved ticket comes back?](../resolution/README.md)
+
 ## The missing detail in cost per resolved ticket
 
 In this fictional support trial, A has spent $12 per resolved ticket and B has spent $10. Both teams finished the receipt request. A also handled the repair. B also handled the return. Both still need to check the address.

@@ -6,6 +6,8 @@
 
 [حاسبة دون اتصال](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost.html) · [الحزمة الكاملة](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost-1.0.zip) · [تنزيل المرجع](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost.ris)
 
+[كيف تتغيّر التكلفة إذا عادت المشكلة بعد حلّها؟](../resolution/README.ar.md)
+
 ## ما الذي تغفله تكلفة التذكرة المحلولة؟
 
 في هذا المثال الافتراضي للدعم، بلغت تكلفة التذكرة المحلولة حتى الآن ١٢ دولارًا للأولى و١٠ دولارات للثانية. أنجزتا طلب الإيصال. أنجزت الأولى أيضًا طلب الإصلاح، والثانية طلب الإرجاع. وفي الحالتين بقي التحقق من العنوان.

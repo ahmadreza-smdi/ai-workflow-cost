@@ -6,6 +6,8 @@
 
 [ماشین‌حساب آفلاین](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost.html) · [بستهٔ کامل](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost-1.0.zip) · [دریافت استناد](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost.ris)
 
+[اگر مشکل پس از رفع آن برگردد، هزینهٔ هر مورد چقدر است؟](../resolution/README.fa.md)
+
 ## هزینهٔ هر درخواست حل‌شده چه چیزی را نشان نمی‌دهد؟
 
 در این آزمون فرضی پشتیبانی، هزینهٔ هر درخواست حل‌شده تا اینجا در روش اول ۱۲ دلار و در روش دوم ۱۰ دلار است. هر دو درخواست رسید را انجام داده‌اند. در روش اول تعمیر و در روش دوم مرجوعی هم انجام شده است. در هر دو روش باید نشانی بررسی شود.
