@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this note and the BANKING77 creators when using the example data."
+type: software
+title: "When 90.0% falls short in an AI support trial"
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+version: "1.0"
+url: "https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/support-target-v1.0.0/examples/target"
+date-released: 2026-12-28

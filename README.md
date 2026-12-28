@@ -6,6 +6,12 @@ An offline, dependency-free Python CLI by [Ahmadreza Samadi](https://a-samadi.co
 
 Count what the whole attempt costs, then divide by distinct results accepted under a stated criterion. Retries and failed attempts still cost money. This utility totals your ledger; it does not decide whether a result is correct.
 
+## Does 90.0% accuracy pass an AI support trial?
+
+**2,040 correct decisions out of 2,267 round to 90.0%. A strict 90% target requires 2,041.** In this BANKING77 simulation the model handed 813 other requests to people. A second model met the target but needed 818 handoffs. Could your team review that many?
+
+[Check the counts offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/support-target-v1.0.0/Samadi-Support-Target.html) · [Study and ten comparisons](examples/target/README.md) · [فارسی](examples/target/README.fa.md) · [العربية](examples/target/README.ar.md)
+
 ## Can you measure AI errors by reviewing the hardest cases?
 
 The 308 closest calls contained **206 mismatches (66.9%)**. Across all 3,080 English BANKING77 requests the same model disagreed with the reference labels **20.1%** of the time. [Compare the three review plans](https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/review-audit-v1.0.0/examples/audit) and see what changes when 62 checks go to a random sample.

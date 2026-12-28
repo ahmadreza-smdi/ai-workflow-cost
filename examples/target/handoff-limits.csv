@@ -1,0 +1,11 @@
+split,model,subset,requests,routed,matches,target_percent,minimum_matches,accuracy_met,handoffs,handoff_limit,over_limit,capacity_met,both_met
+1,words,all,3080,2267,2040,90,2041,False,813,815,0,True,False
+1,pairs,all,3080,2262,2059,90,2036,True,818,815,3,False,False
+2,words,all,3080,2463,2161,90,2217,False,617,815,0,True,False
+2,pairs,all,3080,2457,2170,90,2212,False,623,815,0,True,False
+3,words,all,3080,2390,2143,90,2151,False,690,815,0,True,False
+3,pairs,all,3080,2335,2098,90,2102,False,745,815,0,True,False
+4,words,all,3080,2237,2039,90,2014,True,843,815,28,False,False
+4,pairs,all,3080,2223,2011,90,2001,True,857,815,42,False,False
+5,words,all,3080,2318,2083,90,2087,False,762,815,0,True,False
+5,pairs,all,3080,2197,2013,90,1978,True,883,815,68,False,False
