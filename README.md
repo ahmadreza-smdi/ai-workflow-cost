@@ -1,10 +1,18 @@
 # AI workflow cost ledger
 
-For teams recording AI attempts, review effort and cost under an explicit acceptance rule.
+Track AI cost per accepted result, including retries, human review and the work left after a failed attempt. Use the ledger for recorded costs and the separate calculator for projected costs.
 
 An offline, dependency-free Python CLI by [Ahmadreza Samadi](https://a-samadi.com/about.html), accompanying [AI cost per verified result](https://a-samadi.com/writing/ai-cost-per-verified-result.html).
 
 Count what the whole attempt costs, then divide by distinct results accepted under a stated criterion. Retries and failed attempts still cost money. This utility totals your ledger; it does not decide whether a result is correct.
+
+## What does it cost to finish the last case?
+
+**In this fictional test, two support teams each resolve two of four tickets.** A spends $24 and B spends $20. The repair left in B’s queue costs $8. The return left in A’s costs $2. Add the same address check to both and A finishes for $2 less. [Check the six examples](examples/completion/README.md) · [فارسی](examples/completion/README.fa.md) · [العربية](examples/completion/README.ar.md)
+
+[Download the offline completion cost calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost.html) · [Get the input files, code and tests](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/completion-cost-v1.0.0/Samadi-Completion-Cost-1.0.zip)
+
+For a quick estimate of what you have already spent, use the AI agent cost calculator in [English](https://a-samadi.com/tools/ai-agent-cost-calculator/) or [Persian](https://a-samadi.com/fa/tools/ai-agent-cost-calculator/). The [Arabic calculator](https://a-samadi.com/ar/tools/compare-ai-offers/) compares two offers. Count failed attempts and human review before adding any future costs.
 
 ## Does 90.0% accuracy pass an AI support trial?
 

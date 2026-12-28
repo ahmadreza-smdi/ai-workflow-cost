@@ -1,0 +1,7 @@
+estimate,cases,accepted_A,accepted_B,spent_A,spent_B,A_low,A_high,B_low,B_high,B_minus_A_low,B_minus_A_high,lower_cost
+quote4,3,3,2,24,18.4,24.00,24.00,22.40,22.40,-1.60,-1.60,B_lower
+tie,3,3,2,24,18.4,24.00,24.00,24.00,24.00,0.00,0.00,equal
+redo,3,3,2,24,18.4,24.00,24.00,26.40,26.40,2.40,2.40,A_lower
+uncertain,3,3,2,24,18.4,24.00,24.00,22.40,26.40,-1.60,2.40,either_lower
+repair,4,2,2,24,20,29.00,35.00,31.00,37.00,2.00,2.00,A_lower
+return,4,2,2,24,20,35.00,41.00,25.00,31.00,-10.00,-10.00,B_lower

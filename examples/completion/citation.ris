@@ -1,0 +1,8 @@
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - AI workflow cost calculator for unfinished cases
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/completion-cost-v1.0.0
+N1  - Fictional cases. Completing a shared case is assumed to cost exactly the same after either workflow.
+ER  -

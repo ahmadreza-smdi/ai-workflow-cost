@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6O3FHc0iFg31X9GxLe1EJ0RiOAhPhKb44dxUae6JsOM='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>AI workflow completion cost · Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef7f6;color:#14383b;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(72rem,94%);margin:auto;padding:1.6rem 0}
+header,nav,.presets{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:1.4rem}
+header strong{font-size:1.1rem}
+h1{font-size:clamp(1.8rem,4vw,3rem);margin:.5rem 0;letter-spacing:-.02em;line-height:1.24}
+:lang(ar) h1,:lang(fa) h1{letter-spacing:normal}
+h2{font-size:1.25rem;line-height:1.35;margin:.2rem 0 .7rem}
+p{margin:.5rem 0 1rem;max-width:76ch}
+header strong::before{content:'';display:inline-block;width:.78em;height:.78em;background:#1a736e;border-radius:50%;margin-inline-end:.6em}
+button,input{color:inherit;font:inherit;border:1px solid #6c898b;background:white;padding:.49rem .75rem;border-radius:.65rem;min-height:44px}
+button{cursor:pointer;font-weight:600}
+button[aria-pressed=true],button:hover{background:#0b5053;color:white}
+:focus-visible{outline:3px solid #b44f07;outline-offset:3px}
+section,.result{background:#fff;border-radius:1.15rem;padding:clamp(.9rem,2.4vw,1.8rem)}
+section{border:1px solid #d5e6e3}
+.result{color:#f3fffd;background:#0d4346;overflow-wrap:anywhere}
+article{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem;margin:1.1rem 0}
+input{display:block;width:100%;margin-top:.21rem;direction:ltr;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border:2px solid #a93c16}
+label{min-width:0;font-size:.95rem;font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.5rem 0 .8rem}
+fieldset{border:0;border-top:1px solid #c5d6d5;padding:0;min-width:0;margin:0}
+legend{font-weight:700;padding-inline:0 .6rem}
+#verdict{font-size:1.4rem;line-height:1.35;font-weight:700;color:#adf2dc}
+dl{margin:1rem 0}
+dd{font-size:clamp(1.16rem,2.2vw,1.65rem);font-variant-numeric:tabular-nums;margin:0 0 .8rem;font-weight:650}
+dt{border-top:1px solid #5b8584;padding:.6rem 0 .1rem}
+small,footer,section p{font-size:.95rem}
+a{color:#005d5a;text-underline-offset:.2em}
+footer{padding:1rem .35rem}
+details{margin:.6rem 0}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:48rem){article{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:24rem){.pair{grid-template-columns:minmax(0,1fr)}}
+@media print{body,.result{color:#000;background:white}nav,.presets{display:none}#verdict{color:#000}}
+</style></head>
+<body><main>
+<header><strong data-t="author"></strong><nav><button data-lang="en" lang="en">English</button><button data-lang="fa" lang="fa">فارسی</button><button data-lang="ar" lang="ar">العربية</button></nav></header>
+<noscript>Enable local JavaScript for the calculator. See the accompanying text guides for the worked examples. برای محاسبه جاوااسکریپت را فعال کنید. فعّل جافاسكربت للحساب.</noscript>
+<h1 data-t="title"></h1><p data-t="lead"></p>
+<div class="presets"><button data-example="0"></button><button data-example="1"></button><button data-example="2"></button><button data-example="3"></button><button data-example="4"></button><button data-example="5"></button></div>
+<p id="context" aria-live="polite"></p>
+<article><section>
+<h2 data-t="spent"></h2>
+<div class="pair"><label><span data-t="first"></span><input inputmode="decimal" autocomplete="off"></label><label><span data-t="second"></span><input inputmode="decimal" autocomplete="off"></label></div>
+<h2 data-t="remaining"></h2><p data-t="rule"></p>
+<fieldset><legend data-t="group1"></legend><div class="pair"><label><span data-t="low"></span><input inputmode="decimal" autocomplete="off"></label><label><span data-t="high"></span><input inputmode="decimal" autocomplete="off"></label></div></fieldset>
+<fieldset><legend data-t="group2"></legend><div class="pair"><label><span data-t="low"></span><input inputmode="decimal" autocomplete="off"></label><label><span data-t="high"></span><input inputmode="decimal" autocomplete="off"></label></div></fieldset>
+<fieldset><legend data-t="group3"></legend><div class="pair"><label><span data-t="low"></span><input inputmode="decimal" autocomplete="off"></label><label><span data-t="high"></span><input inputmode="decimal" autocomplete="off"></label></div></fieldset>
+</section>
+<div class="result" aria-live="polite" aria-atomic="true">
+<h2 data-t="result"></h2><p id="verdict"></p>
+<div id="totals"><dl>
+<dt data-t="aTotal"></dt><dd><bdi dir="ltr" id="aTotal"></bdi></dd>
+<dt data-t="bTotal"></dt><dd><bdi dir="ltr" id="bTotal"></bdi></dd>
+<dt data-t="difference"></dt><dd><bdi dir="ltr" id="diff"></bdi></dd>
+</dl><p data-t="explain"></p></div>
+<p data-t="limit"></p></div>
+</article>
+<section>
+<h2 data-t="why"></h2><p data-t="story"></p>
+<details><summary data-t="method"></summary><p data-t="math"></p><p data-t="privacy"></p></details>
+<a id="source" data-t="link"></a> · <a id="guide" data-t="guide"></a>
+</section>
+<footer data-t="credit"></footer>
+</main><script>const text = {"en": {"author": "Ahmadreza Samadi", "title": "What will it cost to finish the same work?", "lead": "Compare two workflows on the same cases. Count every attempt and every required review. Use one currency and one acceptance rule. The six examples are fictional.", "spent": "Amount already spent", "first": "Workflow A", "second": "Workflow B", "remaining": "Additional cost to finish", "rule": "Enter the total still needed in each group. Use the same amount twice for a firm quote. Enter zero only for an empty group or a known zero cost.", "group1": "Unfinished only in A", "group2": "Unfinished only in B", "group3": "Unfinished in both", "low": "Low", "high": "High", "result": "If every case is completed", "aCheaper": "A costs less.", "bCheaper": "B costs less.", "equal": "Both cost the same.", "aTie": "A costs less or ties.", "bTie": "B costs less or ties.", "both": "Either could cost less.", "error": "Check the highlighted amounts. Use plain numbers, up to 18 digits before the decimal point and 9 after. The low amount cannot exceed the high one.", "aTotal": "Total for A", "bTotal": "Total for B", "difference": "Difference, B minus A", "explain": "Positive means B costs more. A cost shared by both changes both totals equally. The dots separate the low and high values.", "limit": "Use this only when a shared case costs the same to finish after either workflow. These ranges do not tell you how likely an outcome is.", "why": "Why do overlapping ranges still give a clear answer?", "story": "Two support teams each clear two of four cases. A needs 2 more for a return. B needs 8 for a repair. Both need the same address check, costing 3 to 9. A finishes at 29 to 35 and B at 31 to 37. Whatever the address check costs, B pays 2 more.", "method": "How the calculation works", "math": "Add spending, outstanding work unique to that plan and shared work. For the smallest difference, take the low cost unique to B and the high cost unique to A. Reverse them for the largest difference. Use the same shared cost in each comparison.", "privacy": "Enter amounts without commas. Omit customer details. The calculator works offline and stores no inputs. External links open online.", "link": "Estimate spending so far", "guide": "Read the cases and sources", "credit": "Ahmadreza Samadi · 2026 · Version 1.0 · Fictional examples prepared with AI assistance. No independent review.", "custom": "Your estimates. Check all fields when switching examples.", "presets": ["Finish for 4", "Break even", "Redo for 8", "Quote range", "Repair costs more", "Return costs more"], "contexts": ["Manual A spent 24 and finished three cases. AI workflow B spent 18.40 and finished two. The last case costs another 4.", "B can spend 5.60 more on the unfinished case before it reaches A’s total.", "If B has to redo the last case for 8, the earlier cost still counts.", "A quote of 4 to 8 crosses the break-even point of 5.60.", "Both finish two of four cases. Only A needs the return. Only B needs the repair. Both need the same address check.", "Swap the prices of the repair and return. The number of cases and recorded spending stay fixed."], "url": "https://a-samadi.com/tools/ai-agent-cost-calculator/", "read": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/completion-cost-v1.0.0/examples/completion/README.md", "digits": "0123456789"}, "fa": {"author": "احمدرضا صمدی", "title": "تکمیل همهٔ پرونده‌ها چقدر هزینه دارد؟", "lead": "دو روش را با پرونده‌های یکسان مقایسه کنید. هزینهٔ هر تلاش و هر بررسی لازم را بشمارید. واحد پول و معیار قبولی ثابت باشد. شش مثال فرضی‌اند.", "spent": "هزینه تا اینجا", "first": "روش اول (A)", "second": "روش دوم (B)", "remaining": "هزینهٔ اضافی برای اتمام کار", "rule": "کل هزینهٔ باقی‌ماندهٔ هر گروه را وارد کنید. برای قیمت قطعی، یک عدد را دو بار بنویسید. فقط اگر گروه خالی است یا هزینه قطعاً صفر است، صفر وارد کنید.", "group1": "فقط در روش اول ناتمام است", "group2": "فقط در روش دوم ناتمام است", "group3": "در هر دو روش ناتمام است", "low": "کمینه", "high": "بیشینه", "result": "در صورت اتمام همهٔ پرونده‌ها", "aCheaper": "روش اول ارزان‌تر است.", "bCheaper": "روش دوم ارزان‌تر است.", "equal": "هزینهٔ دو روش برابر است.", "aTie": "روش اول ارزان‌تر یا هم‌هزینه است.", "bTie": "روش دوم ارزان‌تر یا هم‌هزینه است.", "both": "هر یک از دو روش ممکن است ارزان‌تر شود.", "error": "مبالغ مشخص‌شده را بررسی کنید. حداکثر ۱۸ رقم پیش از ممیز و ۹ رقم پس از آن بنویسید. کمینه نباید بیشتر از بیشینه باشد.", "aTotal": "مجموع هزینهٔ روش اول", "bTotal": "مجموع هزینهٔ روش دوم", "difference": "اختلاف هزینهٔ روش دوم منهای اول", "explain": "عدد مثبت یعنی روش دوم گران‌تر است. هزینهٔ مشترک هر دو مجموع را به یک اندازه تغییر می‌دهد. سه نقطه کمینه و بیشینه را از هم جدا می‌کند.", "limit": "فقط وقتی از این محاسبه استفاده کنید که تکمیل پروندهٔ مشترک پس از هر دو روش هزینهٔ یکسان داشته باشد. این بازه‌ها احتمال رخداد را نشان نمی‌دهند.", "why": "چطور با وجود هم‌پوشانی بازه‌ها پاسخ قطعی داریم؟", "story": "دو گروه پشتیبانی هر کدام دو پرونده از چهار پرونده را بسته‌اند. در روش اول ۲ واحد برای مرجوعی و در روش دوم ۸ واحد برای تعمیر لازم است. بررسی نشانی برای هر دو یکسان است و ۳ تا ۹ واحد هزینه دارد. هزینهٔ نهایی روش اول ۲۹ تا ۳۵ و روش دوم ۳۱ تا ۳۷ است. روش دوم در هر صورت ۲ واحد گران‌تر است.", "method": "روش محاسبه", "math": "هزینهٔ پرداخت‌شده، هزینهٔ باقی‌ماندهٔ مخصوص هر روش و هزینهٔ مشترک را جمع کنید. برای کمترین اختلاف، کمترین هزینهٔ مخصوص روش دوم و بیشترین هزینهٔ مخصوص روش اول را لحاظ کنید. برای بیشترین اختلاف برعکس عمل کنید. در هر مقایسه هزینهٔ مشترک یکسان است.", "privacy": "مبلغ را بدون جداکنندهٔ هزارگان وارد کنید. مشخصات مشتری را ننویسید. ابزار آفلاین است و ورودی‌ها را ذخیره نمی‌کند. پیوندها به اینترنت نیاز دارند.", "link": "برآورد هزینه تا اینجا", "guide": "مثال‌ها و منابع", "credit": "احمدرضا صمدی · ۲۰۲۶ · نسخهٔ ۱٫۰ · مثال‌های فرضی با کمک هوش مصنوعی تهیه شده‌اند و بررسی مستقل نشده‌اند.", "custom": "برآورد شما. پس از تغییر مثال همهٔ ورودی‌ها را بررسی کنید.", "presets": ["تکمیل با ۴", "نقطهٔ برابری", "تکرار با ۸", "بازهٔ هزینه", "تعمیر گران‌تر", "مرجوعی گران‌تر"], "contexts": ["در روش دستی سه پرونده با ۲۴ واحد و در روش هوش مصنوعی دو پرونده با ۱۸٫۴۰ واحد تکمیل شدند. برای پروندهٔ آخر ۴ واحد دیگر لازم است.", "روش دوم با ۵٫۶۰ واحد هزینهٔ بیشتر برای پروندهٔ ناتمام به مجموع روش اول می‌رسد.", "اگر انجام دوبارهٔ کار در روش دوم ۸ واحد هزینه داشته باشد، هزینهٔ قبلی همچنان حساب می‌شود.", "بازهٔ ۴ تا ۸ نقطهٔ برابری یعنی ۵٫۶۰ را در بر می‌گیرد.", "در هر روش دو پرونده از چهار پرونده تکمیل شده‌اند. مرجوعی فقط در روش اول و تعمیر فقط در روش دوم باقی مانده است. هر دو باید نشانی را بررسی کنند.", "هزینهٔ تعمیر و مرجوعی را جابه‌جا کنید. تعداد پرونده‌ها و هزینهٔ ثبت‌شده ثابت می‌ماند."], "url": "https://a-samadi.com/fa/tools/ai-agent-cost-calculator/", "read": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/completion-cost-v1.0.0/examples/completion/README.fa.md", "digits": "۰۱۲۳۴۵۶۷۸۹"}, "ar": {"author": "أحمدرضا صمدي", "title": "كم سيكلّف إتمام العمل نفسه؟", "lead": "قارن طريقتين على الحالات نفسها. احسب تكلفة كل محاولة وكل مراجعة مطلوبة. استخدم عملة واحدة ومعيار قبول ثابتًا. الأمثلة الستة افتراضية.", "spent": "ما أُنفق حتى الآن", "first": "الطريقة الأولى (A)", "second": "الطريقة الثانية (B)", "remaining": "التكلفة الإضافية لإتمام العمل", "rule": "أدخل إجمالي المبلغ المتبقي لكل مجموعة. إذا كان السعر ثابتًا فأدخله مرتين. استخدم الصفر فقط إذا كانت المجموعة فارغة أو كانت التكلفة صفرًا بالفعل.", "group1": "حالات لم تكتمل في الأولى فقط", "group2": "حالات لم تكتمل في الثانية فقط", "group3": "حالات لم تكتمل في الطريقتين", "low": "الحد الأدنى", "high": "الحد الأعلى", "result": "إذا اكتملت كل الحالات", "aCheaper": "الأولى أقل تكلفة.", "bCheaper": "الثانية أقل تكلفة.", "equal": "التكلفة متساوية.", "aTie": "الأولى أقل تكلفة أو تساوي الثانية.", "bTie": "الثانية أقل تكلفة أو تساوي الأولى.", "both": "قد تكون أيّ منهما أقل تكلفة.", "error": "راجع المبالغ المحدّدة. أدخل أرقامًا فقط بحد أقصى ١٨ رقمًا قبل الفاصلة العشرية و٩ بعدها. يجب ألا يتجاوز الحد الأدنى الحد الأعلى.", "aTotal": "إجمالي الأولى", "bTotal": "إجمالي الثانية", "difference": "الفرق بطرح تكلفة الأولى من الثانية", "explain": "القيمة الموجبة تعني أن الثانية أغلى. تغيّر التكلفة المشتركة الإجماليين بالمقدار نفسه. تفصل النقاط بين الحدين الأدنى والأعلى.", "limit": "استخدم الحساب فقط إذا كانت تكلفة إتمام الحالة المشتركة واحدة بعد أيّ من الطريقتين. لا تعبّر الحدود عن احتمالات.", "why": "كيف نعرف أيهما أغلى رغم تداخل النطاقين؟", "story": "أنجز كل فريق دعم حالتين من أربع. تحتاج الأولى إلى وحدتين لإتمام طلب إرجاع، والثانية إلى ٨ وحدات للإصلاح. يحتاج الفريقان إلى التحقق نفسه من العنوان بتكلفة بين ٣ و٩. تتراوح تكلفة الأولى بين ٢٩ و٣٥، والثانية بين ٣١ و٣٧. تظل الثانية أغلى بوحدتين مهما كانت تكلفة التحقق.", "method": "طريقة الحساب", "math": "اجمع ما أُنفق مع تكلفة العمل المتبقي الخاص بكل طريقة وتكلفة العمل المشترك. لحساب أصغر فرق، استخدم الحد الأدنى للتكلفة الخاصة بالثانية والحد الأعلى للتكلفة الخاصة بالأولى. اعكس الاختيار لحساب أكبر فرق. استخدم دائمًا القيمة المشتركة نفسها في المقارنة الواحدة.", "privacy": "أدخل المبالغ دون فواصل للآلاف ولا تكتب معلومات العملاء. تعمل الأداة دون اتصال ولا تحفظ المدخلات. فتح الروابط يتطلب اتصالًا.", "link": "مقارنة تكلفة عرضين", "guide": "الأمثلة والمصادر", "credit": "أحمدرضا صمدي · ٢٠٢٦ · الإصدار ١٫٠ · أمثلة افتراضية أُعدّت بمساعدة الذكاء الاصطناعي ولم تخضع لمراجعة مستقلة.", "custom": "تقديراتك الخاصة. راجع كل الحقول عند الانتقال بين الأمثلة.", "presets": ["إتمام مقابل ٤", "نقطة التعادل", "إعادة مقابل ٨", "نطاق السعر", "الإصلاح أغلى", "الإرجاع أغلى"], "contexts": ["أتمّت الأولى يدويًا ثلاث حالات مقابل ٢٤. أتمّت الثانية بالذكاء الاصطناعي حالتين مقابل ١٨٫٤٠. تحتاج الحالة الأخيرة إلى ٤ إضافية.", "تتعادل التكلفتان إذا أنفقت الثانية ٥٫٦٠ إضافية لإتمام الحالة المتبقية.", "إذا أعادت الثانية العمل مقابل ٨، تظل التكلفة السابقة محسوبة.", "يقع مبلغ التعادل ٥٫٦٠ داخل نطاق السعر من ٤ إلى ٨.", "أنجز كل فريق حالتين من أربع. بقي طلب الإرجاع لدى الأول فقط والإصلاح لدى الثاني فقط. كلاهما يحتاج إلى التحقق نفسه من العنوان.", "بدّل سعري الإصلاح والإرجاع. يظل عدد الحالات والمبلغ المنفق ثابتين."], "url": "https://a-samadi.com/ar/tools/compare-ai-offers/", "read": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/completion-cost-v1.0.0/examples/completion/README.ar.md", "digits": "٠١٢٣٤٥٦٧٨٩"}};
+const samples = [["24", "18.4", "0.00", "0.00", "4.00", "4.00", "0.00", "0.00"], ["24", "18.4", "0.00", "0.00", "5.60", "5.60", "0.00", "0.00"], ["24", "18.4", "0.00", "0.00", "8.00", "8.00", "0.00", "0.00"], ["24", "18.4", "0.00", "0.00", "4.00", "8.00", "0.00", "0.00"], ["24", "20", "2.00", "2.00", "8.00", "8.00", "3.00", "9.00"], ["24", "20", "8.00", "8.00", "2.00", "2.00", "3.00", "9.00"]];
+"use strict";
+const by = id => document.getElementById(id);
+const tr = (key) => text[lang][key];
+const digits = s => String(s).replace(/[0-9]/g, c => tr("digits")[Number(c)]).replace(/\./g,lang==="en"?".":"٫");
+const scale = 1000000000n;
+function units(s) {
+  const clean = s.trim().replace(/[۰-۹٠-٩]/g,x=>String(x.charCodeAt(0)%16)).replace(/٫/g,".");
+  if (!/^(?:\d{1,18}(?:\.\d{1,9})?|\.\d{1,9})$/.test(clean)) return null;
+  const [whole,part=""] = clean.split(".");
+  return BigInt(whole||0)*scale + BigInt(part.padEnd(9,"0"));
+}
+function money(n) {
+  const x = n < 0n ? -n : n;
+  const decimals = String(x%scale).padStart(9,"0").replace(/0+$/,"").padEnd(2,"0");
+  return digits((n<0n?"−":"")+String(x/scale)+"."+decimals);
+}
+function range(x,y) {return x===y ? money(x) : money(x)+" … "+money(y);}
+function calculate([a,b,l,h,r,t,s,u]) {
+  const lo=b+r-a-h,hi=b+t-a-l;
+  const verdict=lo>0n?"aCheaper":hi<0n?"bCheaper":lo===hi?"equal":lo===0n?"aTie":hi===0n?"bTie":"both";
+  return {a:[a+l+s,a+h+u],b:[b+r+s,b+t+u],diff:[lo,hi],verdict};
+}
+const fields=Array.from(document.querySelectorAll("input"));
+function recalc() {
+  const amounts=fields.map(f=>units(f.value));
+  const invalid=amounts.map(x=>x===null);
+  for(const i of [2,4,6]){
+    if(!invalid[i] && !invalid[i+1] && amounts[i]>amounts[i+1]) invalid[i]=invalid[i+1]=true;
+  }
+  fields.forEach((f,i)=>f.setAttribute("aria-invalid",String(invalid[i])));
+  const bad=invalid.includes(true);
+  by("totals").hidden=bad;
+  by("verdict").textContent=bad?tr("error"):"";
+  for(const id of ["aTotal","bTotal","diff"]) by(id).textContent="";
+  if(bad) return;
+  const result=calculate(amounts);
+  by("aTotal").textContent=range(...result.a);
+  by("bTotal").textContent=range(...result.b);
+  by("diff").textContent=range(...result.diff);
+  by("verdict").textContent=tr(result.verdict);
+}
+function replay(i) {
+  fields.forEach((f,k)=>{f.value=digits(samples[i][k]);});
+  by("context").textContent=tr("contexts")[i];
+  document.body.dataset.which=String(i);
+  recalc();
+}
+function language(code) {
+  lang=code;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="en"?"ltr":"rtl";
+  document.title=tr("title")+" · "+tr("author");
+  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=tr(el.dataset.t);});
+  document.querySelectorAll("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));
+  document.querySelectorAll("[data-example]").forEach(el=>el.textContent=tr("presets")[Number(el.dataset.example)]);
+  by("source").href=tr("url");
+  by("guide").href=tr("read");
+  const current=document.body.dataset.which;
+  by("context").textContent=current===undefined?tr("custom"):tr("contexts")[Number(current)];
+  fields.forEach(f=>{if(units(f.value)!==null) f.value=digits(f.value.trim().replace(/[۰-۹٠-٩]/g,x=>String(x.charCodeAt(0)%16)).replace(/٫/g,"."));});
+  recalc();
+}
+for(const button of document.querySelectorAll("[data-example]"))button.addEventListener("click",()=>replay(Number(button.dataset.example)));
+for(const button of document.querySelectorAll("[data-lang]"))button.addEventListener("click",()=>language(button.dataset.lang));
+fields.forEach(f=>f.addEventListener("input",()=>{
+  delete document.body.dataset.which;
+  by("context").textContent=tr("custom");
+  recalc();
+}));
+let lang="en";
+language(lang);
+replay(4);
+</script></body></html>

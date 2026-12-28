@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the calculator when reproducing these fictional scenarios. Include the equal shared cost assumption."
+type: software
+title: "AI workflow cost calculator for unfinished cases"
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+version: 1.0.0
+date-released: 2026-12-29
+url: "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/completion-cost-v1.0.0"
+repository-code: "https://github.com/ahmadreza-smdi/ai-workflow-cost"
+license: MIT
