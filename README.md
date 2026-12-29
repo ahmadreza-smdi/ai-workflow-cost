@@ -10,6 +10,13 @@ An offline, dependency-free Python CLI accompanying [AI cost per verified result
 
 Count what the whole attempt costs, then divide by distinct results accepted under a stated criterion. Retries and failed attempts still cost money. This utility totals your ledger; it does not decide whether a result is correct.
 
+## AI API subscription vs pay as you go
+
+**Can the same 12,000 requests cost $900 more on the same plan?** Yes, if the monthly allowance expires. In this fictional example, steady usage costs $1,800 on a subscription. Six busy months and six quiet months cost $2,700. Paying per request costs $2,400 either way. The choice changes even though the annual total and the number of billed retries stay the same.
+
+[Download the offline AI API cost calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/monthly-usage-v1.0.0/Samadi-AI-Monthly-Usage.html) · [Check the break-even point](examples/monthly-usage/README.md) · [فارسی](examples/monthly-usage/README.fa.md) · [العربية](examples/monthly-usage/README.ar.md)
+
+
 ## Can OpenTelemetry count the same LLM cost twice?
 
 In a fictional quote review, **Plan A costs $0.50 per accepted task**. Adding the agent summaries to the model calls again makes it look like $0.68. Plan B stays at $0.62. [Try the five checkboxes offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/otel-v1.0.0/Samadi-Trace-Cost.html) or [check the 32 combinations](otel/scenarios.csv).

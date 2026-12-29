@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: Cite the calculator using the author, version and release URL below.
+type: software
+title: 'AI API subscription vs pay as you go: the cost of monthly resets'
+authors:
+- family-names: Samadi
+  given-names: Ahmadreza
+  website: https://a-samadi.com/about.html
+version: 1.0.0
+date-released: '2026-12-29'
+repository-code: https://github.com/ahmadreza-smdi/ai-workflow-cost
+url: https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/monthly-usage-v1.0.0
+license: MIT
+abstract: A fictional comparison of annual API bills under expiring monthly allowances.
+  Prepared with AI assistance without independent review.
