@@ -1,0 +1,89 @@
+TY  - RPRT
+AU  - Samadi, Ahmadreza
+TI  - Can an AI retry save money while the total bill rises?
+PY  - 2026
+PB  - GitHub
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/retry-evidence-v1.0.0
+N1  - Post hoc replay of simulated telecom tasks. Credit Barres et al. for the simulations. https://arxiv.org/abs/2506.07982
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - AI agent retry cost calculator · When does a second attempt pay?
+PY  - 2026
+PB  - GitHub
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/retry-cost-v1.0.0
+N1  - One retry with illustrative prices. Credit Barres et al. for the simulations. https://arxiv.org/abs/2506.07982
+ER  -
+
+TY  - RPRT
+AU  - Samadi, Ahmadreza
+TI  - What does a second test buy for an AI support agent?
+PY  - 2026
+PB  - GitHub
+ET  - 0.3.0
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/v0.3.0/examples/retest
+N1  - The same four runs also power the retry estimates. Credit Barres et al. for the simulations. https://arxiv.org/abs/2506.07982
+ER  -
+
+TY  - RPRT
+AU  - Samadi, Ahmadreza
+TI  - Can you measure AI errors by reviewing the hardest cases?
+PY  - 2026
+PB  - GitHub
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/review-audit-v1.0.0/examples/audit
+N1  - A deliberately selected queue overstates disagreement here. Credit Casanueva et al. for BANKING77. https://aclanthology.org/2020.nlp4convai-1.5/
+ER  -
+
+TY  - RPRT
+AU  - Samadi, Ahmadreza
+TI  - When 90.0% falls short in an AI support trial
+PY  - 2026
+PB  - GitHub
+ET  - 1.0
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/support-target-v1.0.0/examples/target
+N1  - The target applies to routed cases. The other 813 go to review. Credit Casanueva et al. for BANKING77. https://aclanthology.org/2020.nlp4convai-1.5/
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - AI workflow cost calculator for unfinished cases
+PY  - 2026
+PB  - GitHub
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/completion-cost-v1.0.0
+N1  - Four fictional cases. The shared outstanding case costs the same under both plans.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - AI support cost per resolved ticket with follow-up pending
+PY  - 2026
+PB  - GitHub
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/resolution-cost-v1.0.0
+N1  - Twelve fictional issues with a seven-day check.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - AI workflow cost ledger
+PY  - 2026
+PB  - GitHub
+ET  - 0.2.0
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.2.0
+N1  - Fictional invoices. This cites the 0.2.0 software release containing the example.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - AI workflow cost ledger
+PY  - 2026
+PB  - GitHub
+ET  - 0.3.0
+UR  - https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.3.0
+N1  - Software reference. With zero accepted results the ratio is undefined.
+ER  -

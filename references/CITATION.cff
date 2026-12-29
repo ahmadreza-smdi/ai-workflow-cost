@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: Cite this analysis and credit the original τ²-bench team for the simulations.
+title: Can an AI retry save money while the total bill rises?
+type: software
+version: 1.0.0
+authors:
+- family-names: Samadi
+  given-names: Ahmadreza
+  website: https://a-samadi.com/about.html
+date-released: 2026-12-29
+license: MIT
+url: https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/retry-evidence-v1.0.0
+repository-code: https://github.com/ahmadreza-smdi/ai-workflow-cost

@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Can an AI retry save money while the total bill rises?",
+    "type": "report",
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/retry-evidence-v1.0.0",
+    "id": "Samadi2026RetryEvidence",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "note": "Post hoc replay of simulated telecom tasks. Credit Barres et al. for the simulations. https://arxiv.org/abs/2506.07982"
+  }
+]

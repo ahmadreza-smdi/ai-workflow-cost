@@ -2,6 +2,8 @@
 
 [Ahmadreza Samadi](https://a-samadi.com/about.html) · [AI agent retry cost calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-cost-v1.0.0/Samadi-AI-Retry-Cost.html) · [فارسی](examples/retry-cost/README.fa.md) · [العربية](examples/retry-cost/README.ar.md)
 
+**[Can an AI retry save money while the total bill rises?](references/README.md)** In a replay of 114 simulated tasks, the same 49 passed in either order. One order cost $16 extra. The other saved $19 but had the higher bill. [Compare your prices offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-Retry-Evidence.html) · [Find the right study to cite](references/Sources.md) · [فارسی](references/README.fa.md) · [العربية](references/README.ar.md)
+
 Track AI cost per accepted result, including retries, human review and the work left after a failed attempt. Use the ledger for recorded costs and the separate calculator for projected costs.
 
 An offline, dependency-free Python CLI accompanying [AI cost per verified result](https://a-samadi.com/writing/ai-cost-per-verified-result.html).
@@ -204,6 +206,10 @@ Developed with AI assistance and synthetic CLI tests. No performed customer eval
 Read each project's input rules and limits before use. Running one tool does not verify another tool's inputs or results.
 
 ## How to cite
+
+[Choose a source by business question](references/Sources.md) · [راهنمای ارجاع](references/Sources.fa.md) · [دليل المراجع](references/Sources.ar.md)
+
+For a reference manager, download one collection of nine versioned records in [RIS](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-AI-Cost-References.ris), [BibTeX](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-AI-Cost-References.bib) or [CSL JSON](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-AI-Cost-References.csl.json). The guide identifies studies that use the same test cases.
 
 For the software, cite Samadi, Ahmadreza (2026). [AI workflow cost ledger, version 0.3.0](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.3.0). GitHub.
 

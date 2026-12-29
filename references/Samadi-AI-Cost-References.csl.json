@@ -1,0 +1,200 @@
+[
+  {
+    "title": "Can an AI retry save money while the total bill rises?",
+    "type": "report",
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/retry-evidence-v1.0.0",
+    "id": "Samadi2026RetryEvidence",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "note": "Post hoc replay of simulated telecom tasks. Credit Barres et al. for the simulations. https://arxiv.org/abs/2506.07982"
+  },
+  {
+    "title": "AI agent retry cost calculator · When does a second attempt pay?",
+    "type": "software",
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/retry-cost-v1.0.0",
+    "id": "Samadi2026RetryCost",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "note": "One retry with illustrative prices. Credit Barres et al. for the simulations. https://arxiv.org/abs/2506.07982"
+  },
+  {
+    "title": "What does a second test buy for an AI support agent?",
+    "type": "report",
+    "version": "0.3.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/v0.3.0/examples/retest",
+    "id": "samadi2026retest",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "note": "The same four runs also power the retry estimates. Credit Barres et al. for the simulations. https://arxiv.org/abs/2506.07982"
+  },
+  {
+    "title": "Can you measure AI errors by reviewing the hardest cases?",
+    "type": "report",
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/review-audit-v1.0.0/examples/audit",
+    "id": "samadi2026reviewaudit",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "note": "A deliberately selected queue overstates disagreement here. Credit Casanueva et al. for BANKING77. https://aclanthology.org/2020.nlp4convai-1.5/"
+  },
+  {
+    "title": "When 90.0% falls short in an AI support trial",
+    "type": "report",
+    "version": "1.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/support-target-v1.0.0/examples/target",
+    "id": "samadi-routing-target-2026",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "note": "The target applies to routed cases. The other 813 go to review. Credit Casanueva et al. for BANKING77. https://aclanthology.org/2020.nlp4convai-1.5/"
+  },
+  {
+    "title": "AI workflow cost calculator for unfinished cases",
+    "type": "software",
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/completion-cost-v1.0.0",
+    "id": "Samadi2026Completion",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "note": "Four fictional cases. The shared outstanding case costs the same under both plans."
+  },
+  {
+    "title": "AI support cost per resolved ticket with follow-up pending",
+    "type": "software",
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/resolution-cost-v1.0.0",
+    "id": "Samadi2026Resolution",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "note": "Twelve fictional issues with a seven-day check."
+  },
+  {
+    "title": "AI workflow cost ledger",
+    "type": "software",
+    "version": "0.2.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.2.0",
+    "id": "Samadi2026Overlap",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "note": "Fictional invoices. This cites the 0.2.0 software release containing the example."
+  },
+  {
+    "title": "AI workflow cost ledger",
+    "type": "software",
+    "version": "0.3.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.3.0",
+    "id": "Samadi2026Ledger",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "note": "Software reference. With zero accepted results the ratio is undefined."
+  }
+]
