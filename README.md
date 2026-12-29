@@ -2,6 +2,10 @@
 
 [Ahmadreza Samadi](https://a-samadi.com/about.html) · [AI agent retry cost calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-cost-v1.0.0/Samadi-AI-Retry-Cost.html) · [فارسی](examples/retry-cost/README.fa.md) · [العربية](examples/retry-cost/README.ar.md)
 
+**[Can a $7.50 AI result cost more than an $8 manual job?](docs/unit-cost/README.md)** Yes. In a fictional batch, two teams each spend $75 on retries and recover ten requests. One pays $11 more than manual completion. The other saves $1.
+
+[محاسبه هزینه هوش مصنوعی برای هر نتیجه](docs/unit-cost/README.fa.md) · [حاسبة تكلفة الذكاء الاصطناعي وطريقة المقارنة](docs/unit-cost/README.ar.md)
+
 **[Can an AI retry save money while the total bill rises?](references/README.md)** In a replay of 114 simulated tasks, the same 49 passed in either order. One order cost $16 extra. The other saved $19 but had the higher bill. [Compare your prices offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-Retry-Evidence.html) · [Find the right study to cite](references/Sources.md) · [فارسی](references/README.fa.md) · [العربية](references/README.ar.md)
 
 **[Which failures should an AI agent retry?](examples/retry-routing/README.md)** In a fictional batch, retrying just the floor plans costs $595 or $604 depending on how much review time they use. Retrying everything costs $599 in both cases. [Try the offline calculator](https://raw.githubusercontent.com/ahmadreza-smdi/ai-workflow-cost/main/examples/retry-routing/Samadi-Retry-Routing-1.0.zip) · [فارسی](examples/retry-routing/README.fa.md) · [العربية](examples/retry-routing/README.ar.md)
