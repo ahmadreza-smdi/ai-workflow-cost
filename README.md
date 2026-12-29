@@ -14,6 +14,8 @@ In a replay of 114 simulated telecom tasks, one retry saved $1 on average across
 
 [See which failures a retry fixed](examples/retry-cost/README.md) · [Download the data, calculator and tests](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-cost-v1.0.0/Samadi-AI-Retry-Cost.zip)
 
+If handoffs have different prices, [check which ten successful retries save money](https://a-samadi.com/studies/ai-retry-cost/).
+
 ## Can a one-cent change affect the cost per resolved ticket?
 
 **Both plans can show $9.33 per fix.** In this fictional trial, A has five confirmed fixes and B has eight. Each has one left to check. At $74.66 for the batch, B costs less per fix in all four outcomes. At $74.67, A can win. [Trace the seven-day follow-up](https://a-samadi.com/studies/ai-cost-per-resolution/).

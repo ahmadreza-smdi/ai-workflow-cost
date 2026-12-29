@@ -10,6 +10,12 @@ For each task, read its reward in trial order 0, 1, 2, 3. A score of 1 counts as
 
 The [earlier retest study](https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/v0.3.0/examples/retest) asked whether passing a second screen helps confirm an initial pass. This analysis follows tasks that **failed** their first attempt. It uses no new model calls. The rules, cost calculations and software are my secondary analysis. The MIT license covers the original software. The upstream authors retain their rights in the original benchmark.
 
+## Related work and a different pricing assumption
+
+Wei-Jung Huang’s preprint [The Retry Tax](https://arxiv.org/abs/2611.29133) studies repeated attempts on the same task and distinguishes the cost per completion from the cost of each additional completion. Like that work, this example reorders previously recorded trials. Here I use simulated telecom outcomes and compare the extra spend with a fixed price for human completion.
+
+When the price varies by task, the savings formula becomes the sum of the human charges avoided on recovered tasks minus the total cost of retries and checks. The [two-price example](https://a-samadi.com/studies/ai-retry-cost/) holds the number of successes constant to show why the result can change sign. It uses fictional prices and cases.
+
 ## What changes between options?
 
 Fix one order of the four trials for the whole batch. Work through that order without replacement. For a cap of two, attempt every task once and retry every initial failure once. Stop a task on its first pass. Send the remaining tasks to a person at a fixed completion price. At cap zero all 114 tasks go straight to a person. Each attempt includes the agent, tools and a check, whether or not it passes.

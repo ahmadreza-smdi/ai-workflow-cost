@@ -44,5 +44,10 @@ The first attempts passed 39 of 114 tasks on average. Applying that rate to the 
 A useful pilot records the initial verdict, the second verdict, checking time and the cost of completing each outstanding task. If a repeat could post the same payment twice, change user data or leave unfinished work behind, first establish a safe reset and include the cost of cleanup. The replay assumes a fresh start and a correct verdict after each attempt.
 
 These are reused simulation scores from separate runs. The twelve pairs overlap. They cannot establish production savings or a probability of success. I chose the example after inspecting the results. Prepared with AI assistance, without independent review.
+## What if handoffs have different prices?
+
+Suppose a second attempt costs $1 for each of 75 failures and fixes ten. Restoring a missing photo would have cost a person $4 per request. Correcting a floor plan would have cost $16. Fix two plans and eight photos and you spend $11 extra. Fix three plans and seven photos and you save $1. The success count stays the same.
+
+[Check all eleven combinations and try the two-price calculator](https://a-samadi.com/studies/ai-retry-cost/). This separate example uses fictional requests and prices.
 
 [Method, four configurations and data sources](METHOD.md) · [Full package](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-cost-v1.0.0/Samadi-AI-Retry-Cost.zip) · [Cite this software](citation.ris) · [Release](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/retry-cost-v1.0.0)
