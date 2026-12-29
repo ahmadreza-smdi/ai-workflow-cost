@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rDAiuyhfB9etQ0ci04mcdAYSjeekZLgu2IBi8AwFnCY='; style-src 'sha256-GMftzEKIYpThhCbFvNUF6gBWCxFw62BPKM097v7ibs8='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Which failed requests should an AI agent retry? | Ahmadreza Samadi</title>
+<style>*{box-sizing:border-box}
+body{margin:0;color:#153b43;background:#f2f9f8;font:17px/1.65 system-ui,sans-serif;background-image:linear-gradient(120deg,#c8f4e3,transparent 58%),linear-gradient(230deg,#d9ebff,transparent 60%);background-repeat:no-repeat;background-size:100% 24rem}
+[dir=rtl] body{line-height:1.9}
+main{width:min(69rem,94%);margin:auto;padding:2rem 0} header{max-width:49rem} h1,h2,p{margin:0 0 .72rem} h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.45}h2{font-size:1.26rem}
+a{color:#065552;text-underline-offset:.2em}small,footer,aside{color:#385760;font-size:.92rem}footer{margin-top:1rem}
+.group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1rem;margin-top:1rem}
+section{min-width:0;background:#fff;border:1px solid #c2dcd8;border-radius:1.3rem;padding:clamp(.85rem,2.8vw,1.65rem)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.8rem;margin-block:1rem}label{display:flex;flex-direction:column;justify-content:space-between;gap:.32rem;font-size:.94rem}
+input,button{min-height:44px;font:inherit;border:1px solid #51817c;border-radius:.63rem;padding:.36rem .7rem}input{width:100%;background:#f7fbfa;color:#14323e}button{cursor:pointer;background:#125f5c;color:white;font-size:.92rem}
+[aria-invalid=true]{border:2px solid #8e2c36;background:#ffeff1}
+:focus-visible{outline:3px solid #195ab2;outline-offset:3px}
+.buttons{display:flex;flex-wrap:wrap;gap:.42rem}
+#answer{background:#d9f6ec;color:#104a48;padding:.72rem .95rem;border-radius:.8rem;font-weight:650}
+dl{margin:.65rem 0}dl div{display:flex;align-items:baseline;gap:.6rem;justify-content:space-between;border-bottom:1px solid #dae7e8;padding-block:.56rem;flex-wrap:wrap}
+dd{margin:0;font:700 1.14rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}dl+dl{color:#135853;font-size:.94rem}small{display:block}
+</style></head>
+<body><main><header><small>AI retry costs · Fictional batch</small>
+<h1>Which failed requests should an AI agent retry?</h1><p>A team has 25 floor plans and 50 photos to fix. When all 75 jobs get one retry, ten pass. How does the bill change if you retry only one group and send the rest straight to staff?</p><p><a href="https://a-samadi.com/about.html">Ahmadreza Samadi</a> · <a href="https://a-samadi.com/studies/ai-retry-cost/#review">Read the study</a></p></header>
+<noscript><p>Enable JavaScript for the calculator. In the example the plans-only bill ties the $599 all-retry bill at 14 minutes.</p></noscript>
+<div class="group">
+<section><h2>What did the retries cost?</h2><p>Restore an example by choosing how much of the 30-minute review went to plans.</p><div class="buttons"><button type="button" data-case="6">6 minutes</button><button type="button" data-case="14">14 minutes</button><button type="button" data-case="24">24 minutes</button></div>
+<div class="grid"><label for="wins">Floor plans fixed out of ten successes<input dir="ltr" id="wins" value="3" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="minutes">Total review minutes across all retries<input dir="ltr" id="minutes" value="30" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="planMinutes">Minutes spent checking plan retries<input dir="ltr" id="planMinutes" value="6" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="hourly">Review cost per hour<input dir="ltr" id="hourly" value="30" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="attempt">Machine cost per retry<input dir="ltr" id="attempt" value="0.80" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="plan">Manual cost per plan<input dir="ltr" id="plan" value="16" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="photo">Manual cost per photo<input dir="ltr" id="photo" value="4" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="routing">Fee to select one group per batch<input dir="ltr" id="routing" value="20" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label></div><small id="hint">Use whole counts and up to two decimals for other values. Use one currency, up to 999999.99 per field and no thousands separators.</small></section>
+<section><h2>Cost to finish all 75 jobs</h2><p id="answer" role="status" aria-live="polite" aria-atomic="true"></p>
+<dl><div><dt id="label-manual">Manual only</dt><dd id="manual" dir="auto">—</dd></div><div><dt id="label-all">Retry both groups</dt><dd id="all" dir="auto">—</dd></div><div><dt id="label-plans">Retry plans only</dt><dd id="plans" dir="auto">—</dd></div><div><dt id="label-photos">Retry photos only</dt><dd id="photos" dir="auto">—</dd></div></dl>
+<dl><div><dt id="label-photo-minutes">Minutes checking photos</dt><dd id="photo-minutes" dir="auto">—</dd></div><div><dt id="label-fee">Fee at parity for the cheaper single group</dt><dd id="fee" dir="auto">—</dd></div><div><dt id="label-delta">Extra saving from having a choice of groups</dt><dd id="delta" dir="auto">—</dd></div></dl>
+<aside>The fee at parity is the most you could pay to select the cheaper group and tie the better of manual work and retrying everything. Extra saving compares the cheapest of all four options with the better of those two. Values are rounded to two decimals after comparison.</aside></section></div>
+<footer><p>Use a split you can observe before making the decision about future batches. Include review of failed attempts. The fee applies only if one group gets retries. Staff finish unresolved cases. The calculation assumes the same outcomes and review times for the retained group and excludes the common first attempt.</p><p>Runs on this device. Invented prices and times. Prepared with AI assistance, without independent review.</p></footer>
+</main><script type="application/json" id="words">{"digits": "0123456789", "dot": ".", "best": "Lowest cost ·", "tie": "Equal lowest cost ·", "none": "No nonnegative fee", "error": "Check the marked fields. Use 0 to 10 for plans and nonnegative numbers elsewhere.", "exceeded": "Plan minutes cannot exceed total review minutes."}</script>
+<script>(() => {
+  'use strict';
+  const byID = id => document.getElementById(id);
+  const fields = Array.from(document.querySelectorAll('input'));
+  const keys = ['manual','all','plans','photos'];
+  const labels = keys.map(k => byID('label-' + k).textContent);
+  const text = JSON.parse(byID('words').textContent);
+  const edit = s => s.replace(/[0-9]/g, c => text.digits[c]).replace('.', text.dot);
+  const parse = (s, i) => {
+    const raw = s.trim().replace(/[۰-۹٠-٩]/g, c => String(c.charCodeAt(0) & 15)).replace(/٫/g, '.');
+    if (!i) return /^(?:[0-9]|10)$/.test(raw) ? BigInt(raw) : null;
+    if (!/^(?:[0-9]{1,6}(?:\.[0-9]{1,2})?|\.[0-9]{1,2})$/.test(raw)) return null;
+    const [whole, part=''] = raw.split('.');
+    return BigInt(whole || '0') * 100n + BigInt(part.padEnd(2,'0'));
+  };
+  // One cent = 6000 internal units. Compare before rounding for display.
+  const cent=6000n, min=(a,b)=>a<b?a:b;
+  function show(n){
+    const c=(n+cent/2n)/cent;
+    return edit((c/100n).toString()+'.'+String(c%100n).padStart(2,'0'));
+  }
+  function update() {
+    const values=fields.map((f,i)=>parse(f.value,i));
+    const [k,m,t,h,a,p,b,f]=values;
+    const exceeded = m!==null && t!==null && t>m;
+    const invalid=values.map((v,i)=>v===null||(i===2 && exceeded));
+    fields.forEach((v,i)=>v.setAttribute('aria-invalid', String(invalid[i])));
+    if (invalid.some(Boolean)) {
+      for (const id of [...keys,'fee','delta','photo-minutes']) byID(id).textContent='—';
+      byID('answer').textContent = exceeded ? text.exceeded : text.error;
+      return;
+    }
+    const manual=(25n*p+50n*b)*cent;
+    const pc=((25n-k)*p+50n*b+25n*a)*cent+t*h;
+    const ph=(25n*p+(40n+k)*b+50n*a)*cent+(m-t)*h;
+    const all=((25n-k)*p+(40n+k)*b+75n*a)*cent+m*h;
+    const fees=f*cent;
+    const totals=[manual,all,pc+fees,ph+fees];
+    const base=min(manual,all), low=totals.reduce(min);
+    const winners=labels.filter((_,i)=>totals[i]===low);
+    keys.forEach((key,i)=>byID(key).textContent=show(totals[i]));
+    byID('answer').textContent=(winners.length>1 ? text.tie : text.best)+' '+winners.join(' · ');
+    const cap=base-min(pc,ph);
+    byID('fee').textContent=cap<0n?text.none:show(cap);
+    byID('delta').textContent=show(base-low);
+    byID('photo-minutes').textContent=show((m-t)*cent);
+  }
+  document.querySelectorAll('button[data-case]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      fields.forEach(input=>input.value=input.defaultValue);
+      byID('planMinutes').value=button.dataset.case;
+      update();
+    });
+  });
+  fields.forEach(input=>input.addEventListener('input',update));
+  update();
+})();
+</script></body></html>

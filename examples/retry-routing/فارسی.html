@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rDAiuyhfB9etQ0ci04mcdAYSjeekZLgu2IBi8AwFnCY='; style-src 'sha256-GMftzEKIYpThhCbFvNUF6gBWCxFw62BPKM097v7ibs8='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>برای کدام درخواست‌ها دوباره تلاش کنیم؟ | احمدرضا صمدی</title>
+<style>*{box-sizing:border-box}
+body{margin:0;color:#153b43;background:#f2f9f8;font:17px/1.65 system-ui,sans-serif;background-image:linear-gradient(120deg,#c8f4e3,transparent 58%),linear-gradient(230deg,#d9ebff,transparent 60%);background-repeat:no-repeat;background-size:100% 24rem}
+[dir=rtl] body{line-height:1.9}
+main{width:min(69rem,94%);margin:auto;padding:2rem 0} header{max-width:49rem} h1,h2,p{margin:0 0 .72rem} h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.45}h2{font-size:1.26rem}
+a{color:#065552;text-underline-offset:.2em}small,footer,aside{color:#385760;font-size:.92rem}footer{margin-top:1rem}
+.group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1rem;margin-top:1rem}
+section{min-width:0;background:#fff;border:1px solid #c2dcd8;border-radius:1.3rem;padding:clamp(.85rem,2.8vw,1.65rem)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.8rem;margin-block:1rem}label{display:flex;flex-direction:column;justify-content:space-between;gap:.32rem;font-size:.94rem}
+input,button{min-height:44px;font:inherit;border:1px solid #51817c;border-radius:.63rem;padding:.36rem .7rem}input{width:100%;background:#f7fbfa;color:#14323e}button{cursor:pointer;background:#125f5c;color:white;font-size:.92rem}
+[aria-invalid=true]{border:2px solid #8e2c36;background:#ffeff1}
+:focus-visible{outline:3px solid #195ab2;outline-offset:3px}
+.buttons{display:flex;flex-wrap:wrap;gap:.42rem}
+#answer{background:#d9f6ec;color:#104a48;padding:.72rem .95rem;border-radius:.8rem;font-weight:650}
+dl{margin:.65rem 0}dl div{display:flex;align-items:baseline;gap:.6rem;justify-content:space-between;border-bottom:1px solid #dae7e8;padding-block:.56rem;flex-wrap:wrap}
+dd{margin:0;font:700 1.14rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}dl+dl{color:#135853;font-size:.94rem}small{display:block}
+</style></head>
+<body><main><header><small>هزینهٔ تلاش دوبارهٔ هوش مصنوعی · مثال فرضی</small>
+<h1>برای کدام درخواست‌ها دوباره تلاش کنیم؟</h1><p>۲۵ نقشه و ۵۰ عکس باید اصلاح شوند. اگر برای هر ۷۵ مورد یک بار دیگر تلاش کنیم، ۱۰ مورد پذیرفته می‌شود. اگر فقط برای یک گروه دوباره تلاش کنیم و بقیه را مستقیم به کارشناس بسپاریم، هزینه چقدر تغییر می‌کند؟</p><p><a href="https://a-samadi.com/fa/about.html">احمدرضا صمدی</a> · <a href="https://a-samadi.com/fa/studies/ai-retry-cost/#review">مطالعهٔ پژوهش</a></p></header>
+<noscript><p>برای محاسبه جاوااسکریپت را فعال کنید. در مثال، با ۱۴ دقیقه بازبینی نقشه‌ها هزینهٔ دو روش برابر با ۵۹۹ دلار است.</p></noscript>
+<div class="group">
+<section><h2>هزینهٔ تلاش دوباره چقدر است؟</h2><p>برای بازگرداندن مثال، سهم نقشه‌ها از ۳۰ دقیقه بازبینی را انتخاب کنید.</p><div class="buttons"><button type="button" data-case="6">۶ دقیقه</button><button type="button" data-case="14">۱۴ دقیقه</button><button type="button" data-case="24">۲۴ دقیقه</button></div>
+<div class="grid"><label for="wins">تعداد نقشه‌ها از ده مورد پذیرفته‌شده<input dir="ltr" id="wins" value="3" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="minutes">کل دقایق بازبینی تلاش‌های دوباره<input dir="ltr" id="minutes" value="30" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="planMinutes">دقایق بازبینی تلاش‌های مربوط به نقشه‌ها<input dir="ltr" id="planMinutes" value="6" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="hourly">دستمزد ساعتی بازبینی<input dir="ltr" id="hourly" value="30" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="attempt">هزینهٔ پردازش هر تلاش دوباره<input dir="ltr" id="attempt" value="0.80" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="plan">هزینهٔ اصلاح دستی هر نقشه<input dir="ltr" id="plan" value="16" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="photo">هزینهٔ اصلاح دستی هر عکس<input dir="ltr" id="photo" value="4" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label><label for="routing">هزینهٔ انتخاب یک گروه برای کل مجموعه<input dir="ltr" id="routing" value="20" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="hint"></label></div><small id="hint">تعداد را با عدد صحیح و بقیهٔ مقادیر را با حداکثر دو رقم اعشار بنویسید. واحد پول یکسان باشد. سقف هر مقدار ۹۹۹۹۹۹٫۹۹ است. جداکنندهٔ هزارگان نگذارید.</small></section>
+<section><h2>هزینهٔ تکمیل هر ۷۵ درخواست</h2><p id="answer" role="status" aria-live="polite" aria-atomic="true"></p>
+<dl><div><dt id="label-manual">فقط کار دستی</dt><dd id="manual" dir="auto">—</dd></div><div><dt id="label-all">تلاش دوباره برای هر دو گروه</dt><dd id="all" dir="auto">—</dd></div><div><dt id="label-plans">تلاش دوباره فقط برای نقشه‌ها</dt><dd id="plans" dir="auto">—</dd></div><div><dt id="label-photos">تلاش دوباره فقط برای عکس‌ها</dt><dd id="photos" dir="auto">—</dd></div></dl>
+<dl><div><dt id="label-photo-minutes">دقایق بازبینی عکس‌ها</dt><dd id="photo-minutes" dir="auto">—</dd></div><div><dt id="label-fee">هزینهٔ تفکیک در نقطهٔ سربه‌سر</dt><dd id="fee" dir="auto">—</dd></div><div><dt id="label-delta">صرفه‌جویی حاصل از امکان انتخاب گروه</dt><dd id="delta" dir="auto">—</dd></div></dl>
+<aside>برای محاسبهٔ نقطهٔ سربه‌سر، ابتدا روش ارزان‌تر بین کار دستی و تلاش دوباره برای همه را پیدا می‌کنیم. سپس می‌سنجیم چقدر می‌توان برای انتخاب گروه به‌صرفه‌تر پرداخت تا هزینه با آن روش برابر شود. صرفه‌جویی، اختلاف هزینهٔ همان روش با ارزان‌ترین گزینه از بین هر چهار روش است. اعداد پس از مقایسه تا دو رقم اعشار گرد می‌شوند.</aside></section></div>
+<footer><p>برای تصمیم دربارهٔ کارهای آینده، از زمان بازبینی هر گروه در یک آزمون قبلی استفاده کنید. تلاش‌های ناموفق را هم حساب کنید. فقط انتخاب یک گروه هزینهٔ تفکیک دارد. موارد حل‌نشده را کارشناس تمام می‌کند. فرض کردیم نتیجه و زمان بازبینی گروه انتخابی ثابت می‌ماند. تلاش اول بین همهٔ روش‌ها مشترک است و در هزینه نیامده است.</p><p>محاسبه روی همین دستگاه انجام می‌شود. زمان و قیمت فرضی‌اند. با کمک هوش مصنوعی تهیه شده و بازبینی مستقل نشده است.</p></footer>
+</main><script type="application/json" id="words">{"digits": "۰۱۲۳۴۵۶۷۸۹", "dot": "٫", "best": "کمترین هزینه ·", "tie": "کمترین هزینهٔ مشترک ·", "none": "حتی بدون هزینه هم گران‌تر است", "error": "مقادیر مشخص‌شده را بررسی کنید. تعداد نقشه‌ها باید بین ۰ و ۱۰ و سایر عددها نامنفی باشند.", "exceeded": "زمان بازبینی نقشه‌ها نمی‌تواند از کل زمان بازبینی بیشتر باشد."}</script>
+<script>(() => {
+  'use strict';
+  const byID = id => document.getElementById(id);
+  const fields = Array.from(document.querySelectorAll('input'));
+  const keys = ['manual','all','plans','photos'];
+  const labels = keys.map(k => byID('label-' + k).textContent);
+  const text = JSON.parse(byID('words').textContent);
+  const edit = s => s.replace(/[0-9]/g, c => text.digits[c]).replace('.', text.dot);
+  const parse = (s, i) => {
+    const raw = s.trim().replace(/[۰-۹٠-٩]/g, c => String(c.charCodeAt(0) & 15)).replace(/٫/g, '.');
+    if (!i) return /^(?:[0-9]|10)$/.test(raw) ? BigInt(raw) : null;
+    if (!/^(?:[0-9]{1,6}(?:\.[0-9]{1,2})?|\.[0-9]{1,2})$/.test(raw)) return null;
+    const [whole, part=''] = raw.split('.');
+    return BigInt(whole || '0') * 100n + BigInt(part.padEnd(2,'0'));
+  };
+  // One cent = 6000 internal units. Compare before rounding for display.
+  const cent=6000n, min=(a,b)=>a<b?a:b;
+  function show(n){
+    const c=(n+cent/2n)/cent;
+    return edit((c/100n).toString()+'.'+String(c%100n).padStart(2,'0'));
+  }
+  function update() {
+    const values=fields.map((f,i)=>parse(f.value,i));
+    const [k,m,t,h,a,p,b,f]=values;
+    const exceeded = m!==null && t!==null && t>m;
+    const invalid=values.map((v,i)=>v===null||(i===2 && exceeded));
+    fields.forEach((v,i)=>v.setAttribute('aria-invalid', String(invalid[i])));
+    if (invalid.some(Boolean)) {
+      for (const id of [...keys,'fee','delta','photo-minutes']) byID(id).textContent='—';
+      byID('answer').textContent = exceeded ? text.exceeded : text.error;
+      return;
+    }
+    const manual=(25n*p+50n*b)*cent;
+    const pc=((25n-k)*p+50n*b+25n*a)*cent+t*h;
+    const ph=(25n*p+(40n+k)*b+50n*a)*cent+(m-t)*h;
+    const all=((25n-k)*p+(40n+k)*b+75n*a)*cent+m*h;
+    const fees=f*cent;
+    const totals=[manual,all,pc+fees,ph+fees];
+    const base=min(manual,all), low=totals.reduce(min);
+    const winners=labels.filter((_,i)=>totals[i]===low);
+    keys.forEach((key,i)=>byID(key).textContent=show(totals[i]));
+    byID('answer').textContent=(winners.length>1 ? text.tie : text.best)+' '+winners.join(' · ');
+    const cap=base-min(pc,ph);
+    byID('fee').textContent=cap<0n?text.none:show(cap);
+    byID('delta').textContent=show(base-low);
+    byID('photo-minutes').textContent=show((m-t)*cent);
+  }
+  document.querySelectorAll('button[data-case]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      fields.forEach(input=>input.value=input.defaultValue);
+      byID('planMinutes').value=button.dataset.case;
+      update();
+    });
+  });
+  fields.forEach(input=>input.addEventListener('input',update));
+  update();
+})();
+</script></body></html>

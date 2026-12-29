@@ -4,6 +4,8 @@
 
 **[Can an AI retry save money while the total bill rises?](references/README.md)** In a replay of 114 simulated tasks, the same 49 passed in either order. One order cost $16 extra. The other saved $19 but had the higher bill. [Compare your prices offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-Retry-Evidence.html) · [Find the right study to cite](references/Sources.md) · [فارسی](references/README.fa.md) · [العربية](references/README.ar.md)
 
+**[Which failures should an AI agent retry?](examples/retry-routing/README.md)** In a fictional batch, retrying just the floor plans costs $595 or $604 depending on how much review time they use. Retrying everything costs $599 in both cases. [Try the offline calculator](https://raw.githubusercontent.com/ahmadreza-smdi/ai-workflow-cost/main/examples/retry-routing/Samadi-Retry-Routing-1.0.zip) · [فارسی](examples/retry-routing/README.fa.md) · [العربية](examples/retry-routing/README.ar.md)
+
 Track AI cost per accepted result, including retries, human review and the work left after a failed attempt. Use the ledger for recorded costs and the separate calculator for projected costs.
 
 An offline, dependency-free Python CLI accompanying [AI cost per verified result](https://a-samadi.com/writing/ai-cost-per-verified-result.html).
