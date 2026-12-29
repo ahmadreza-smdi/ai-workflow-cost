@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: Cite the calculator using the author, version and release URL below.
+type: software
+title: AI API credit rollover and annual cost
+authors:
+- family-names: Samadi
+  given-names: Ahmadreza
+  website: https://a-samadi.com/about.html
+version: 1.0.0
+date-released: '2026-12-29'
+repository-code: https://github.com/ahmadreza-smdi/ai-workflow-cost
+url: https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/rollover-v1.0.0
+license: MIT
+abstract: A fictional comparison of one-month API credit rollover across 924 demand
+  schedules. Prepared with AI assistance without independent review.

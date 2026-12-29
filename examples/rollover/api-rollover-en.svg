@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920" xml:lang="en" role="img" aria-labelledby="title desc">
+<title id="title">Same 12,000 requests. A $900 difference.</title>
+<desc id="desc">With one month of credit rollover, the annual bill depends on when you use the API. Pay per request costs $2,400 in every row. Alternating (Expiring first / Fresh first): 1800 / 1800 Quiet start (Expiring first / Fresh first): 2400 / 2550 Busy start (Expiring first / Fresh first): 2700 / 2700 Two of each (Expiring first / Fresh first): 1800 / 2250 In the last row, spending fresh units first adds $450 to the annual bill. $150/month for 1,000 requests, then $0.30 each. Pay per request costs $0.20. Annual cost in USD. No starting credit or refund. Four of 924 possible orders. Ahmadreza Samadi</desc>
+<rect x="0" y="0" width="1280" height="920" rx="0" fill="#F6FAF9"/>
+<rect x="0" y="0" width="1280" height="210" rx="0" fill="#103B41"/>
+<text x="52" y="48" font-family="Tahoma, Arial, sans-serif" font-size="22" font-weight="700" direction="ltr" text-anchor="start" fill="#BAF4DE">AI API PRICING    /    FICTIONAL EXAMPLE</text>
+<text x="1228" y="48" font-family="Tahoma, Arial, sans-serif" font-size="23" font-weight="700" direction="ltr" text-anchor="end" fill="#BAF4DE">a-samadi.com</text>
+<text x="50" y="119" font-family="Tahoma, Arial, sans-serif" font-size="52" font-weight="700" direction="ltr" text-anchor="start" fill="#FFFFFF">Same 12,000 requests. A $900 difference.</text>
+<text x="52" y="171" font-family="Tahoma, Arial, sans-serif" font-size="27" font-weight="400" direction="ltr" text-anchor="start" fill="#F4FFFD">With one month of credit rollover, the annual bill depends on when you use the API.</text>
+<rect x="52" y="253" width="24" height="12" rx="3" fill="#577FA8"/>
+<rect x="308" y="229" width="24" height="36" rx="3" fill="#08776B"/>
+<text x="90" y="264" font-family="Tahoma, Arial, sans-serif" font-size="24" font-weight="700" direction="ltr" text-anchor="start" fill="#103B41">500 requests</text>
+<text x="346" y="264" font-family="Tahoma, Arial, sans-serif" font-size="24" font-weight="700" direction="ltr" text-anchor="start" fill="#103B41">1,500 requests</text>
+<text x="618" y="264" font-family="Tahoma, Arial, sans-serif" font-size="24" font-weight="400" direction="ltr" text-anchor="start" fill="#103B41">Pay per request costs $2,400 in every row.</text>
+<text x="52" y="325" font-family="Tahoma, Arial, sans-serif" font-size="23" font-weight="700" direction="ltr" text-anchor="start" fill="#075D58">Monthly demand</text>
+<text x="512" y="325" font-family="Tahoma, Arial, sans-serif" font-size="23" font-weight="700" direction="ltr" text-anchor="middle" fill="#075D58">Month 1 → 12</text>
+<text x="895" y="325" font-family="Tahoma, Arial, sans-serif" font-size="23" font-weight="700" direction="ltr" text-anchor="middle" fill="#075D58">Expiring first</text>
+<text x="1120" y="325" font-family="Tahoma, Arial, sans-serif" font-size="23" font-weight="700" direction="ltr" text-anchor="middle" fill="#075D58">Fresh first</text>
+<rect x="32" y="344" width="1216" height="74" rx="8" fill="#FFFFFF"/>
+<text x="52" y="391" font-family="Tahoma, Arial, sans-serif" font-size="26" font-weight="700" direction="ltr" text-anchor="start" fill="#103B41">Alternating</text>
+<rect x="300" y="388" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="336" y="358" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="372" y="388" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="408" y="358" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="444" y="388" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="480" y="358" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="516" y="388" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="552" y="358" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="588" y="388" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="624" y="358" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="660" y="388" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="696" y="358" width="27" height="45" rx="3" fill="#08776B"/>
+<text x="895" y="393" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="700" direction="ltr" text-anchor="middle" fill="#103B41">$1,800</text>
+<text x="1120" y="393" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="700" direction="ltr" text-anchor="middle" fill="#103B41">$1,800</text>
+<rect x="32" y="422" width="1216" height="74" rx="8" fill="#E6F2F1"/>
+<text x="52" y="469" font-family="Tahoma, Arial, sans-serif" font-size="26" font-weight="700" direction="ltr" text-anchor="start" fill="#103B41">Quiet start</text>
+<rect x="300" y="466" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="336" y="466" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="372" y="466" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="408" y="466" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="444" y="466" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="480" y="466" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="516" y="436" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="552" y="436" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="588" y="436" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="624" y="436" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="660" y="436" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="696" y="436" width="27" height="45" rx="3" fill="#08776B"/>
+<text x="895" y="471" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="700" direction="ltr" text-anchor="middle" fill="#103B41">$2,400</text>
+<text x="1120" y="471" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="700" direction="ltr" text-anchor="middle" fill="#103B41">$2,550</text>
+<rect x="32" y="500" width="1216" height="74" rx="8" fill="#FFFFFF"/>
+<text x="52" y="547" font-family="Tahoma, Arial, sans-serif" font-size="26" font-weight="700" direction="ltr" text-anchor="start" fill="#103B41">Busy start</text>
+<rect x="300" y="514" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="336" y="514" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="372" y="514" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="408" y="514" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="444" y="514" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="480" y="514" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="516" y="544" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="552" y="544" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="588" y="544" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="624" y="544" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="660" y="544" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="696" y="544" width="27" height="15" rx="3" fill="#577FA8"/>
+<text x="895" y="549" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="700" direction="ltr" text-anchor="middle" fill="#103B41">$2,700</text>
+<text x="1120" y="549" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="700" direction="ltr" text-anchor="middle" fill="#103B41">$2,700</text>
+<rect x="32" y="578" width="1216" height="74" rx="8" fill="#E6F2F1"/>
+<text x="52" y="625" font-family="Tahoma, Arial, sans-serif" font-size="26" font-weight="700" direction="ltr" text-anchor="start" fill="#103B41">Two of each</text>
+<rect x="300" y="622" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="336" y="622" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="372" y="592" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="408" y="592" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="444" y="622" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="480" y="622" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="516" y="592" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="552" y="592" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="588" y="622" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="624" y="622" width="27" height="15" rx="3" fill="#577FA8"/>
+<rect x="660" y="592" width="27" height="45" rx="3" fill="#08776B"/>
+<rect x="696" y="592" width="27" height="45" rx="3" fill="#08776B"/>
+<text x="895" y="627" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="700" direction="ltr" text-anchor="middle" fill="#103B41">$1,800</text>
+<text x="1120" y="627" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="700" direction="ltr" text-anchor="middle" fill="#103B41">$2,250</text>
+<rect x="32" y="675" width="1216" height="114" rx="12" fill="#BAF4DE"/>
+<text x="54" y="718" font-family="Tahoma, Arial, sans-serif" font-size="29" font-weight="700" direction="ltr" text-anchor="start" fill="#103B41">Which credits does the provider spend first?</text>
+<text x="54" y="762" font-family="Tahoma, Arial, sans-serif" font-size="26" font-weight="400" direction="ltr" text-anchor="start" fill="#103B41">In the last row, spending fresh units first adds $450 to the annual bill.</text>
+<text x="52" y="834" font-family="Tahoma, Arial, sans-serif" font-size="22" font-weight="400" direction="ltr" text-anchor="start" fill="#103B41">$150/month for 1,000 requests, then $0.30 each. Pay per request costs $0.20.</text>
+<text x="52" y="874" font-family="Tahoma, Arial, sans-serif" font-size="21" font-weight="400" direction="ltr" text-anchor="start" fill="#103B41">Annual cost in USD. No starting credit or refund. Four of 924 possible orders.</text>
+<text x="1228" y="876" font-family="Tahoma, Arial, sans-serif" font-size="23" font-weight="700" direction="ltr" text-anchor="end" fill="#075D58">Ahmadreza Samadi</text>
+</svg>

@@ -16,6 +16,13 @@ Count what the whole attempt costs, then divide by distinct results accepted und
 
 [Download the offline AI API cost calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/monthly-usage-v1.0.0/Samadi-AI-Monthly-Usage.html) · [Check the break-even point](examples/monthly-usage/README.md) · [فارسی](examples/monthly-usage/README.fa.md) · [العربية](examples/monthly-usage/README.ar.md)
 
+### What if unused API credits roll over?
+
+[The same 12,000 requests can cost $1,800 or $2,700](examples/rollover/README.md) with one extra month to spend unused units. In this fictional plan, ask which credits expire first and which the vendor spends first. In a cycle of two quiet months followed by two busy months, repeated three times, spending fresh credits first adds $450 a year.
+
+[Check all 924 orders](examples/rollover/orders.csv) · [Run the offline comparison](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/rollover-v1.0.0/Samadi-API-Rollover-1.0.zip) · [فارسی](examples/rollover/README.fa.md) · [العربية](examples/rollover/README.ar.md)
+
+If credits expire at the end of each month, [calculate the highest monthly fee that matches or beats paying per request](https://a-samadi.com/tools/ai-api-cost-calculator/) · [فارسی](https://a-samadi.com/fa/tools/ai-api-cost-calculator/) · [العربية](https://a-samadi.com/ar/tools/ai-api-cost-calculator/)
 
 ## Can OpenTelemetry count the same LLM cost twice?
 
