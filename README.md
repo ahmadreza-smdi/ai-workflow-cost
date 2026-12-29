@@ -22,6 +22,12 @@ Count what the whole attempt costs, then divide by distinct results accepted und
 
 [Check all 924 orders](examples/rollover/orders.csv) · [Run the offline comparison](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/rollover-v1.0.0/Samadi-API-Rollover-1.0.zip) · [فارسی](examples/rollover/README.fa.md) · [العربية](examples/rollover/README.ar.md)
 
+**Is rollover worth $20 a month?** For the cycle above, compare the offer with the cheaper alternative. At $0.20 per request, that costs $2,400 a year. Including the $240 annual add-on, the subscription costs $2,040 if expiring credits go first and $2,490 if fresh credits go first. The same offer saves $360 or costs $90 extra.
+
+The decision changes in **352 of the 924 possible orders** of six months at 500 requests and six at 1,500. The example is fictional. We don’t know how often each pattern occurs in practice.
+
+[Compare a rollover quote](https://a-samadi.com/tools/ai-api-cost-calculator/#inputs) · [فارسی](https://a-samadi.com/fa/tools/ai-api-cost-calculator/#inputs) · [العربية](https://a-samadi.com/ar/tools/ai-api-cost-calculator/#inputs) · [Monthly price limits for every order](https://a-samadi.com/tools/ai-api-cost-calculator/rollover-fees.csv)
+
 If credits expire at the end of each month, [calculate the highest monthly fee that matches or beats paying per request](https://a-samadi.com/tools/ai-api-cost-calculator/) · [فارسی](https://a-samadi.com/fa/tools/ai-api-cost-calculator/) · [العربية](https://a-samadi.com/ar/tools/ai-api-cost-calculator/)
 
 ## Can OpenTelemetry count the same LLM cost twice?
