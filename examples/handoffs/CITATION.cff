@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: Cite this software and credit the original BANKING77 authors for the dataset.
+type: software
+title: Human-in-the-loop AI evaluation for support handoffs
+authors:
+- family-names: Samadi
+  given-names: Ahmadreza
+  website: https://a-samadi.com/about.html
+version: 1.0.0
+date-released: '2026-12-29'
+url: https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/handoff-audit-v1.0.0
+repository-code: https://github.com/ahmadreza-smdi/ai-workflow-cost
+license: MIT
+abstract: AI-assisted follow-up on an existing benchmark. No human performance was
+  measured.

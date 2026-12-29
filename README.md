@@ -40,6 +40,12 @@ If handoffs have different prices, [check which ten successful retries save mone
 
 For a quick estimate of what you have already spent, use the AI agent cost calculator in [English](https://a-samadi.com/tools/ai-agent-cost-calculator/) or [Persian](https://a-samadi.com/fa/tools/ai-agent-cost-calculator/). The [Arabic calculator](https://a-samadi.com/ar/tools/compare-ai-offers/) compares two offers. Count failed attempts and human review before adding any future costs.
 
+## Can human review reverse an AI evaluation?
+
+**The same 25 reviewer mistakes can leave B ahead by 24 correct decisions or A ahead by one.** Two routing models would send 1,038 distinct BANKING77 requests for human review. Moving the errors between shared and exclusive handoffs changes the result. The human decisions are simulated. No staff were tested.
+
+[Human-in-the-loop AI evaluation for support handoffs](examples/handoffs/README.md) · [Try the offline calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/handoff-audit-v1.0.0/Samadi-Handoff-Audit.html) · [Check your own trial](examples/handoffs/METHOD.md) · [فارسی](examples/handoffs/README.fa.md) · [العربية](examples/handoffs/README.ar.md)
+
 ## Does 90.0% accuracy pass an AI support trial?
 
 **2,040 correct decisions out of 2,267 round to 90.0%. A strict 90% target requires 2,041.** In this BANKING77 simulation the model handed 813 other requests to people. A second model met the target but needed 818 handoffs. Could your team review that many?
