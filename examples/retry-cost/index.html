@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI agent retry cost calculator · Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:1.3rem;max-width:57rem;color:#153646;background:#f5fbfa;font:1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header,nav,.presets{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+nav,.presets{justify-content:flex-start}header{border-bottom:1px solid #aac6c6;padding-bottom:1rem}
+button,input{font:inherit;border:1px solid #64868a;border-radius:.55rem;background:white;color:inherit;min-height:44px;padding:.45rem .8rem}
+button{cursor:pointer;font-weight:600}button:hover{background:#d6f4eb}button[aria-pressed=true]{color:white;background:#125664}
+:focus-visible{outline:3px solid #963e0e;outline-offset:3px}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.25;margin:1.4rem 0 .4rem}
+p{margin:.5rem 0 1rem}strong,a,.sub{color:#075866}a{text-underline-offset:.18em}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+fieldset{min-width:0;margin:0;padding:1rem;border:1px solid #a6c4c6;border-radius:1rem;background:white}
+legend{font-size:1.15rem;font-weight:bold;padding-inline:.5rem;background:#d7f0f9;border-radius:.5rem}
+label,dl>div{display:flex;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+input{width:9rem;max-width:52%;text-align:right;font-variant-numeric:tabular-nums}input[aria-invalid=true]{border:2px solid #a02b00}
+dl{margin:.85rem 0 0;padding-top:.85rem;border-top:1px solid #bdd6d6}
+dd{font-size:1.18rem;font-weight:700;margin:0;max-width:60%;font-variant-numeric:tabular-nums}
+dl>div:last-child{display:block;color:#165962;margin:0}dl>div:last-child dd{max-width:100%}
+#status{background:#d9f6ec;margin:1rem 0;padding:1rem;border-inline-start:5px solid #107563;border-radius:.45rem}
+#status.invalid{background:#ffeadb;border-color:#913900}h2{font-size:1rem;margin:0}#decision{display:block;font-size:1.2rem}
+footer{margin-top:1.3rem;border-top:1px solid #aac6c6;padding-top:.75rem}
+@media(max-width:43rem){.plans{grid-template-columns:1fr}body{padding:.85rem}fieldset{padding:.8rem}}
+#bench{font-size:1.35rem}
+#mean{background:#e8f4fd;border:1px solid #a2c6d6;border-radius:1rem;padding:1rem}
+#mean dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.9rem}
+#mean dl>div{display:block;margin:0}#mean dd{max-width:100%;margin-top:.25rem;font-size:1.32rem}
+#mean dt{line-height:1.4}#mean p:last-child{margin-bottom:0}
+#decision{font-size:1.6rem}#status{margin-top:0}#status.invalid #decision{font-size:1.1rem}
+#by{font-size:1.12rem}#lead,#inputRule{max-width:48rem}
+label span{min-width:0}input{min-width:0}#change{color:#154957}
+@media(max-width:26rem){label,dl>div{display:block}input,dd{display:block;width:100%;max-width:100%}}
+@media print{button,nav,.presets{display:none}fieldset,#mean{break-inside:avoid}body{max-width:none}}
+</style>
+</head>
+<body>
+<header><strong id="by">Ahmadreza Samadi</strong><nav dir="ltr"><button id="en" lang="en">English</button><button id="fa" lang="fa">فارسی</button><button id="ar" lang="ar">العربية</button></nav></header>
+<main>
+<h1 id="title">Is one more AI attempt worth it?</h1>
+<p id="lead">Compare one more checked attempt with sending every failed task to a person. Keep the same pass rule. Only count work that would safely avoid a handoff.</p>
+<noscript>Enable JavaScript for the calculator. برای محاسبه جاوااسکریپت را فعال کنید. فعّل جافاسكربت للحساب.</noscript>
+<div class="presets"><strong id="try"></strong><button id="nine"></button><button id="ten"></button><button id="six"></button></div>
+<p id="inputRule"></p>
+<div class="plans">
+<fieldset><legend id="priceGroup"></legend>
+<label for="price"><span id="priceLabel"></span><input id="price" dir="ltr" type="text" inputmode="decimal" autocomplete="off" aria-describedby="inputRule"></label><label for="seconds"><span id="secondsLabel"></span><input id="seconds" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="inputRule"></label><label for="hour"><span id="hourLabel"></span><input id="hour" dir="ltr" type="text" inputmode="decimal" autocomplete="off" aria-describedby="inputRule"></label><label for="fallback"><span id="fallbackLabel"></span><input id="fallback" dir="ltr" type="text" inputmode="decimal" autocomplete="off" aria-describedby="inputRule"></label></fieldset>
+<fieldset><legend id="dataGroup"></legend>
+<label for="failed"><span id="failedLabel"></span><input id="failed" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="inputRule"></label><label for="recovered"><span id="recoveredLabel"></span><input id="recovered" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="inputRule"></label>
+<dl><div><dt id="outlayLabel"></dt><dd id="outlay" dir="ltr">—</dd></div><div><dt id="avoidedLabel"></dt><dd id="avoided" dir="ltr">—</dd></div><div><dt id="minimumLabel"></dt><dd id="minimum" dir="auto">—</dd></div></dl></fieldset>
+</div>
+<section id="status" role="status" aria-atomic="true"><h2 id="decisionLabel"></h2><strong id="decision"></strong></section>
+<section id="mean"><h2 id="bench"></h2>
+<p id="caption"></p>
+<dl><div><dt id="firstLabel"></dt><dd id="first" dir="ltr">—</dd></div><div><dt id="secondLabel"></dt><dd id="second" dir="ltr">—</dd></div><div><dt id="outcomesLabel"></dt><dd id="outcomes" dir="ltr">—</dd></div><div><dt id="changeLabel"></dt><dd id="change" dir="auto">—</dd></div></dl>
+<p id="detail"></p></section>
+<p id="precision"></p>
+</main>
+<footer>τ²-bench · Sierra Research · 2025 · <span lang="en">Ahmadreza Samadi · 2026</span> · v1.0.0<br>
+<a id="source" href="https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/retry-cost-v1.0.0/examples/retry-cost/README.md" rel="noreferrer">Read the study on GitHub</a></footer>
+<script>
+"use strict";
+const labels={
+  "en": {
+    "by": "Ahmadreza Samadi",
+    "title": "Is one more AI attempt worth it?",
+    "lead": "Compare one more checked attempt with sending every failed task to a person. Keep the same pass rule. Only count work that would safely avoid a handoff.",
+    "try": "Try a fictional batch",
+    "nine": "9 recovered",
+    "ten": "10 recovered",
+    "six": "Add 6 seconds of review",
+    "priceGroup": "Cost per task",
+    "dataGroup": "One retry per failed task",
+    "priceLabel": "AI call incl. tools, before review",
+    "secondsLabel": "Review seconds per call",
+    "hourLabel": "Reviewer’s hourly cost",
+    "fallbackLabel": "Human completion cost per task",
+    "failedLabel": "Failed on the first attempt",
+    "recoveredLabel": "Of those, passed on retry",
+    "minimumLabel": "Recoveries needed to save",
+    "outlayLabel": "Extra calls and checks",
+    "avoidedLabel": "Human cost avoided",
+    "decisionLabel": "Your batch · change in cost",
+    "less": "Saved",
+    "more": "Extra cost",
+    "tie": "Same cost",
+    "none": "Unattainable",
+    "invalid": "Check the marked fields. At least one failure is required. Recoveries cannot exceed failures.",
+    "inputRule": "One currency. Use whole counts and seconds, prices with up to two decimals, and values from 0 to 1,000,000. The first call is common to both options.",
+    "bench": "Same prices, historical simulation",
+    "caption": "GPT-4.1 · τ²-bench telecom · 114 simulated tasks. This section uses your four cost inputs and the 12 possible first and second trial pairs from the archive. Your task counts stay separate.",
+    "firstLabel": "Mean bill with one attempt",
+    "secondLabel": "Mean bill with one retry",
+    "outcomesLabel": "Pairs saving money / tied / costing more",
+    "changeLabel": "Mean change on 114 tasks",
+    "detail": "The two options include human completion of every remaining task. They assume an accurate check and a fresh start with no duplicate actions. The trials were separate simulations. These figures do not predict live retries.",
+    "precision": "Amounts are rounded to two decimals. A less-than sign marks a nonzero change below 0.01. No data leaves this file during calculation.",
+    "source": "Read the study on GitHub"
+  },
+  "fa": {
+    "by": "احمدرضا صمدی",
+    "title": "آیا یک تلاش دیگر با هوش مصنوعی می‌ارزد؟",
+    "lead": "هزینهٔ یک تلاش دیگر با بازبینی را با ارجاع همهٔ موارد ناموفق به کارشناس مقایسه کنید. معیار پذیرش باید ثابت بماند. فقط مواردی را بشمارید که می‌توان با اطمینان از ارجاعشان صرف‌نظر کرد.",
+    "try": "نمونهٔ فرضی",
+    "nine": "۹ مورد پذیرفته شد",
+    "ten": "۱۰ مورد پذیرفته شد",
+    "six": "۶ ثانیه بازبینی",
+    "priceGroup": "هزینهٔ هر کار",
+    "dataGroup": "یک تلاش دیگر برای هر مورد ناموفق",
+    "priceLabel": "هزینهٔ اجرا با ابزارها، پیش از بازبینی",
+    "secondsLabel": "ثانیهٔ بازبینی هر اجرا",
+    "hourLabel": "هزینهٔ هر ساعت بازبینی",
+    "fallbackLabel": "هزینهٔ تکمیل هر کار توسط کارشناس",
+    "failedLabel": "موارد ناموفق در تلاش اول",
+    "recoveredLabel": "از آن میان، موارد پذیرفته‌شده در تلاش دوم",
+    "minimumLabel": "حداقل پذیرش برای صرفه‌جویی",
+    "outlayLabel": "هزینهٔ تلاش‌ها و بازبینی‌های اضافی",
+    "avoidedLabel": "هزینهٔ حذف‌شدهٔ کارشناس",
+    "decisionLabel": "تغییر هزینهٔ گروه شما",
+    "less": "صرفه‌جویی",
+    "more": "هزینهٔ اضافی",
+    "tie": "هزینهٔ برابر",
+    "none": "دست‌نیافتنی",
+    "invalid": "ورودی‌های مشخص‌شده را بررسی کنید. دست‌کم یک مورد ناموفق لازم است. تعداد پذیرش‌ها نباید از موارد ناموفق بیشتر شود.",
+    "inputRule": "از یک واحد پول استفاده کنید. تعداد و ثانیه را به صورت عدد صحیح و قیمت را با حداکثر دو رقم اعشار وارد کنید. بازه از صفر تا یک میلیون است. هر دو روش تلاش اول را دارند.",
+    "bench": "همین قیمت‌ها در شبیه‌سازی تاریخی",
+    "caption": "شبیه‌سازی مخابراتی τ²-bench با GPT-4.1 و ۱۱۴ کار فرضی. این بخش از چهار ورودی هزینه و ۱۲ جفت مرتب آزمون اول و دوم در بایگانی استفاده می‌کند. تعداد کارهای شما جداست.",
+    "firstLabel": "میانگین هزینه با یک تلاش",
+    "secondLabel": "میانگین هزینه با یک تلاش مجدد",
+    "outcomesLabel": "جفت‌ها به ترتیب صرفه‌جویی، برابری، افزایش هزینه",
+    "changeLabel": "میانگین تغییر هزینه برای ۱۱۴ کار",
+    "detail": "در هر دو روش، کارشناس همهٔ موارد باقی‌مانده را تمام می‌کند. فرض بر تشخیص درست و شروع دوباره بدون تکرار عملیات است. آزمون‌ها شبیه‌سازی‌های جداگانه بودند و نتیجهٔ تلاش مجدد در عمل را پیش‌بینی نمی‌کنند.",
+    "precision": "مبالغ به دو رقم اعشار گرد شده‌اند. نشانهٔ کوچک‌تر یعنی تغییر غیرصفر و کمتر از ۰٫۰۱. هنگام محاسبه داده‌ای از این فایل خارج نمی‌شود.",
+    "source": "مطالعه در گیت‌هاب"
+  },
+  "ar": {
+    "by": "أحمدرضا صمدي",
+    "title": "هل تستحق محاولة أخرى بالذكاء الاصطناعي تكلفتها؟",
+    "lead": "قارن محاولة إضافية تخضع للمراجعة بإحالة كل المهام التي أخفقت إلى موظف. ثبّت معيار القبول واحسب فقط الحالات التي يمكن فيها الاستغناء بأمان عن الإحالة.",
+    "try": "جرّب مثالًا افتراضيًا",
+    "nine": "نجاح ٩ مهام",
+    "ten": "نجاح ١٠ مهام",
+    "six": "أضف ٦ ثوانٍ للمراجعة",
+    "priceGroup": "تكلفة المهمة",
+    "dataGroup": "محاولة إضافية لكل مهمة أخفقت",
+    "priceLabel": "تكلفة المحاولة مع الأدوات قبل المراجعة",
+    "secondsLabel": "ثواني المراجعة لكل محاولة",
+    "hourLabel": "تكلفة ساعة المراجعة",
+    "fallbackLabel": "تكلفة إتمام الموظف للمهمة",
+    "failedLabel": "مهام أخفقت في المحاولة الأولى",
+    "recoveredLabel": "منها مهام نجحت في المحاولة الثانية",
+    "minimumLabel": "أقل عدد من النجاحات لتحقيق وفر",
+    "outlayLabel": "تكلفة المحاولات والمراجعات الإضافية",
+    "avoidedLabel": "تكلفة العمل البشري المتجنّبة",
+    "decisionLabel": "تغيّر تكلفة مجموعتك",
+    "less": "وفر",
+    "more": "تكلفة إضافية",
+    "tie": "التكلفة متساوية",
+    "none": "غير ممكن",
+    "invalid": "راجع الحقول المحددة. يلزم إخفاق واحد على الأقل ولا يمكن أن يتجاوز عدد النجاحات عدد الإخفاقات.",
+    "inputRule": "استخدم عملة واحدة وأعدادًا صحيحة للمهام والثواني وأسعارًا بمنزلتين عشريتين كحد أقصى. أدخل قيمًا من صفر إلى مليون. المحاولة الأولى مشتركة بين الخيارين.",
+    "bench": "الأسعار نفسها في محاكاة سابقة",
+    "caption": "محاكاة الاتصالات في τ²-bench باستخدام GPT-4.1 مع ١١٤ مهمة. يستخدم هذا القسم مدخلات التكلفة الأربعة و١٢ زوجًا مرتبًا من التجارب المؤرشفة. تبقى أعداد مهامك منفصلة.",
+    "firstLabel": "متوسط التكلفة بمحاولة واحدة",
+    "secondLabel": "متوسط التكلفة مع إعادة المحاولة مرة",
+    "outcomesLabel": "عدد الأزواج بالترتيب، وفر ثم تعادل ثم تكلفة إضافية",
+    "changeLabel": "متوسط التغيّر لمجموعة من ١١٤ مهمة",
+    "detail": "تشمل الطريقتان إتمام موظف لكل مهمة متبقية. يفترض الحساب مراجعة دقيقة وبداية جديدة بلا تكرار للإجراءات. كانت التجارب محاكاة منفصلة ولا تتنبأ بنتيجة الإعادة الفعلية.",
+    "precision": "تُقرّب المبالغ إلى منزلتين عشريتين. تشير علامة أصغر من إلى تغيّر غير صفري دون ٠٫٠١. لا يرسل الملف بيانات أثناء الحساب.",
+    "source": "الدراسة على غيت هب"
+  }
+};
+const links={
+  "en": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/retry-cost-v1.0.0/examples/retry-cost/README.md",
+  "fa": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/retry-cost-v1.0.0/examples/retry-cost/README.fa.md",
+  "ar": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/retry-cost-v1.0.0/examples/retry-cost/README.ar.md"
+};
+const pairs=[
+  [
+    72,
+    7
+  ],
+  [
+    72,
+    8
+  ],
+  [
+    72,
+    8
+  ],
+  [
+    77,
+    12
+  ],
+  [
+    77,
+    11
+  ],
+  [
+    77,
+    9
+  ],
+  [
+    74,
+    10
+  ],
+  [
+    74,
+    8
+  ],
+  [
+    74,
+    8
+  ],
+  [
+    77,
+    13
+  ],
+  [
+    77,
+    9
+  ],
+  [
+    77,
+    11
+  ]
+];
+const el = id => document.getElementById(id);
+const fields = ["price","seconds","hour","fallback","failed","recovered"];
+const outputs = ["minimum","outlay","avoided","first","second","outcomes","decision","change"];
+let lang = "en";
+
+// Integer cents multiplied by 3,600 keep seconds exact for the final comparison.
+function read(id, money) {
+  const box=el(id);
+  const raw=box.value.trim().replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)%16)).replace(/٫/g,".");
+  const match=raw.match(/^([0-9]{1,7})(?:\.([0-9]{1,2}))?$/);
+  let result=null;
+  if(match && (money || !match[2])){
+    const digits=match[1]+(money?(match[2]||"").padEnd(2,"0"):"");
+    const n=BigInt(digits);
+    if(n<=(money?100000000n:1000000n) && (id!=="failed" || n>0n)) result=n;
+  }
+  box.setAttribute("aria-invalid",String(result===null));
+  return result;
+}
+function amount(m, count=1n) {
+  const unit=3600n*count;
+  if(m>0n && m<unit)return "<0.01";
+  const cents=(m+unit/2n)/unit;
+  return String(cents/100n)+"."+String(cents%100n).padStart(2,"0");
+}
+function difference(value, count=1n) {
+  const w=labels[lang];
+  return value===0n?w.tie:(value>0n?w.less:w.more)+" \u2066"+amount(value<0n?-value:value,count)+"\u2069";
+}
+function calculate(){
+  const w=labels[lang];
+  const vals=fields.map((id,i)=>read(id,[0,2,3].includes(i)));
+  const [price,sec,hour,handoff,failed,pass]=vals;
+  const tooMany=failed!==null&&pass!==null&&pass>failed;
+  if(tooMany)el("recovered").setAttribute("aria-invalid","true");
+  if(vals.includes(null)||tooMany){
+    outputs.forEach(id=>el(id).textContent="—");
+    el("decision").textContent=w.invalid;
+    el("status").className="invalid";
+    return;
+  }
+  el("status").className="";
+  const attempt=price*3600n+hour*sec;
+  const manual=handoff*3600n;
+  const spent=failed*attempt;
+  const saved=pass*manual;
+  const need=manual?spent/manual+1n:failed+1n;
+  el("minimum").textContent=need<=failed?String(need):w.none;
+  el("outlay").textContent=amount(spent);
+  el("avoided").textContent=amount(saved);
+  el("decision").textContent=difference(saved-spent);
+  let first=0n,second=0n,wins=0,ties=0;
+  for(const [a,b] of pairs){
+    const failures=BigInt(a),recovered=BigInt(b);
+    const one=114n*attempt+failures*manual;
+    const two=(114n+failures)*attempt+(failures-recovered)*manual;
+    if(two<one)wins++;
+    if(two===one)ties++;
+    first+=one;second+=two;
+  }
+  el("first").textContent=amount(first,12n);
+  el("second").textContent=amount(second,12n);
+  el("outcomes").textContent=[wins,ties,12-wins-ties].join(" / ");
+  el("change").textContent=difference(first-second,12n);
+}
+function setLanguage(l){
+  lang=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==="en"?"ltr":"rtl";
+  document.title=labels[l].title+" · "+labels[l].by;
+  Object.entries(labels[l]).forEach(([id,text])=>{
+    if(el(id))el(id).textContent=text;
+  });
+  Object.keys(labels).forEach(id=>el(id).setAttribute("aria-pressed",String(id===l)));
+  el("source").href=links[l];
+  calculate();
+}
+function example(n) {
+  ["1.00","0","12.00","8.00","75",String(n)].forEach((value,i)=>el(fields[i]).value=value);
+  calculate();
+}
+Object.keys(labels).forEach(id=>el(id).addEventListener("click",()=>setLanguage(id)));
+fields.forEach(id=>el(id).addEventListener("input",calculate));
+el("nine").addEventListener("click",()=>example(9));
+el("ten").addEventListener("click",()=>example(10));
+el("six").addEventListener("click",()=>{el("seconds").value="6";calculate();});
+example(9);
+setLanguage("en");
+</script>
+</body></html>

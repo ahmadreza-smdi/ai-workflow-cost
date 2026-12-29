@@ -1,10 +1,18 @@
 # AI workflow cost ledger
 
+[Ahmadreza Samadi](https://a-samadi.com/about.html) · [AI agent retry cost calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-cost-v1.0.0/Samadi-AI-Retry-Cost.html) · [فارسی](examples/retry-cost/README.fa.md) · [العربية](examples/retry-cost/README.ar.md)
+
 Track AI cost per accepted result, including retries, human review and the work left after a failed attempt. Use the ledger for recorded costs and the separate calculator for projected costs.
 
-An offline, dependency-free Python CLI by [Ahmadreza Samadi](https://a-samadi.com/about.html), accompanying [AI cost per verified result](https://a-samadi.com/writing/ai-cost-per-verified-result.html).
+An offline, dependency-free Python CLI accompanying [AI cost per verified result](https://a-samadi.com/writing/ai-cost-per-verified-result.html).
 
 Count what the whole attempt costs, then divide by distinct results accepted under a stated criterion. Retries and failed attempts still cost money. This utility totals your ledger; it does not decide whether a result is correct.
+
+## Should an AI agent retry a failed task or hand it to a person?
+
+In a replay of 114 simulated telecom tasks, one retry saved $1 on average across the batch. It cost more in seven of twelve trial pairs. At the example prices, four seconds of checking per additional attempt used up the mean saving.
+
+[See which failures a retry fixed](examples/retry-cost/README.md) · [Download the data, calculator and tests](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-cost-v1.0.0/Samadi-AI-Retry-Cost.zip)
 
 ## Can a one-cent change affect the cost per resolved ticket?
 
