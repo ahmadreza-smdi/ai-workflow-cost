@@ -1,0 +1,2 @@
+provider,model,currency,input_per_million,cached_per_million,output_per_million
+example,fictional-text,USD,10,2,30

@@ -1,0 +1,6 @@
+result_id,attempt_id,trace_id,expected_calls,outcome,tool_cost,review_cost,other_cost
+Q1,first,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa01,2,accepted,0.012,0.12,0
+Q2,first,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa02,1,rejected,0.012,0.18,0
+Q2,retry,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa03,1,accepted,0.012,0.12,0
+Q3,first,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa04,1,accepted,0.012,0.24,0
+Q4,first,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa05,1,rejected,0.012,0.24,0

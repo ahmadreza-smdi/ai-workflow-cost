@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DuCC3iTfH2bMd5f50cHyNkw0u9i/W7DS0zWtvVkDvxM=' 'sha256-Yl+kGoHFdW5KHkQb33SRnrMKuVfptLiAbmb1xMbDu7o='; style-src 'sha256-cD2FHPqAXKX3Tsqq4UHgT2PrddAI696Qhd4+EGojMuA='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which AI plan looks cheaper? | Ahmadreza Samadi</title>
+<meta name="author" content="Ahmadreza Samadi"><meta name="referrer" content="no-referrer">
+<style>*{box-sizing:border-box}
+:root{color:#102f3a;background:#edf6f5;font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+body{max-width:1070px;margin:auto;padding:clamp(12px,3vw,34px)}
+header,footer,.lang,.options,.bills{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+a{color:#095461;text-underline-offset:.2em}
+button{color:#133942;background:#fff;border:1px solid #618589;border-radius:20px;min-height:44px;padding:.4em .95em;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+button:hover{background:#dff7f2}
+button[aria-pressed=true],button#none{color:white;background:#07534e}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ba4b04;outline-offset:3px}
+header a{font-weight:750;font-size:1.04rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.75rem,4.6vw,2.95rem);letter-spacing:-.04em;line-height:1.15;max-width:27ch}
+[dir=rtl] h1{letter-spacing:normal;line-height:1.48}
+h2,legend{font-size:1.23rem;line-height:1.4;font-weight:720}
+h3{font-size:1rem}
+.intro{max-width:68ch;font-size:1.06rem;margin:.75rem 0 1.35rem}
+.kicker{margin:1.5rem 0 .45rem;font-weight:650;font-size:.85rem;color:#176562}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:1rem;align-items:start}
+.sheet,fieldset{min-width:0;margin:0;padding:clamp(14px,2.3vw,26px);border:0;border-radius:20px;background:white}
+.sheet{background:#103b41;color:#fff}
+.bills{align-items:stretch}
+.bills section{flex:1;min-width:115px;padding:.75em;background:#1f5058;border-radius:12px}
+.bills strong{display:block;color:#a8ffdf;font-size:clamp(1.3rem,2.7vw,2rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.total,small{display:block;font-size:.84rem;line-height:1.5}
+.total{margin-top:.7em}
+.sheet h2{margin-bottom:1em;font-size:1.45rem}
+.extra{margin:1rem 0 .55rem;font-weight:700}
+.sheet small{color:#cde7e8}
+label{display:flex;align-items:center;gap:.65em;padding:.6em 0;cursor:pointer;border-top:1px solid #cfe3e1}
+label span{flex:1}
+label small{color:#466065}
+label bdi{font-variant-numeric:tabular-nums}
+input{width:22px;height:22px;accent-color:#096260}
+legend{float:left;width:100%;margin-bottom:.55em}
+fieldset p{font-size:.92rem;margin-bottom:.75rem;clear:both}
+.options{margin-top:.8em}
+#tie,#flip{background:transparent;color:#fff;border-color:#a1dbcf}
+#tie:hover,#flip:hover{background:#1d5961}
+#note{margin:1em .45em}
+aside{margin:1.2em 0 1.5em;padding:1.35em;background:#d7eee9;border-radius:16px}
+aside p{margin-top:.6em;max-width:80ch}
+footer{padding-bottom:1.2em}
+@media(max-width:770px){.grid{grid-template-columns:minmax(0,1fr)}.sheet{padding:1em}.sheet h2{margin-bottom:.55em}.bills section{min-width:107px;padding:.55rem}.extra{margin:.65em 0 .2em}#note{margin:.7rem 0 0}.grid>div{display:contents}#note{order:3}fieldset{order:2}.sheet{order:1}body{font-size:16px}}
+@media print{body{padding:0}.lang,.options{display:none}.sheet,.bills section,.bills strong,.sheet small{background:white;color:black}.grid{display:block}fieldset,.sheet{break-inside:avoid}}
+</style></head>
+<body><header><a href="https://a-samadi.com/about.html" lang="en">Ahmadreza Samadi</a><nav class="lang"><button type="button" lang="en" data-lang="en">English</button><button type="button" lang="fa" data-lang="fa">فارسی</button><button type="button" lang="ar" data-lang="ar">العربية</button></nav></header>
+<main><p class="kicker"><span data-i="3">Fictional example · USD</span></p><h1><span data-i="1">Which AI plan looks cheaper?</span></h1><p class="intro"><span data-i="2">The same model calls can appear twice in a trace. See what happens when you charge for the summary as well.</span></p>
+<noscript>Enable JavaScript to change the example or read the full comparison below.</noscript>
+<div class="grid"><div>
+<section class="sheet"><div aria-live="polite" aria-atomic="true">
+<h2 id="outcome">B appears cheaper</h2>
+<div class="bills">
+<section><h3><span data-i="4">Plan A</span></h3><strong dir="ltr" id="unit">$0.68</strong><small><span data-i="6">per accepted quote</span></small><p class="total"><span data-i="27">Batch total</span> <bdi dir="ltr" id="bill">$2.04</bdi></p></section>
+<section><h3><span data-i="5">Plan B</span></h3><strong dir="ltr">$0.62</strong><small><span data-i="6">per accepted quote</span></small><p class="total"><span data-i="27">Batch total</span> <bdi dir="ltr">$1.86</bdi></p></section>
+</div><p class="extra"><span data-i="7">Extra charge</span> <bdi dir="ltr" id="extra">$0.54</bdi></p></div>
+<small><span data-i="24">Some unit costs are rounded. The comparison uses the full batch totals.</span></small>
+<div class="options"><button id="tie" type="button"><span data-i="12">Show a tie</span></button><button id="flip" type="button"><span data-i="29">Show a reversal with three duplicates</span></button></div>
+</section>
+<p id="note"><span data-i="20">The correct cost is $0.50 for A and $0.62 for B. Each plan has three accepted quotes from four requests. Both include a rejected attempt on Q2, its retry and a rejected Q4.</span></p></div>
+<fieldset><legend><span data-i="8">Count these summaries again</span></legend><p><span data-i="9">Each row repeats calls already in A’s bill. Clear a row to remove that duplicate. B records calls only.</span></p><label><input id="x0" type="checkbox" checked><span><bdi dir="ltr">Q1</bdi> · <span data-i="13">First attempt</span><small><span data-i="15">Accepted</span></small></span><bdi dir="ltr">$0.180</bdi></label><label><input id="x1" type="checkbox" checked><span><bdi dir="ltr">Q2</bdi> · <span data-i="13">First attempt</span><small><span data-i="16">Rejected</span></small></span><bdi dir="ltr">$0.077</bdi></label><label><input id="x2" type="checkbox" checked><span><bdi dir="ltr">Q2</bdi> · <span data-i="14">Retry</span><small><span data-i="15">Accepted</span></small></span><bdi dir="ltr">$0.103</bdi></label><label><input id="x3" type="checkbox" checked><span><bdi dir="ltr">Q3</bdi> · <span data-i="13">First attempt</span><small><span data-i="15">Accepted</span></small></span><bdi dir="ltr">$0.090</bdi></label><label><input id="x4" type="checkbox" checked><span><bdi dir="ltr">Q4</bdi> · <span data-i="13">First attempt</span><small><span data-i="16">Rejected</span></small></span><bdi dir="ltr">$0.090</bdi></label>
+<div class="options"><button id="none" type="button"><span data-i="10">Remove duplicates</span></button><button id="all" type="button"><span data-i="11">Count all five</span></button></div></fieldset></div>
+<aside><h2><span data-i="21">Why the total moves</span></h2><p><span data-i="22">A’s six calls cost $0.54. B’s five cost $0.90. Both include $0.96 for tools and review. Adding all five summaries counts A’s $0.54 twice.</span></p><p><span data-i="23">Across all 32 ways to include or exclude the five summaries, A looks cheaper in 22, B in seven and three tie. These counts describe the example. They are not probabilities.</span></p></aside>
+</main><footer><a id="code" href="https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/otel-v1.0.0/otel/README.md"><span data-i="25">Open the data and code</span></a><a href="https://a-samadi.com/writing/ai-cost-per-verified-result.html"><span data-i="26">Read the cost method</span></a><a href="https://a-samadi.com/about.html"><span data-i="30">About the author</span></a></footer>
+<script type="application/json" id="data">{"words": {"en": ["English", "Which AI plan looks cheaper?", "The same model calls can appear twice in a trace. See what happens when you charge for the summary as well.", "Fictional example · USD", "Plan A", "Plan B", "per accepted quote", "Extra charge", "Count these summaries again", "Each row repeats calls already in A’s bill. Clear a row to remove that duplicate. B records calls only.", "Remove duplicates", "Count all five", "Show a tie", "First attempt", "Retry", "Accepted", "Rejected", "A costs less", "B appears cheaper", "The bills look equal", "The correct cost is $0.50 for A and $0.62 for B. Each plan has three accepted quotes from four requests. Both include a rejected attempt on Q2, its retry and a rejected Q4.", "Why the total moves", "A’s six calls cost $0.54. B’s five cost $0.90. Both include $0.96 for tools and review. Adding all five summaries counts A’s $0.54 twice.", "Across all 32 ways to include or exclude the five summaries, A looks cheaper in 22, B in seven and three tie. These counts describe the example. They are not probabilities.", "Some unit costs are rounded. The comparison uses the full batch totals.", "Open the data and code", "Read the cost method", "Batch total", "Already included", "Show a reversal with three duplicates", "About the author", "Check a supplier’s cost per accepted task"], "fa": ["فارسی", "کدام طرح هوش مصنوعی ارزان‌تر به نظر می‌رسد؟", "گاهی مصرف مدل هم برای هر فراخوانی ثبت می‌شود و هم در خلاصهٔ کار عامل. اگر هر دو را حساب کنیم چه می‌شود؟", "مثال فرضی · دلار آمریکا", "طرح A", "طرح B", "برای هر پیش‌فاکتور تأییدشده", "هزینهٔ اضافی", "این خلاصه‌ها را دوباره حساب کنید", "مبلغ هر ردیف قبلاً در هزینهٔ طرح A آمده است. تیک آن را بردارید تا هزینهٔ تکراری حذف شود. در طرح B فقط فراخوانی‌ها ثبت شده‌اند.", "حذف همهٔ موارد تکراری", "شمارش هر پنج خلاصه", "نمایش حالت برابر", "تلاش اول", "تلاش مجدد", "تأیید شد", "رد شد", "طرح A ارزان‌تر است", "طرح B ارزان‌تر به نظر می‌رسد", "مبلغ دو صورت‌حساب برابر به نظر می‌رسد", "هزینهٔ درست در طرح A برابر با ۵۰ سنت و در طرح B برابر با ۶۲ سنت است. در هر طرح از چهار درخواست، سه پیش‌فاکتور تأیید شده است. در هر دو طرح، تلاش اول برای Q2 رد شد و بار دوم موفق بود. Q4 هم رد شد.", "چرا مبلغ تغییر می‌کند؟", "شش فراخوانی طرح A در مجموع ۵۴ سنت و پنج فراخوانی طرح B در مجموع ۹۰ سنت هزینه دارند. هزینهٔ ابزار و بازبینی در هر طرح ۹۶ سنت است. با افزودن هر پنج خلاصه، ۵۴ سنت طرح A دو بار حساب می‌شود.", "از ۳۲ حالت ممکن برای انتخاب پنج خلاصه، در ۲۲ حالت طرح A و در هفت حالت طرح B ارزان‌تر به نظر می‌رسد. در سه حالت هزینه‌ها برابرند. این اعداد فقط تعداد حالت‌های همین مثال‌اند و احتمال وقوع را نشان نمی‌دهند.", "برخی هزینه‌های واحد گرد شده‌اند. مقایسه بر اساس مبلغ دقیق کل است.", "داده‌ها و کد", "روش محاسبه", "مبلغ کل", "قبلاً حساب شده", "تغییر نتیجه با سه مورد تکراری", "دربارهٔ نویسنده", "محاسبهٔ هزینهٔ هر کار تأییدشده"], "ar": ["العربية", "أيّ خطّتَي الذكاء الاصطناعي تبدو أقل تكلفة؟", "قد يظهر استهلاك النموذج في سجل كل استدعاء وفي ملخص عمل الوكيل. ماذا يحدث إذا دفعنا ثمنهما معًا؟", "مثال افتراضي · دولار أمريكي", "الخطة A", "الخطة B", "لكل عرض سعر مقبول", "التكلفة الإضافية", "احسب هذه الملخصات مرة أخرى", "تكلفة كل صف مدرجة أصلًا في فاتورة الخطة A. أزل علامة الاختيار لاستبعادها من الحساب الثاني. تسجّل الخطة B الاستدعاءات فقط.", "إزالة التكرار", "احتساب الملخصات الخمسة", "عرض حالة التعادل", "المحاولة الأولى", "إعادة المحاولة", "مقبول", "مرفوض", "الخطة A أقل تكلفة", "تبدو الخطة B أقل تكلفة", "تبدو الفاتورتان متساويتين", "التكلفة الصحيحة ٥٠ سنتًا للخطة A و٦٢ سنتًا للخطة B. قُبلت ثلاثة عروض أسعار من أصل أربعة طلبات في كل خطة. رُفضت المحاولة الأولى للطلب Q2 ونجحت الإعادة. ورُفض عرض الطلب Q4.", "لماذا يتغير المجموع؟", "تكلفة الاستدعاءات الستة في الخطة A هي ٥٤ سنتًا. وتكلفة الاستدعاءات الخمسة في الخطة B هي ٩٠ سنتًا. تُضاف لكل خطة ٩٦ سنتًا للأدوات والمراجعة. عند جمع الملخصات الخمسة نحسب مبلغ ٥٤ سنتًا مرتين.", "من بين ٣٢ طريقة لاختيار الملخصات، تبدو الخطة A أرخص في ٢٢ حالة والخطة B أرخص في سبع حالات. وتتساوى الفاتورتان في ثلاث حالات. تصف هذه الأعداد المثال ولا تقيس احتمال وقوع الخطأ.", "تُقرّب بعض تكاليف الوحدة المعروضة. تعتمد المقارنة على المجموع الدقيق للفاتورة.", "البيانات والشفرة", "طريقة الحساب", "إجمالي الفاتورة", "محسوب سابقًا", "انعكاس النتيجة مع ثلاثة تكرارات", "عن الكاتب", "تحقق من التكلفة لكل مهمة مقبولة"]}, "extra": [180000, 77000, 103000, 90000, 90000], "urls": {"en": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/otel-v1.0.0/otel/README.md", "fa": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/otel-v1.0.0/otel/README.fa.md", "ar": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/otel-v1.0.0/otel/README.ar.md"}, "a": 1500000, "b": 1860000}</script><script>"use strict";
+const d=JSON.parse(document.querySelector("#data").textContent);
+const el=id=>document.getElementById(id);
+let lang="en";
+const boxes=[...document.querySelectorAll("input")];
+function money(v){
+ return "$"+(v/1000000).toFixed(6).replace(/(\.\d\d\d*?)0+$/,"$1");
+}
+function update(){
+ const extra=boxes.reduce((sum,b,i)=>sum+(b.checked?d.extra[i]:0),0);
+ const total=d.a+extra;
+ const w=d.words[lang];
+ el("bill").textContent=money(total);
+ el("unit").textContent=money(total/3);
+ el("extra").textContent=money(extra);
+ el("outcome").textContent=w[total<d.b?17:total>d.b?18:19];
+}
+function translate(l){
+ lang=l;
+ document.documentElement.lang=l;
+ document.documentElement.dir=l==="en"?"ltr":"rtl";
+ document.title=d.words[l][1]+" | Ahmadreza Samadi";
+ for(const n of document.querySelectorAll("[data-i]"))n.textContent=d.words[l][+n.dataset.i];
+ for(const b of document.querySelectorAll("[data-lang]"))b.setAttribute("aria-pressed",String(b.dataset.lang===l));
+ el("code").href=d.urls[l];
+ update();
+}
+function select(indices){
+ boxes.forEach((b,i)=>b.checked=indices.includes(i));
+ update();
+}
+for(const b of document.querySelectorAll("[data-lang]"))b.onclick=()=>translate(b.dataset.lang);
+for(const b of boxes)b.onchange=update;
+el("all").onclick=()=>select([0,1,2,3,4]);
+el("none").onclick=()=>select([]);
+el("tie").onclick=()=>select([0,1,2]);
+el("flip").onclick=()=>select([0,2,3]);
+translate("en");
+</script></body></html>

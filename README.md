@@ -10,6 +10,12 @@ An offline, dependency-free Python CLI accompanying [AI cost per verified result
 
 Count what the whole attempt costs, then divide by distinct results accepted under a stated criterion. Retries and failed attempts still cost money. This utility totals your ledger; it does not decide whether a result is correct.
 
+## Can OpenTelemetry count the same LLM cost twice?
+
+In a fictional quote review, **Plan A costs $0.50 per accepted task**. Adding the agent summaries to the model calls again makes it look like $0.68. Plan B stays at $0.62. [Try the five checkboxes offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/otel-v1.0.0/Samadi-Trace-Cost.html) or [check the 32 combinations](otel/scenarios.csv).
+
+[Calculate cost per successful task from OpenTelemetry traces](otel/README.md) with the offline Python tool. It reads OTLP JSON, prices `gen_ai.usage.input_tokens` and output tokens, and combines retries and human review with your own acceptance records. [Input rules](otel/METHOD.md) · [فارسی](otel/README.fa.md) · [العربية](otel/README.ar.md)
+
 ## Should an AI agent retry a failed task or hand it to a person?
 
 In a replay of 114 simulated telecom tasks, one retry saved $1 on average across the batch. It cost more in seven of twelve trial pairs. At the example prices, four seconds of checking per additional attempt used up the mean saving.
