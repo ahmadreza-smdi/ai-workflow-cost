@@ -5,6 +5,8 @@
 
 By [Ahmadreza Samadi](https://a-samadi.com/about.html). This guide describes the existing [v0.1.1 Excel workbook](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.1.1/AI-Workflow-Experiment.xlsx). Its sample records, rates and costs are fictional.
 
+**[Can an AI retry go to the wrong order without changing the total?](../examples/retry-reconciliation/README.md)** In a fictional Excel workbook, moving a $6.10 retry left cost per accepted result at $9.20. The amount attributed to the rejected order rose from $2.10 to $8.20. [Check your workbook against a separate log offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-reconciliation-v1.0.0/Samadi-Retry-Reconciliation-1.0.zip) with Python 3.10+. [تطبیق هزینه‌ها در اکسل](../examples/retry-reconciliation/README.fa.md) · [فحص تكلفة المحاولات في إكسل](../examples/retry-reconciliation/README.ar.md)
+
 ## Check a retry
 
 Use this test on a disposable copy of the fictional example. Keep private records off GitHub.

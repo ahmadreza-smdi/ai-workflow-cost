@@ -1,0 +1,15 @@
+cell,original,replacement,workbook_status,rows,log,ai_total,per_accepted,rejected_or_error
+B7,record-1,record-2,Fix inputs,stop,stop,,,
+B7,record-1,record-3,Fix inputs,stop,stop,,,
+B8,record-2,record-1,Fix inputs,stop,stop,,,
+B8,record-2,record-3,Fix inputs,stop,stop,,,
+B9,record-3,record-1,Fix inputs,stop,stop,,,
+B9,record-3,record-2,Fix inputs,stop,stop,,,
+B10,record-1,record-2,Fix inputs,stop,stop,,,
+B10,record-1,record-3,Fix inputs,stop,stop,,,
+B11,record-1,record-2,Ready,rows-only,stop,18.40,9.20,2.10
+B11,record-1,record-3,Ready,rows-only,stop,18.40,9.20,8.20
+B12,record-2,record-1,Fix inputs,stop,stop,,,
+B12,record-2,record-3,Fix inputs,stop,stop,,,
+B13,record-3,record-1,Fix inputs,stop,stop,,,
+B13,record-3,record-2,Fix inputs,stop,stop,,,

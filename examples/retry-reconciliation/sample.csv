@@ -1,0 +1,8 @@
+workflow,result_id,attempt_id,model_cost,tool_cost,other_cost,labor_min
+Manual,record-1,1,0,0,0,20
+Manual,record-2,1,0,0,0,20
+Manual,record-3,1,0,0,0,20
+AI,record-1,1,0.1,0,0,10
+AI,record-1,2,0.1,0,0,15
+AI,record-2,1,0.1,0,0,15
+AI,record-3,1,0.1,0,0,5
