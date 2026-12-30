@@ -72,6 +72,8 @@ For a quick estimate of what you have already spent, use the AI agent cost calcu
 
 ## How do you compare two AI models on support tickets?
 
+**[Which team pays for a misrouted ticket?](examples/misroutes/README.md)** In a BANKING77 support ticket routing test, A made 15 fewer errors overall. At five times the usual correction cost for one topic, the cheaper model depended on who fixed the error in 10 of 77 comparisons. The prices are hypothetical. [Try the misclassification cost calculator offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/misroutes-v1.0.0/Samadi-Routing-Errors.html) · [فارسی](examples/misroutes/README.fa.md) · [العربية](examples/misroutes/README.ar.md)
+
 In a fictional test, one model wins with equal numbers of delivery and return requests. The other wins when four out of five are about delivery. [Try your own mix offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/routing-mix-v1.0.0/Samadi-Compare-Two-Models.html) · [BANKING77 model comparison](examples/mix/README.md)
 
 [مقایسه دو مدل هوش مصنوعی برای پشتیبانی مشتری](examples/mix/README.fa.md) · [مقارنة نموذجين من نماذج الذكاء الاصطناعي لتصنيف تذاكر الدعم](examples/mix/README.ar.md)
