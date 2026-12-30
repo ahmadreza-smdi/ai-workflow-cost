@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t7NCdyQfdW8GSngovE88QAw55/GIP28aV1BPikqsNDo='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Ahmadreza Samadi"><title>AI retry checks | Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}html{font:16px/1.55 system-ui,sans-serif;background:#f3f8f8;color:#103439}html[dir=rtl]{font:17px/1.8 Tahoma,Arial,sans-serif}
+body{margin:0}main{max-width:65rem;margin:auto;padding:1.3rem clamp(1rem,3vw,2.4rem) 2rem}h1,h2,p{margin:0}h1{font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.23;max-width:24em;text-wrap:balance;margin:.6rem 0}html[dir=rtl] h1{line-height:1.55}h2{font-size:1.28rem}
+.head,.row,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:.45rem .9rem;flex-wrap:wrap}
+.head{padding-bottom:.9rem;border-bottom:1px solid #b5cecc}.head b{font-size:1.1rem}a{color:#07595a;text-underline-offset:.18rem}
+nav{gap:.22rem}button,select,input{font:inherit;border:1px solid #72928f;color:#102f36;background:white;min-height:44px;border-radius:.54rem;padding:.38rem .63rem;min-width:0}button,select{cursor:pointer}nav button{font-size:.92rem;padding:.32rem .62rem}
+button[aria-pressed=true]{color:white;background:#114b4f;border-color:#114b4f}button:hover{box-shadow:0 0 0 2px #65aaaa}:focus-visible{outline:3px solid #a43571;outline-offset:3px}
+.lead{max-width:49rem}.panel{padding:1rem clamp(.8rem,2.3vw,1.5rem);border-radius:1rem;background:white;border:1px solid #d6e5e3;margin-top:1.1rem}
+.fields,.numbers,.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.fields{margin-top:.7rem;grid-template-columns:minmax(0,1.55fr) repeat(3,minmax(0,1fr))}label{font-size:.93rem;display:flex;flex-direction:column;justify-content:space-between;gap:.34rem;color:#315257}input,select{width:100%;font-size:1rem;direction:ltr}
+#warning{color:#892a11;font-weight:bold}input[aria-invalid=true]{border:2px solid #96310c}
+.results{color:#f3fffd;background:#0b3d42;border:0}.price{font-size:clamp(1.7rem,4vw,2.18rem);line-height:1.4;font-weight:720;color:#beffdf}.numbers{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #548084;margin-top:.85rem;padding-top:.7rem}.numbers strong,.split strong{display:block;font-size:1.18rem;overflow-wrap:anywhere}.numbers span{font-size:.9rem;color:#d0eeea}.results h2{margin:.12rem 0 .28rem}
+.help,small{font-size:.93rem;color:#37595c}p{margin-top:.55rem}.plan{border-top:1px solid #c9dedb;padding:.75rem 0}.plan:first-child{margin-top:1rem}
+.plan output{font-weight:bold;font-variant-numeric:tabular-nums}.track{background:#e8f0f3;height:.5rem;border-radius:.25rem;margin:.4rem 0}.track i{display:block;background:#527c92;height:100%;border-radius:inherit}.best .track i{background:#087758}.best b{color:#00664c}
+.split{margin-top:.8rem}.split div{border-inline-start:.26rem solid #387579;padding-inline-start:.75rem}
+summary{cursor:pointer;font-weight:bold}footer{margin-top:1.2rem;justify-content:start}bdi{font-variant-numeric:tabular-nums}p,h2,button,small{overflow-wrap:anywhere}
+@media(max-width:850px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.fields{grid-template-columns:1fr 1fr}.fields label:nth-child(-n+2){grid-column:span 2}.numbers,.split{grid-template-columns:1fr}.numbers div{display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap}.numbers{gap:.43rem}.head{align-items:start}.price{font-size:1.62rem}main{padding-top:.8rem}.row{gap:.32rem}}
+@media print{body{print-color-adjust:exact}nav,#reset{display:none}.plan,.results{break-inside:avoid}details>*{display:block}}
+</style></head>
+<body><main>
+<div class="head"><b data-label="by">Ahmadreza Samadi</b><nav id="language" aria-label="Language"><button lang="en" data-lang="en">English</button><button lang="fa" data-lang="fa">فارسی</button><button lang="ar" data-lang="ar">العربية</button></nav></div>
+<noscript>Enable JavaScript locally or read the CSV and the guides supplied with the study.</noscript>
+<h1 data-label="title"></h1><p class="lead" data-label="lead"></p>
+<section class="panel"><div class="row"><h2 data-label="source"></h2><button id="reset" data-label="reset"></button></div>
+<div class="fields">
+<label><span data-label="model"></span><select id="model"></select></label>
+<label><span data-label="order"></span><select id="order"></select></label>
+<label><span data-label="cost"></span><input id="cost" type="text" inputmode="numeric" value="100" autocomplete="off"></label>
+<label><span data-label="fee"></span><input id="fee" type="text" inputmode="numeric" value="10" autocomplete="off"></label></div>
+<p class="help" data-label="how"></p><p id="warning" role="alert" hidden data-label="warn"></p>
+</section>
+<div id="result">
+<section class="panel results" role="status" aria-atomic="true">
+<div class="row"><div><span id="heading"></span><h2 id="pick"></h2></div><bdi class="price" id="price"></bdi></div>
+<div class="numbers">
+<div><span data-label="saving"></span><strong><bdi id="saved"></bdi></strong></div>
+<div><span data-label="denom"></span><strong><bdi id="success" dir="ltr"></bdi></strong></div>
+<div><span data-label="unit"></span><strong><bdi id="unit"></bdi></strong></div></div></section>
+<section class="panel"><h2 data-label="read"></h2><p data-label="marginal"></p>
+<div class="split"><div><span data-label="avoid"></span><strong><bdi id="avoid" dir="ltr"></bdi></strong></div>
+<div><span data-label="extra"></span><strong><bdi id="extra" dir="ltr"></bdi></strong></div></div></section>
+<section class="panel"><div class="row"><h2 data-label="compare"></h2><small data-label="money"></small></div>
+<p class="help" data-label="ordersNote"></p><div id="rows"></div></section>
+</div>
+<details class="panel" open><summary data-label="limits"></summary><p data-label="boundary"></p><p data-label="limit"></p></details>
+<footer><a id="study" data-label="data"></a><a id="site" data-label="site"></a><a id="paper" data-label="research"></a></footer>
+</main>
+<script type="application/json" id="data">{"labels":{"en":{"title":"When is it worth checking an AI retry?","by":"Ahmadreza Samadi","lead":"Give a task up to four attempts. An immediate check can prevent the next charge. Which attempts are worth checking?","source":"Simulated telecom tasks","model":"Recorded configuration","order":"Attempt order","cost":"Attempt cost (US cents)","fee":"Extra check (US cents)","reset":"Reset example","warn":"Use whole cents. Attempts cost 1–1,000,000 and checks cost 0–1,000,000.","low":"Lowest total for this order","tie":"Tied for lowest cost","none":"No immediate check","step":"Check after","saving":"Saved vs no immediate checks","denom":"Different tasks with a pass","unit":"Per successful task","compare":"All eight choices","how":"Numbers refer to positions in the chosen order. A check covers only the current attempt. Stop on a confirmed pass. There is no reason to pay to stop after the last attempt.","attempts":"attempts","checks":"checks","orders":"Orders at lowest cost, including ties","ordersNote":"All 24 orders reuse the same four scores per task. The counts show sensitivity to order. They do not predict the next result.","read":"Where does the saving come from?","marginal":"Add a third check after the first two. Multiply the last attempts avoided by the cost per attempt and compare it with the price of all extra checks.","avoid":"Last attempts avoided","extra":"Extra checks","limits":"Assumptions and sources","boundary":"The attempt price includes a final review of every output. A fast check is an extra fee for the same verdict now. It is always correct in this replay. A pass at any point counts once, including a pass discovered at the end. Finishing unresolved work costs extra and is excluded.","limit":"These are illustrative prices applied to published simulation scores. Attempt order is a retrospective comparison. No independent review. Prepared with AI assistance. All calculations run locally. Only links open online.","data":"Study, data and citation","site":"Count distinct tasks","research":"Original benchmark","language":"Language","money":"Costs in US dollars"},"fa":{"title":"چه وقت بررسی فوری نتیجهٔ هوش مصنوعی به‌صرفه است؟","by":"احمدرضا صمدی","lead":"برای هر کار حداکثر چهار بار تلاش می‌کنیم. بررسی فوری می‌تواند هزینهٔ تلاش بعدی را حذف کند. نتیجهٔ کدام تلاش‌ها را همان لحظه بررسی کنیم؟","source":"کارهای شبیه‌سازی‌شدهٔ مخابراتی","model":"مدل در آزمون","order":"ترتیب تلاش‌ها","cost":"هزینهٔ هر تلاش (سنت آمریکا)","fee":"هزینهٔ بررسی فوری (سنت آمریکا)","reset":"بازگشت به مثال اول","warn":"مبلغ را به سنت و با عدد صحیح وارد کنید. برای اجرا از ۱ تا ۱٬۰۰۰٬۰۰۰ و برای بررسی از ۰ تا ۱٬۰۰۰٬۰۰۰.","low":"کمترین هزینه در این ترتیب","tie":"چند روش با کمترین هزینه","none":"بدون بررسی فوری","step":"بررسی پس از تلاش","saving":"صرفه‌جویی نسبت به حالت بدون بررسی فوری","denom":"کارهای متفاوت با حداقل یک موفقیت","unit":"هزینهٔ هر کار موفق","compare":"هر هشت روش","how":"شماره‌ها جایگاه تلاش در ترتیب انتخابی‌اند. هر بررسی فوری فقط نتیجهٔ همان تلاش را می‌سنجد. پس از تأیید موفقیت، تلاش متوقف می‌شود. پس از تلاش آخر، هزینه‌ای برای توقف نمی‌پردازیم.","attempts":"تلاش","checks":"بررسی فوری","orders":"تعداد ترتیب‌هایی که این روش در آن‌ها کمترین هزینه را دارد، با احتساب تساوی","ordersNote":"در هر ۲۴ ترتیب از همان چهار امتیاز هر کار استفاده شده است. این شمارش حساسیت به ترتیب را نشان می‌دهد و نتیجهٔ بعدی را پیش‌بینی نمی‌کند.","read":"صرفه‌جویی از کجا می‌آید؟","marginal":"پس از بررسی‌های اول و دوم، بررسی سوم را هم اضافه کنید. هزینهٔ تلاش‌های آخری را که حذف می‌شوند با هزینهٔ همهٔ بررسی‌های اضافه مقایسه کنید.","avoid":"تلاش‌های آخر حذف‌شده","extra":"بررسی‌های اضافه","limits":"فرض‌ها و منابع","boundary":"قیمت هر تلاش شامل بازبینی نهایی خروجی است. برای دریافت همان نتیجه در لحظه، هزینهٔ اضافه می‌دهیم. فرض شده بررسی فوری خطا ندارد. هر کار با حداقل یک موفقیت فقط یک بار شمرده می‌شود، حتی اگر موفقیت در پایان معلوم شود. هزینهٔ تکمیل کارهای باقی‌مانده در محاسبه نیست.","limit":"قیمت‌ها فرضی‌اند و بر امتیازهای منتشرشدهٔ شبیه‌سازی اعمال شده‌اند. تغییر ترتیب، مقایسه‌ای پس از آزمون است. تهیه‌شده با کمک هوش مصنوعی، بدون بازبینی مستقل. محاسبه روی دستگاه شما انجام می‌شود. فقط پیوندها به اینترنت نیاز دارند.","data":"تحلیل، داده و ارجاع","site":"شمارش کارهای موفق بدون تکرار","research":"آزمون اصلی","language":"زبان","money":"هزینه‌ها به دلار آمریکا"},"ar":{"title":"متى يستحق فحص نتيجة الذكاء الاصطناعي فورا تكلفته؟","by":"أحمدرضا صمدي","lead":"لكل مهمة أربع محاولات على الأكثر. قد يوفر الفحص الفوري تكلفة المحاولة التالية. بعد أي محاولة نجري الفحص؟","source":"مهام اتصالات محاكاة","model":"النموذج في الاختبار","order":"ترتيب المحاولات","cost":"تكلفة المحاولة بالسنت الأمريكي","fee":"رسوم الفحص الفوري بالسنت الأمريكي","reset":"إعادة المثال الأول","warn":"استخدم عددا صحيحا من السنتات. المحاولة بين ١ و١٬٠٠٠٬٠٠٠ والفحص بين ٠ و١٬٠٠٠٬٠٠٠.","low":"أقل تكلفة لهذا الترتيب","tie":"تعادل في أقل تكلفة","none":"من دون فحص فوري","step":"فحص بعد المحاولة","saving":"التوفير مقارنة بعدم الفحص الفوري","denom":"مهام مختلفة نجحت مرة على الأقل","unit":"تكلفة كل مهمة ناجحة","compare":"الخيارات الثمانية","how":"الأرقام تخص الموضع في الترتيب المختار. يفحص كل تحقق فوري نتيجة المحاولة الحالية فقط. نتوقف عند نجاح مؤكد. لا ندفع لإيقاف المحاولات بعد المحاولة الأخيرة.","attempts":"محاولات","checks":"فحوص فورية","orders":"عدد الترتيبات التي تحقق فيها الخطة أقل تكلفة، بما فيها حالات التعادل","ordersNote":"تستخدم الترتيبات الـ٢٤ الدرجات الأربع نفسها لكل مهمة. تبين الأعداد أثر الترتيب ولا تتنبأ بالنتيجة التالية.","read":"من أين يأتي التوفير؟","marginal":"أضف الفحص الثالث بعد الفحصين الأول والثاني. قارن تكلفة المحاولات الأخيرة التي تتجنبها بتكلفة جميع الفحوص الإضافية.","avoid":"محاولات أخيرة جرى تجنبها","extra":"فحوص إضافية","limits":"الافتراضات والمصادر","boundary":"تشمل تكلفة كل محاولة المراجعة النهائية لنتيجتها. ندفع رسوما إضافية لمعرفة الحكم نفسه فورا. نفترض أن الحكم الفوري صحيح دائما. نحسب كل مهمة ناجحة مرة واحدة حتى إن اكتشفنا النجاح في النهاية. لا تشمل الأرقام تكلفة إكمال المهام المتبقية.","limit":"الأسعار افتراضية وتطبق على درجات محاكاة منشورة. تغيير الترتيب مقارنة بأثر رجعي. أعد بمساعدة الذكاء الاصطناعي من دون مراجعة مستقلة. تجري الحسابات على جهازك. وحدها الروابط تحتاج إلى الإنترنت.","data":"التحليل والبيانات والاستشهاد","site":"عد المهام الناجحة دون تكرار","research":"الاختبار الأصلي","language":"اللغة","money":"التكاليف بالدولار الأمريكي"}},"models":{"claude-3-7-sonnet-20250219":{"0000":34,"0001":7,"0010":4,"0011":1,"0100":5,"0101":3,"0110":1,"0111":9,"1000":1,"1001":2,"1010":3,"1011":2,"1100":0,"1101":4,"1110":9,"1111":29},"gpt-4.1-2025-04-14":{"0000":57,"0001":3,"0010":3,"0011":2,"0100":3,"0101":1,"0110":1,"0111":2,"1000":5,"1001":1,"1010":3,"1011":3,"1100":1,"1101":3,"1110":4,"1111":22},"gpt-4.1-mini-2025-04-14":{"0000":36,"0001":4,"0010":7,"0011":3,"0100":3,"0101":2,"0110":3,"0111":7,"1000":4,"1001":3,"1010":5,"1011":4,"1100":2,"1101":6,"1110":5,"1111":20},"o4-mini-2025-04-16":{"0000":46,"0001":3,"0010":0,"0011":2,"0100":8,"0101":2,"0110":2,"0111":2,"1000":4,"1001":1,"1010":4,"1011":5,"1100":1,"1101":2,"1110":2,"1111":30}},"orders":[[1,2,3,4],[1,2,4,3],[1,3,2,4],[1,3,4,2],[1,4,2,3],[1,4,3,2],[2,1,3,4],[2,1,4,3],[2,3,1,4],[2,3,4,1],[2,4,1,3],[2,4,3,1],[3,1,2,4],[3,1,4,2],[3,2,1,4],[3,2,4,1],[3,4,1,2],[3,4,2,1],[4,1,2,3],[4,1,3,2],[4,2,1,3],[4,2,3,1],[4,3,1,2],[4,3,2,1]],"site":{"en":"https://a-samadi.com/tools/#cost-per-task","fa":"https://a-samadi.com/fa/tools/#cost-per-task","ar":"https://a-samadi.com/ar/tools/#cost-per-task"},"study":{"en":"https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/instant-checks-v1.0.0/examples/instant-checks/README.md","fa":"https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/instant-checks-v1.0.0/examples/instant-checks/README.fa.md","ar":"https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/instant-checks-v1.0.0/examples/instant-checks/README.ar.md"},"paper":"https://arxiv.org/abs/2506.07982"}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {labels,models,orders,site,study,paper}=JSON.parse(el('data').textContent);
+const plans=[[],[1],[2],[3],[1,2],[1,3],[2,3],[1,2,3]];
+let lang='en';
+const line=(id,value)=>{el(id).textContent=value};
+const add=(tag,parent,content,cls)=>{
+  const element=document.createElement(tag);
+  if(cls) element.className=cls;
+  if(content!==null) element.textContent=content;
+  parent.append(element);return element;
+};
+const word=key=>labels[lang][key];
+function price(id,low){
+  const text=el(id).value.trim().replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)%16));
+  const ok=/^[0-9]{1,7}$/.test(text)&&Number(text)>=low&&Number(text)<=1000000;
+  el(id).setAttribute('aria-invalid',String(!ok));
+  if(!ok) el(id).setAttribute('aria-describedby','warning');else el(id).removeAttribute('aria-describedby');
+  return ok ? Number(text) : null;
+}
+function compare(order,run,fee){
+  const data=models[el('model').value];
+  const options=plans.map((plan,id)=>{
+    let paid=0,checks=0;
+    for(const [mask,count] of Object.entries(data)){
+      const stop=plan.find(step=>mask[order[step-1]-1]==='1')||4;
+      paid+=stop*count;
+      checks+=plan.filter(step=>step<=stop).length*count;
+    }
+    return {id,plan,paid,checks,cents:paid*run+checks*fee};
+  });
+  const min=Math.min(...options.map(x=>x.cents));
+  return options.map(x=>({...x,win:x.cents===min}));
+}
+function refresh(){
+  const run=price('cost',1),fee=price('fee',0);
+  const invalid=run===null||fee===null;
+  el('warning').hidden=!invalid;el('result').hidden=invalid;
+  if(invalid) return;
+  const number=new Intl.NumberFormat(lang,{useGrouping:false});
+  const n=x=>number.format(x);
+  const money=new Intl.NumberFormat(lang,{style:'currency',currency:'USD',currencyDisplay:'narrowSymbol'});
+  const usd=c=>money.format(c/100);
+  const label=p=>p.length ? word('step')+' '+p.map(n).join(' + ') : word('none');
+  const batch=orders.map(o=>compare(o,run,fee));
+  const data=batch[Number(el('order').value)];
+  const win=data.filter(x=>x.win), min=win[0].cents, max=Math.max(...data.map(x=>x.cents));
+  const records=models[el('model').value];
+  const count=Object.values(records).reduce((a,b)=>a+b,0), ok=count-records['0000'];
+  line('heading',word(win.length>1?'tie':'low'));
+  const name=p=>p.length ? word('step')+' \u2066'+p.map(n).join(' + ')+'\u2069' : label(p);
+  line('pick',win.map(x=>name(x.plan)).join('  ·  '));
+  line('price',usd(min));line('saved',usd(data[0].cents-min));line('unit',usd(min/ok));
+  line('success',n(ok)+' / '+n(count));
+  const saved=data[4].paid-data[7].paid, extra=data[7].checks-data[4].checks;
+  line('avoid',n(saved)+' × '+usd(run)+' = '+usd(saved*run));
+  line('extra',n(extra)+' × '+usd(fee)+' = '+usd(extra*fee));
+  el('rows').replaceChildren();
+  for(const x of data.slice().sort((a,b)=>a.cents-b.cents||a.id-b.id)){
+    const row=add('div',el('rows'),null,'plan'+(x.win?' best':''));
+    row.dataset.plan=x.id;
+    const top=add('div',row,null,'row');
+    add('b',top,name(x.plan));add('output',top,usd(x.cents));
+    const track=add('div',row,null,'track');
+    track.setAttribute('aria-hidden','true');add('i',track,null).style.width=(100*x.cents/max)+'%';
+    add('small',row,n(x.paid)+' '+word('attempts')+' · '+n(x.checks)+' '+word('checks'));
+    const times=batch.filter(rows=>rows[x.id].win).length;
+    const p=add('div',row,null,'help');
+    p.append(word('orders')+' · ');add('bdi',p,n(times)+' / '+n(24)).dir='ltr';
+  }
+}
+function language(key){
+  lang=key;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  document.title=word('title')+' | '+word('by');
+  el('language').setAttribute('aria-label',word('language'));
+  for(const e of document.querySelectorAll('[data-label]')) e.textContent=word(e.dataset.label);
+  for(const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed',String(b.dataset.lang===key));
+  el('site').href=site[key];el('study').href=study[key];el('paper').href=paper;
+  refresh();
+}
+function reset(){
+  el('model').value='gpt-4.1-2025-04-14';
+  el('order').value='0';el('cost').value='100';el('fee').value='10';
+  refresh();
+}
+for(const key of Object.keys(models)) el('model').add(new Option(key,key));
+orders.forEach((v,i)=>el('order').add(new Option(v.join(' → '),String(i))));
+for(const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click',()=>language(b.dataset.lang));
+for(const id of ['order','model','cost','fee']) el(id).addEventListener('input',refresh);
+el('reset').addEventListener('click',reset);
+reset();language('en');
+</script>
+</body></html>

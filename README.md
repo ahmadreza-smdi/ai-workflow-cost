@@ -52,6 +52,12 @@ In a fictional quote review, **Plan A costs $0.50 per accepted task**. Adding th
 
 **Still checking the report?** Confirming the 18-cent duplicate means A can tie B at worst. One more confirmed duplicate makes A cheaper in this example. [Compare your own totals and accepted task counts offline](https://a-samadi.com/tools/ai-duplicate-charges/#calculator) · [فارسی](https://a-samadi.com/fa/tools/ai-duplicate-charges/#calculator) · [العربية](https://a-samadi.com/ar/tools/ai-duplicate-charges/#calculator)
 
+## When should you check an AI result before paying for another attempt?
+
+At $1 per attempt and 10 cents per immediate check, a third check on 65 simulated tasks prevented five more attempts. **It cost $6.50 to avoid $5.** [Ahmadreza Samadi’s comparison](examples/instant-checks/README.md) shows when that decision reverses and how to calculate cost per successful AI task with your own four-run counts.
+
+[Change the prices offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/instant-checks-v1.0.0/Samadi-AI-Retry-Checks.html) · [بررسی فوری نتیجهٔ هوش مصنوعی](examples/instant-checks/README.fa.md) · [الفحص الفوري لنتيجة الذكاء الاصطناعي](examples/instant-checks/README.ar.md)
+
 ## Should an AI agent retry a failed task or hand it to a person?
 
 In a replay of 114 simulated telecom tasks, one retry saved $1 on average across the batch. It cost more in seven of twelve trial pairs. At the example prices, four seconds of checking per additional attempt used up the mean saving.
