@@ -1,0 +1,7 @@
+id,reference,primary,second,gap
+P3,return,payment,return,1.4
+P2,delivery,delivery,payment,0.2
+P5,payment,payment,payment,3.8
+P6,return,return,return,0.3
+P1,delivery,return,payment,1.1
+P4,return,delivery,delivery,0.1

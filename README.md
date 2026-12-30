@@ -66,6 +66,12 @@ If handoffs have different prices, [check which ten successful retries save mone
 
 For a quick estimate of what you have already spent, use the AI agent cost calculator in [English](https://a-samadi.com/tools/ai-agent-cost-calculator/) or [Persian](https://a-samadi.com/fa/tools/ai-agent-cost-calculator/). The [Arabic calculator](https://a-samadi.com/ar/tools/compare-ai-offers/) compares two offers. Count failed attempts and human review before adding any future costs.
 
+## Which support tickets should a person check?
+
+**Two queues of 351 requests had just 179 in common.** In a BANKING77 support ticket routing test, I compared model disagreement with a form of uncertainty sampling. Sending disagreements for human review left 393 first-model mismatches with the reference labels outside the queue. Checking the smallest score gaps left 388. With a different second classifier, the direction reversed.
+
+[Compare model disagreement with a small score gap](examples/disagreement/README.md) · [Try all six comparisons offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/review-queues-v1.0.0/Samadi-Review-Queues.html) · [فارسی](examples/disagreement/README.fa.md) · [العربية](examples/disagreement/README.ar.md)
+
 ## Can human review reverse an AI evaluation?
 
 **The same 25 reviewer mistakes can leave B ahead by 24 correct decisions or A ahead by one.** Two routing models would send 1,038 distinct BANKING77 requests for human review. Moving the errors between shared and exclusive handoffs changes the result. The human decisions are simulated. No staff were tested.

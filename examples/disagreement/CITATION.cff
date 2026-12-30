@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this analysis and credit the BANKING77 authors separately."
+title: "Which support tickets should a person check?"
+type: software
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+version: "1.0.0"
+date-released: "2026-12-30"
+url: "https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/review-queues-v1.0.0/examples/disagreement"
+repository-code: "https://github.com/ahmadreza-smdi/ai-workflow-cost"
