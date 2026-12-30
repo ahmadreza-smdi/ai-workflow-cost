@@ -106,6 +106,10 @@ Try the retest calculator in your browser. The counts stay on your device. [Engl
 
 [Download the offline calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/v0.3.0/Samadi-Retest.zip) · [See the calculations](examples/retest/METHOD.md) · [فارسی](examples/retest/fa.md) · [العربية](examples/retest/ar.md)
 
+## Can an AI support agent pass three tests and still fail the fourth?
+
+In the same simulated telecom tasks, GPT-4.1 passed three times on 26 of 114 tasks. **Four of those 26 failed the reserved test.** [Swap the last two checks](examples/fourth-run/) to see why the fraction changes. [Inspect all 48 comparisons](examples/fourth-run/fourth-run.csv) or try the [offline reader](examples/fourth-run/Fourth.html) with your own anonymous task IDs. This is a reanalysis of archived scores. It cannot predict customer error rates.
+
 ## Two AI workflows accept 80 invoices each. Are they the same 80?
 
 For the same 100 invoices, two workflows can each spend $50, accept 80 and cost **$0.625 per accepted result**. Yet they can disagree on **as many as 40 invoices**. Before switching, ask which invoices pass only your current process and what a delay on those would cost.

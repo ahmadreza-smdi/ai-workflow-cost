@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Ahmadreza Samadi"><title>What did the fourth test catch?</title><style>
+*{box-sizing:border-box}html{font:17px/1.65 Tahoma,Arial,sans-serif;background:#f1f8f8;color:#112f36}body{max-width:970px;margin:auto;padding:1.4rem clamp(.9rem,4vw,2.4rem) 2rem}header,nav,.choose{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}header{border-top:5px solid #006253;padding-top:1rem}h1{font-size:clamp(1.6rem,4.7vw,2.5rem);line-height:1.45;margin:1.25rem 0 .4rem}button,select,textarea{font:inherit;min-height:44px;background:white;color:inherit;padding:.45rem .68rem;border:1px solid #567979;border-radius:.6rem}button,select{cursor:pointer}button[aria-pressed=true],#swap{background:#005e51;color:white}button:hover{box-shadow:0 0 0 2px #377564}select,textarea{display:block;width:100%;margin-block:.35rem}label{display:block;font-weight:bold}label select{font-weight:normal}.choose{align-items:flex-end}.choose label{flex:1 1 11rem;min-width:0}.choose button{margin-bottom:.35rem}
+section{padding:clamp(.85rem,2.5vw,1.35rem);border:1px solid #c1d9d9;border-radius:1rem;background:white;margin-block:1rem}p{margin:.5rem 0 1rem}#local{border-top:1px solid #cbdcdb;padding:1rem 0}textarea{font:1rem/1.5 monospace}#error{color:#92200c;font-weight:bold}#error:empty{margin:0}#output{background:#123d43;color:white}#output p{font-size:1.05rem;margin-bottom:.5rem}#share{font-size:clamp(1.4rem,4vw,2.15rem);font-weight:bold;line-height:1.35;color:#a6f6d8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.8rem}dl{margin:1rem 0 .5rem}dl div{background:#f2fbf9;color:#112f36;border-radius:.68rem;padding:.7rem 1rem}dd{font-size:1.5rem;font-weight:bold;margin:0}dl div:nth-child(5){background:#ffe5c7}footer{font-size:.92rem;color:#364f55;margin-top:1.5rem}:focus-visible{outline:3px solid #9a1547;outline-offset:3px}#intro,#note,footer,dt{overflow-wrap:anywhere}
+</style></head>
+<body><header><strong data-t="name"></strong><nav aria-label="Language"><button lang="en">English</button><button lang="fa">فارسی</button><button lang="ar">العربية</button></nav></header>
+<main><h1 data-t="title"></h1><p id="intro" data-t="intro"></p>
+<section><label for="model" data-t="choose"></label><select id="model"></select><p id="note"></p>
+<div id="local" hidden><label for="sheet" data-t="paste"></label><p id="format" data-t="format"></p>
+<textarea id="sheet" dir="ltr" rows="7" aria-describedby="format error" autocomplete="off" spellcheck="false">task,trial_0,trial_1,trial_2,trial_3
+A,1,1,1,1
+B,1,1,0,1
+C,1,0,1,1
+D,1,0,1,0
+E,0,1,0,0
+F,0,0,0,0</textarea><button id="sample" data-t="sample"></button></div>
+<div class="choose"><label><span data-t="third"></span><select id="third"></select></label><label><span data-t="last"></span><select id="last"></select></label><button id="swap" data-t="swap"></button></div>
+<p role="alert" id="error"></p></section>
+<section id="output" aria-live="polite" aria-atomic="true"><div><span data-t="first"></span> · <bdi dir="ltr" id="first"></bdi></div><dl class="grid"><div><dt data-t="all"></dt><dd><bdi id="all"></bdi></dd></div><div><dt data-t="both"></dt><dd><bdi id="both"></bdi></dd></div><div><dt data-t="miss"></dt><dd><bdi id="miss"></bdi></dd></div><div><dt data-t="base"></dt><dd><bdi id="base"></bdi></dd></div><div><dt data-t="late"></dt><dd><bdi id="late"></bdi></dd></div><div><dt data-t="pass"></dt><dd><bdi id="pass"></bdi></dd></div></dl>
+<p data-t="share"></p><bdi id="share"></bdi></section>
+<p data-t="limit"></p></main><footer data-t="credit"></footer><noscript>Enable JavaScript to calculate offline.</noscript>
+<script id="inputs" type="application/json">{"words":{"en":{"digits":"0123456789","name":"Ahmadreza Samadi","title":"What did the fourth test catch?","intro":"Try swapping the last two tests. The same tasks pass twice. How many still look good after three tests?","choose":"Results to check","mine":"My sample or pasted rows","study":"Archived τ²-bench telecom simulations. Choose the recorded runs to inspect third and last. The numbers label runs, not dates.","local":"The example has six fictional tasks. You can replace it locally. Keep a separate list of planned IDs to check for omissions.","paste":"Four scores per task","format":"Keep the header. Use 1 for pass and 0 for fail. Up to 5,000 rows and 200,000 characters. Each unique, case-sensitive ID starts with a Latin letter or digit and may contain hyphens or underscores. Maximum 40 characters. Use anonymous IDs only.","sample":"Reset example","run":"Run","third":"Third test","last":"Final test","swap":"Swap the two tests","first":"First two runs","all":"Tasks","both":"Passed both","miss":"Then failed the third","base":"Passed all three","late":"Failed only at the last test","pass":"Passed all four","share":"Last failures among tasks that passed three times","none":"No task passed three times","error":"Check the header, ID format, repeated IDs and four binary scores on each line. Keep within the size limits.","limit":"Choose the check order before seeing results. These are repeated measurements. They cannot predict the next customer interaction.","credit":"Analysis by Ahmadreza Samadi with AI assistance. No independent review. Simulation source in README.md. Data stays in this tab."},"fa":{"digits":"۰۱۲۳۴۵۶۷۸۹","name":"احمدرضا صمدی","title":"آزمون چهارم چه خطاهایی را آشکار کرد؟","intro":"جای دو آزمون آخر را عوض کنید. مجموعهٔ کارهایی که دو بار قبول شدند ثابت است. چند کار از آزمون سوم هم می‌گذرند؟","choose":"نتایج مورد بررسی","mine":"نمونه یا داده‌های من","study":"شبیه‌سازی‌های مخابراتی τ²-bench. برای جایگاه سوم و آخر دو اجرا را انتخاب کنید. شماره‌ها شناسهٔ اجرا هستند و ترتیب زمانی را نشان نمی‌دهند.","local":"نمونه شش کار فرضی دارد. می‌توانید دادهٔ خودتان را جایگزین کنید. فهرست اولیهٔ شناسه‌ها را جدا نگه دارید تا حذف یک ردیف را تشخیص دهید.","paste":"چهار امتیاز برای هر کار","format":"سطر عنوان را حفظ کنید. ۱ برای موفقیت و ۰ برای شکست است. عددها را انگلیسی وارد کنید. حداکثر ۵۰۰۰ ردیف و ۲۰۰ هزار نویسه مجاز است. شناسهٔ هر کار باید یکتا و ناشناس باشد و با حرف انگلیسی یا رقم آغاز شود. خط تیره و زیرخط هم مجاز است. حداکثر طول ۴۰ نویسه است و بزرگی حروف اهمیت دارد.","sample":"بازگردانی نمونه","run":"اجرا","third":"آزمون سوم","last":"آزمون آخر","swap":"جابه‌جایی دو آزمون","first":"دو اجرای اول","all":"کل کارها","both":"موفق در هر دو","miss":"شکست در آزمون سوم پس از دو موفقیت","base":"موفق در هر سه","late":"شکست فقط در آزمون آخر","pass":"موفق در هر چهار آزمون","share":"سهم شکست در آزمون آخر از بین کارهایی که سه بار موفق بودند","none":"هیچ کاری سه بار موفق نبود","error":"عنوان، قالب و تکرار شناسه‌ها، چهار امتیاز صفر یا یک و اندازهٔ داده را بررسی کنید.","limit":"پیش از دیدن نتیجه، ترتیب آزمون را مشخص کنید. این‌ها اندازه‌گیری‌های تکراری‌اند و نتیجهٔ گفت‌وگوی بعدی با مشتری را پیش‌بینی نمی‌کنند.","credit":"تحلیل احمدرضا صمدی با کمک هوش مصنوعی و بدون بازبینی مستقل. منبع شبیه‌سازی در README.md آمده است. داده‌ها از این صفحه ارسال نمی‌شوند."},"ar":{"digits":"٠١٢٣٤٥٦٧٨٩","name":"أحمدرضا صمدي","title":"ما الذي كشفه الاختبار الرابع؟","intro":"بدّل ترتيب الاختبارين الأخيرين. المهام التي اجتازت الاختبارين الأولين هي نفسها. كم منها ينجح في الثالث أيضًا؟","choose":"النتائج المراد فحصها","mine":"مثال أو بياناتي","study":"محاكاة الاتصالات المؤرشفة في τ²-bench. اختر تشغيلًا للفحص الثالث وآخر للفحص الأخير. الأرقام تعرّف التشغيل ولا تمثّل تواريخ.","local":"يضمّ المثال ست مهام افتراضية. يمكنك استبداله محليًا. احتفظ بقائمة المعرّفات الأصلية للتحقق من المهام المحذوفة.","paste":"أربع نتائج لكل مهمة","format":"أبقِ سطر العنوان واستخدم 1 للنجاح و0 للإخفاق. الحد الأقصى ٥٠٠٠ صف و٢٠٠ ألف حرف. استخدم معرّفًا فريدًا مجهول الهوية يبدأ بحرف لاتيني أو رقم ويقبل الشرطة والشرطة السفلية. الحد ٤٠ حرفًا وحالة الأحرف مهمة.","sample":"إعادة المثال","run":"التشغيل","third":"الاختبار الثالث","last":"الاختبار الأخير","swap":"تبديل الاختبارين","first":"التشغيلان الأولان","all":"المهام","both":"نجحت في كليهما","miss":"ثم أخفقت في الثالث","base":"اجتازت الاختبارات الثلاثة","late":"أخفقت فقط في الاختبار الأخير","pass":"اجتازت الاختبارات الأربعة","share":"نسبة الإخفاق في الاختبار الأخير بين المهام التي نجحت ثلاث مرات","none":"لم تنجح أي مهمة ثلاث مرات","error":"تحقّق من العنوان وتنسيق المعرّفات وتكرارها والنتائج الأربع في كل سطر وحجم البيانات.","limit":"حدّد الترتيب قبل الاطلاع على النتائج. هذه قياسات متكررة ولا تتنبأ بنتيجة المحادثة التالية مع العميل.","credit":"تحليل أحمدرضا صمدي بمساعدة الذكاء الاصطناعي دون مراجعة مستقلة. مصدر المحاكاة في README.md. لا ترسل الأداة البيانات خارج هذه الصفحة."}},"source":{"claude-3-7-sonnet-20250219":{"0000":34,"0001":7,"0010":4,"0011":1,"0100":5,"0101":3,"0110":1,"0111":9,"1000":1,"1001":2,"1010":3,"1011":2,"1100":0,"1101":4,"1110":9,"1111":29},"gpt-4.1-2025-04-14":{"0000":57,"0001":3,"0010":3,"0011":2,"0100":3,"0101":1,"0110":1,"0111":2,"1000":5,"1001":1,"1010":3,"1011":3,"1100":1,"1101":3,"1110":4,"1111":22},"gpt-4.1-mini-2025-04-14":{"0000":36,"0001":4,"0010":7,"0011":3,"0100":3,"0101":2,"0110":3,"0111":7,"1000":4,"1001":3,"1010":5,"1011":4,"1100":2,"1101":6,"1110":5,"1111":20},"o4-mini-2025-04-16":{"0000":46,"0001":3,"0010":0,"0011":2,"0100":8,"0101":2,"0110":2,"0111":2,"1000":4,"1001":1,"1010":4,"1011":5,"1100":1,"1101":2,"1110":2,"1111":30}}}</script><script>"use strict";
+const $=id=>document.getElementById(id);
+const {words,source}=JSON.parse($("inputs").textContent);
+const names=Object.keys(source);
+function parseSheet(text){
+  if(text.length>200000)throw Error("size");
+  const lines=text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").replace(/\n$/,"").split("\n");
+  if(lines.shift()!=="task,trial_0,trial_1,trial_2,trial_3"||!lines.length||lines.length>5000)throw Error("form");
+  const seen=new Set(), map={};
+  for(const row of lines){
+    const cols=row.split(",");
+    const id=cols.shift();
+    if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(id)||seen.has(id)||cols.length!==4||!cols.every(x=>x==="0"||x==="1"))throw Error("form");
+    seen.add(id);
+    const k=cols.join("");
+    map[k]=(map[k]||0)+1;
+  }
+  return map;
+}
+function count(map,last,third){
+  const first=[0,1,2,3].filter(i=>i!==third&&i!==last);
+  let all=0,both=0,miss=0,late=0,pass=0;
+  for(const [mask,k]of Object.entries(map)){
+    all+=k;
+    if(!first.every(i=>mask[i]==="1"))continue;
+    both+=k;
+    if(mask[third]==="0")miss+=k;
+    else if(mask[last]==="0")late+=k;
+    else pass+=k;
+  }
+  return {all,both,miss,late,pass,base:pass+late,first};
+}
+let l=["fa","ar"].includes(location.hash.slice(1))?location.hash.slice(1):"en";
+let last=3,third=2;
+function optionLabels(){
+  const t=words[l];
+  $("model").options[4].textContent=t.mine;
+  $("last").replaceChildren(...[0,1,2,3].map(i=>new Option(t.run+" "+(i+1),i)));
+  $("third").replaceChildren(...[0,1,2,3].filter(i=>i!==last).map(i=>new Option(t.run+" "+(i+1),i)));
+  $("last").value=last;$("third").value=third;
+}
+function render(){
+  const t=words[l],own=$("model").value==="mine";
+  const digit=n=>String(n).replace(/\d/g,x=>t.digits[x]);
+  $("local").hidden=!own;
+  $("note").textContent=own?t.local:t.study;
+  $("output").hidden=true;$("error").textContent="";
+  for(const id of ["all","both","miss","late","base","pass","share","first"])$(id).textContent="";
+  let map;
+  try{map=own?parseSheet($("sheet").value):source[$("model").value];}
+  catch(e){$("error").textContent=t.error;$("sheet").setAttribute("aria-invalid","true");return;}
+  $("sheet").removeAttribute("aria-invalid");
+  const r=count(map,last,third);
+  for(const id of ["all","both","miss","late","base","pass"])$(id).textContent=digit(r[id]);
+  $("first").textContent=r.first.map(i=>digit(i+1)).join(" + ");
+  $("share").textContent=r.base?digit((100*r.late/r.base).toFixed(2))+"%":t.none;
+  $("output").hidden=false;
+}
+function language(k){
+  l=k;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==="en"?"ltr":"rtl";
+  document.title=words[l].title;
+  for(const a of document.querySelectorAll("[data-t]"))a.textContent=words[l][a.dataset.t];
+  for(const b of document.querySelectorAll("button[lang]"))b.setAttribute("aria-pressed",String(b.lang===l));
+  optionLabels();render();
+}
+$("model").replaceChildren(...names.map(name=>new Option(name,name)),new Option("", "mine"));
+$("model").value="gpt-4.1-2025-04-14";
+$("model").onchange=render;
+$("last").onchange=()=>{const old=last;last=Number($("last").value);if(third===last)third=old;optionLabels();render();};
+$("third").onchange=()=>{third=Number($("third").value);render();};
+$("swap").onclick=()=>{[last,third]=[third,last];optionLabels();render();};
+$("sheet").oninput=render;
+$("sample").onclick=()=>{$("sheet").value=$("sheet").defaultValue;render();};
+for(const b of document.querySelectorAll("button[lang]"))b.onclick=()=>language(b.lang);
+language(l);
+</script></body></html>
