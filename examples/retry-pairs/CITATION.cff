@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+message: "Cite this comparison and the original benchmark. Prices are illustrative."
+title: "Did AI retries save money? Match the task IDs first"
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+    website: "https://a-samadi.com/about.html"
+version: 1.0.0
+date-released: 2026-12-30
+url: "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/retry-pairs-v1.0.0"
+repository-code: "https://github.com/ahmadreza-smdi/ai-workflow-cost"
+license: MIT

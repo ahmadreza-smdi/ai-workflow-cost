@@ -2,6 +2,8 @@
 
 [Ahmadreza Samadi](https://a-samadi.com/about.html) · [AI agent retry cost calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-cost-v1.0.0/Samadi-AI-Retry-Cost.html) · [فارسی](examples/retry-cost/README.fa.md) · [العربية](examples/retry-cost/README.ar.md)
 
+**[Can a row mismatch turn an AI retry loss into a saving?](examples/retry-pairs/README.md)** In two simulated telecom trials, the same 114 tasks appeared in a different order. I found 7 recoveries by task ID and 22 by row. At illustrative prices that changes $16 extra to $104 of apparent savings. [Compare your own CSV files offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-pairs-v1.0.0/Samadi-Retry-Pairs.html) · [فارسی](examples/retry-pairs/README.fa.md) · [العربية](examples/retry-pairs/README.ar.md)
+
 **[Can an AI retry go to the wrong order without changing the total?](examples/retry-reconciliation/README.md)** In a fictional Excel workbook, moving a $6.10 retry left cost per accepted result at $9.20. The amount attributed to the rejected order rose from $2.10 to $8.20. [Check your workbook against a separate log offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-reconciliation-v1.0.0/Samadi-Retry-Reconciliation-1.0.zip) with Python 3.10+. [تطبیق هزینه‌ها در اکسل](examples/retry-reconciliation/README.fa.md) · [فحص تكلفة المحاولات في إكسل](examples/retry-reconciliation/README.ar.md)
 
 **[Can a $7.50 AI result cost more than an $8 manual job?](docs/unit-cost/README.md)** Yes. In a fictional batch, two teams each spend $75 on retries and recover ten requests. One pays $11 more than manual completion. The other saves $1.
