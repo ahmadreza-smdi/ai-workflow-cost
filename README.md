@@ -2,6 +2,10 @@
 
 [Ahmadreza Samadi](https://a-samadi.com/about.html) · [AI agent retry cost calculator](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-cost-v1.0.0/Samadi-AI-Retry-Cost.html) · [فارسی](examples/retry-cost/README.fa.md) · [العربية](examples/retry-cost/README.ar.md)
 
+**[Which AI cost studies use the same test data?](guide/README.md)** I checked 20 references in this project. Six analyses use the same 3,080 BANKING77 requests. Five use the same 114 simulated telecom tasks for the examples shown. In the GPT-4.1 replay, four failures after three passes were already among eight failures after two passes. Counting both would turn eight into twelve.
+
+[Compare two findings offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/cost-sources-v1.0.0/Samadi-AI-Cost-Guide.html) · [راهنمای ۲۰ منبع و داده‌های مشترک](guide/README.fa.md) · [دليل ٢٠ مرجعًا والبيانات المشتركة](guide/README.ar.md)
+
 **[Can a row mismatch turn an AI retry loss into a saving?](examples/retry-pairs/README.md)** In two simulated telecom trials, the same 114 tasks appeared in a different order. I found 7 recoveries by task ID and 22 by row. At illustrative prices that changes $16 extra to $104 of apparent savings. [Compare your own CSV files offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-pairs-v1.0.0/Samadi-Retry-Pairs.html) · [فارسی](examples/retry-pairs/README.fa.md) · [العربية](examples/retry-pairs/README.ar.md)
 
 **[Can an AI retry go to the wrong order without changing the total?](examples/retry-reconciliation/README.md)** In a fictional Excel workbook, moving a $6.10 retry left cost per accepted result at $9.20. The amount attributed to the rejected order rose from $2.10 to $8.20. [Check your workbook against a separate log offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-reconciliation-v1.0.0/Samadi-Retry-Reconciliation-1.0.zip) with Python 3.10+. [تطبیق هزینه‌ها در اکسل](examples/retry-reconciliation/README.fa.md) · [فحص تكلفة المحاولات في إكسل](examples/retry-reconciliation/README.ar.md)
@@ -269,9 +273,11 @@ Read each project's input rules and limits before use. Running one tool does not
 
 ## How to cite
 
-[Choose a source by business question](references/Sources.md) · [راهنمای ارجاع](references/Sources.fa.md) · [دليل المراجع](references/Sources.ar.md)
+[Find the exact evidence and cite one of 20 records](guide/README.md) · [RIS](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/cost-sources-v1.0.0/Samadi-AI-Cost-Sources.ris) · [BibTeX](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/cost-sources-v1.0.0/Samadi-AI-Cost-Sources.bib) · [CSL JSON](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/cost-sources-v1.0.0/Samadi-AI-Cost-Sources.csl.json)
 
-For a reference manager, download one collection of nine versioned records in [RIS](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-AI-Cost-References.ris), [BibTeX](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-AI-Cost-References.bib) or [CSL JSON](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-AI-Cost-References.csl.json). The guide identifies studies that use the same test cases.
+Earlier collection · [Choose a source by business question](references/Sources.md) · [راهنمای ارجاع](references/Sources.fa.md) · [دليل المراجع](references/Sources.ar.md)
+
+The earlier collection has nine of the 20 records. To avoid duplicates, import just one collection in a single format. Its original files are [RIS](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-AI-Cost-References.ris), [BibTeX](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-AI-Cost-References.bib) or [CSL JSON](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/retry-evidence-v1.0.0/Samadi-AI-Cost-References.csl.json). The guide identifies studies that use the same test cases.
 
 For the software, cite Samadi, Ahmadreza (2026). [AI workflow cost ledger, version 0.3.0](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/v0.3.0). GitHub.
 
