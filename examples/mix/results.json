@@ -1,0 +1,112 @@
+{
+  "test": {
+    "total_weight": 3080,
+    "old_score": "2461",
+    "new_score": "2446",
+    "margin": "-15",
+    "old_percent": 79.90259740259741,
+    "new_percent": 79.41558441558442,
+    "change_points": -0.487012987012987,
+    "higher": "old",
+    "share_moved_percent": 0.0
+  },
+  "training_mix": {
+    "total_weight": 10003,
+    "old_score": "41301/5",
+    "new_score": "65793/8",
+    "margin": "-1443/40",
+    "old_percent": 82.57722683195041,
+    "new_percent": 82.21658502449266,
+    "change_points": -0.3606418074577627,
+    "higher": "old",
+    "share_moved_percent": 10.096970908727382
+  },
+  "shift_40": {
+    "total_weight": 3080,
+    "old_score": "2455",
+    "new_score": "2450",
+    "margin": "-5",
+    "old_percent": 79.70779220779221,
+    "new_percent": 79.54545454545455,
+    "change_points": -0.16233766233766234,
+    "higher": "old",
+    "share_moved_percent": 1.2987012987012987
+  },
+  "shift_60": {
+    "total_weight": 3080,
+    "old_score": "2452",
+    "new_score": "2452",
+    "margin": "0",
+    "old_percent": 79.6103896103896,
+    "new_percent": 79.6103896103896,
+    "change_points": 0.0,
+    "higher": "tie",
+    "share_moved_percent": 1.948051948051948
+  },
+  "shift_61": {
+    "total_weight": 3080,
+    "old_score": "19615/8",
+    "new_score": "19617/8",
+    "margin": "1/4",
+    "old_percent": 79.60633116883118,
+    "new_percent": 79.61444805194805,
+    "change_points": 0.008116883116883116,
+    "higher": "new",
+    "share_moved_percent": 1.9805194805194806
+  },
+  "shift_64": {
+    "total_weight": 3080,
+    "old_score": "12257/5",
+    "new_score": "12262/5",
+    "margin": "1",
+    "old_percent": 79.5909090909091,
+    "new_percent": 79.62337662337663,
+    "change_points": 0.032467532467532464,
+    "higher": "new",
+    "share_moved_percent": 2.0779220779220777
+  },
+  "radius_4_min": {
+    "total_weight": 3080,
+    "old_score": "12311/5",
+    "new_score": "24343/10",
+    "margin": "-279/10",
+    "old_percent": 79.94155844155844,
+    "new_percent": 79.03571428571429,
+    "change_points": -0.9058441558441559,
+    "higher": "old",
+    "share_moved_percent": 4.935064935064935
+  },
+  "radius_4_max": {
+    "total_weight": 3080,
+    "old_score": "12292/5",
+    "new_score": "24563/10",
+    "margin": "-21/10",
+    "old_percent": 79.81818181818181,
+    "new_percent": 79.75,
+    "change_points": -0.06818181818181818,
+    "higher": "old",
+    "share_moved_percent": 4.935064935064935
+  },
+  "radius_5_min": {
+    "total_weight": 3080,
+    "old_score": "4925/2",
+    "new_score": "19451/8",
+    "margin": "-249/8",
+    "old_percent": 79.9512987012987,
+    "new_percent": 78.94074675324676,
+    "change_points": -1.010551948051948,
+    "higher": "old",
+    "share_moved_percent": 6.1688311688311686
+  },
+  "radius_5_max": {
+    "total_weight": 3080,
+    "old_score": "9831/4",
+    "new_score": "19671/8",
+    "margin": "9/8",
+    "old_percent": 79.79707792207792,
+    "new_percent": 79.8336038961039,
+    "change_points": 0.036525974025974024,
+    "higher": "new",
+    "share_moved_percent": 6.1688311688311686
+  }
+}

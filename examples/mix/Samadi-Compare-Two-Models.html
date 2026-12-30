@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Ahmadreza Samadi"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tUjn72+rJunQtpdOnIGAlE69Zo2mtO7BHqKVSzMWdDM=';style-src 'sha256-SjHHqLFg/cKKA+lw7iyu2bGT8d9PFgLv7nXlvDt5/+k=';base-uri 'none';form-action 'none'">
+<title>Compare two AI models | Ahmadreza Samadi</title><style>*{box-sizing:border-box}
+:root{color:#0e2a33;background:#f2f7f5;font:100%/1.58 Sora,"Helvetica Neue",Arial,sans-serif;--edge:#b5cbca;--ink:#0e2a33;--teal:#075965}
+:root[dir=rtl]{font-family:Vazirmatn,Tahoma,Arial,sans-serif;line-height:1.9}
+body{max-width:65rem;margin:auto;padding:clamp(.85rem,3vw,2rem);overflow-wrap:anywhere}
+header,nav,.choices,.quick,.fields{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+header{padding-block-end:1rem;border-block-end:1px solid var(--edge);justify-content:space-between}
+a{color:var(--teal);font-weight:680;text-underline-offset:.2em}
+header a{font-size:1.12rem}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:clamp(1.9rem,4vw,2.85rem);line-height:1.2;letter-spacing:-.03em;text-wrap:balance;margin-block-start:1.6rem}
+:root[dir=rtl] h1,:root[dir=rtl] h2{letter-spacing:normal;line-height:1.48}
+p{margin-block:.65rem;max-width:86ch}
+button, input{font:inherit;color:inherit;background:white;border:1px solid #618383;border-radius:.68rem;min-height:44px;padding:.44rem .82rem;max-width:100%;font-weight:600}
+button,summary,input[type=range]{cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:hover{box-shadow:0 0 0 1px var(--teal)}
+:focus-visible{outline:3px solid #094eb1;outline-offset:3px}
+h2,legend{font-size:1.16rem;font-weight:700;margin-block-start:.4rem}
+main{padding-block-end:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-block:1.2rem}
+fieldset,article{margin:0;border:1px solid var(--edge);background:white;min-width:0;padding:1rem;border-radius:1rem}
+fieldset{display:grid;gap:.55rem}
+label{display:flex;gap:.3rem;justify-content:space-between;align-items:center;flex-wrap:wrap}
+input{width:7.7rem;text-align:center;direction:ltr}
+[aria-invalid=true]{border:2px solid #912418}
+#err{color:#912418}
+strong{font-variant-numeric:tabular-nums;font-size:1.08rem;line-height:1.9;display:block}
+article:last-of-type{background:#d6f5eb}
+footer{padding-block:1rem;border-block-start:1px solid var(--edge)}
+</style></head>
+<body><header><a id="author" lang="en" href="https://a-samadi.com/about.html">Ahmadreza Samadi</a>
+<nav><button data-lang="en" lang="en">English</button><button data-lang="fa" lang="fa">فارسی</button><button data-lang="ar" lang="ar">العربية</button></nav></header>
+<main><h1 data-copy="title"></h1><p data-copy="intro"></p>
+<noscript>Enable JavaScript locally to calculate. برای محاسبه جاوااسکریپت را فعال کنید. فعّل جافاسكربت لإجراء الحسابات.</noscript>
+<section class="grid"><fieldset><legend data-copy="a"></legend><label><span data-copy="tested"></span><input id="n0" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err"></label><label><span data-copy="ca"></span><input id="n1" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err"></label><label><span data-copy="cb"></span><input id="n2" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err"></label><label><span data-copy="weight"></span><input id="n3" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err"></label></fieldset><fieldset><legend data-copy="b"></legend><label><span data-copy="tested"></span><input id="n4" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err"></label><label><span data-copy="ca"></span><input id="n5" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err"></label><label><span data-copy="cb"></span><input id="n6" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err"></label><label><span data-copy="weight"></span><input id="n7" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err"></label></fieldset></section>
+<button id="reset" data-copy="reset"></button><p hidden role="alert" id="err" data-copy="error"></p>
+<div aria-live="polite" aria-atomic="true"><div id="answer">
+<div class="grid"><article><h2 data-copy="balanced"></h2><strong id="equal"></strong></article>
+<article><h2 data-copy="queue"></h2><strong id="weighted"></strong></article></div>
+<h2 data-copy="ask"></h2><strong dir="auto" id="point"></strong></div></div><p data-copy="limits"></p></main>
+<footer><a id="guide" data-copy="guide" href="https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/routing-mix-v1.0.0/examples/mix/README.md"></a><p data-copy="privacy"></p></footer>
+<script>const copy={"en": {"title": "Compare two AI models on your own ticket mix", "intro": "Enter counts for two types of work. Both models must be tested on the same cases within each type. The starting example uses fictional delivery and return requests.", "a": "First type · e.g. delivery", "b": "Second type · e.g. returns", "tested": "Cases tested", "ca": "A correct", "cb": "B correct", "weight": "Expected volume", "balanced": "Equal share for each type", "queue": "Your expected volumes", "ask": "When would the models tie?", "point": "Share of the first type at a tie", "all": "Every mix is a tie.", "none": "No mix produces a tie.", "old": "A leads", "new": "B leads", "tie": "Tie", "reset": "Reset to example", "error": "Enter whole numbers from 0 to 999999. Both test sizes must be positive. Correct counts cannot exceed tests. At least one volume must be positive.", "limits": "Scores are weighted by volume. Comparisons use unrounded values, displayed rates use two decimals. A tie point of 2 / 3 means two thirds of requests belong to the first type. Treat differences cautiously with small samples.", "privacy": "This page runs locally and stores no inputs. Use totals only. The two links open online.", "guide": "Read the study", "pct": "%"}, "fa": {"title": "مقایسه دو مدل هوش مصنوعی با ترکیب درخواست‌های خودتان", "intro": "برای دو نوع کار، تعدادها را وارد کنید. در هر دسته، هر دو مدل باید روی نمونه‌های یکسان آزموده شوند. مثال اولیه دربارهٔ ارسال و مرجوعی کالا و کاملاً فرضی است.", "a": "دستهٔ اول، مثلاً ارسال کالا", "b": "دستهٔ دوم، مثلاً مرجوعی", "tested": "تعداد نمونهٔ آزمون", "ca": "پاسخ درست A", "cb": "پاسخ درست B", "weight": "تعداد مورد انتظار", "balanced": "اگر سهم دو دسته برابر باشد", "queue": "با تعدادهای مورد انتظار شما", "ask": "چه زمانی نتیجه مساوی می‌شود؟", "point": "سهم دستهٔ اول در نقطهٔ تساوی", "all": "با هر ترکیبی دو مدل مساوی‌اند.", "none": "با هیچ ترکیبی دو مدل مساوی نمی‌شوند.", "old": "مدل A جلوتر است", "new": "مدل B جلوتر است", "tie": "مساوی", "reset": "بازگشت به مثال", "error": "عدد صحیح بین ۰ تا ۹۹۹۹۹۹ وارد کنید. تعداد نمونه‌های هر آزمون باید مثبت باشد. تعداد پاسخ درست نباید از تعداد نمونه‌ها بیشتر باشد. دست‌کم یک تعداد مورد انتظار باید مثبت باشد.", "limits": "امتیاز هر دسته به اندازهٔ سهمش در کل درخواست‌ها وزن می‌گیرد. درصدها تا دو رقم اعشار نمایش داده می‌شوند. مقایسه قبل از گرد کردن انجام می‌شود. اگر نقطهٔ تساوی دو سوم باشد، یعنی با قرار گرفتن دو سوم درخواست‌ها در دستهٔ اول نتیجه مساوی می‌شود. دربارهٔ نمونه‌های کوچک با احتیاط تصمیم بگیرید.", "privacy": "محاسبه روی همین دستگاه انجام می‌شود و ورودی‌ها ذخیره نمی‌شوند. فقط تعدادها را وارد کنید. دو پیوند این صفحه به اینترنت نیاز دارند.", "guide": "مطالعه و روش کار", "pct": "٪"}, "ar": {"title": "مقارنة نموذجين للذكاء الاصطناعي حسب طلبات فريقك", "intro": "أدخل الأعداد لنوعين من العمل. اختبر النموذجين على الحالات نفسها داخل كل نوع. المثال الأولي افتراضي عن طلبات التوصيل والإرجاع.", "a": "النوع الأول، مثل التوصيل", "b": "النوع الثاني، مثل الإرجاع", "tested": "عدد حالات الاختبار", "ca": "إجابات A الصحيحة", "cb": "إجابات B الصحيحة", "weight": "العدد المتوقع", "balanced": "عند تساوي حصتي النوعين", "queue": "حسب الأعداد التي تتوقعها", "ask": "متى يتعادل النموذجان؟", "point": "حصة النوع الأول عند التعادل", "all": "يتعادلان مهما تغيرت الحصص.", "none": "لا توجد حصص تحقق التعادل.", "old": "يتقدم A", "new": "يتقدم B", "tie": "تعادل", "reset": "استعادة المثال", "error": "أدخل أعدادًا صحيحة بين 0 و999999. يجب أن يكون عدد حالات الاختبار موجبًا لكل نوع وألا تزيد الإجابات الصحيحة عليه. يجب أن يكون أحد العددين المتوقعين على الأقل موجبًا.", "limits": "يعتمد وزن كل نوع على حصته من إجمالي الطلبات. نقارن القيم قبل التقريب ونعرض منزلتين عشريتين. إذا كانت نقطة التعادل ثلثين، فيجب أن يشكل النوع الأول ثلثي الطلبات ليتساوى النموذجان. توخّ الحذر مع العينات الصغيرة.", "privacy": "تجري الحسابات على جهازك من دون حفظ المدخلات. استخدم الأعداد فقط. يحتاج الرابطان إلى الاتصال بالإنترنت.", "guide": "اقرأ الدراسة", "pct": "٪"}};const guideURL="https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/routing-mix-v1.0.0/examples/mix/README";
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="en";
+const preset=["100","95","85","800","100","70","90","200"];
+const inputs=[...document.querySelectorAll("input")];
+function natural(s) {
+  const clean=s.trim().replace(/[۰-۹٠-٩]/gu,c=>String(c.charCodeAt(0)%16));
+  return /^[0-9]{1,6}$/.test(clean)?Number(clean):NaN;
+}
+function integer(n){return n.toLocaleString(lang)}
+function frac(n,d){
+  if(d<0){n=-n;d=-d}
+  let a=n,b=d;
+  while(b){[a,b]=[b,a%b]}
+  return "\u2066"+integer(n/a)+" / "+integer(d/a)+"\u2069"
+}
+function update() {
+  const t=copy[lang], v=inputs.map(i=>natural(i.value));
+  const [m,a,b,x,n,c,d,y]=v;
+  const bad=v.map((z,i)=>!Number.isInteger(z)||(i%4===0&&z===0)||
+    (i%4===1||i%4===2?z>v[i-i%4]:false)||(i%4===3&&x+y===0));
+  inputs.forEach((f,i)=>f.setAttribute("aria-invalid",String(bad[i])));
+  $("answer").hidden=bad.some(Boolean);
+  $("err").hidden=!$("answer").hidden;
+  for(const id of ["equal","weighted","point"]) $(id).textContent="";
+  if($("answer").hidden)return;
+  // All operands are integers. BigInt preserves comparisons near equality.
+  const A=BigInt(a)*BigInt(n), B=BigInt(b)*BigInt(n);
+  const C=BigInt(c)*BigInt(m), D=BigInt(d)*BigInt(m);
+  const scale=BigInt(m)*BigInt(n);
+  const rate=(p,q)=>(Number(p)*100/Number(q)).toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2})+t.pct;
+  function show(first,second) {
+    const o=A*first+C*second, h=B*first+D*second, all=scale*(first+second);
+    const winner=o>h?t.old:(h>o?t.new:t.tie);
+    return winner+" · A "+rate(o,all)+" · B "+rate(h,all);
+  }
+  $("equal").textContent=show(1n,1n);
+  $("weighted").textContent=show(BigInt(x),BigInt(y));
+  const i=B-A,j=D-C;
+  $("point").textContent=(i===j&&i===0n)?t.all:
+      ((i>0n&&j>0n)||(i<0n&&j<0n))?t.none:
+      t.point+" "+frac(Number(-j),Number(i-j));
+}
+function selectLanguage(next) {
+  lang=next;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="en"?"ltr":"rtl";
+  document.title=copy[lang].title+" | Ahmadreza Samadi";
+  document.querySelectorAll("[data-copy]").forEach(el=>{el.textContent=copy[lang][el.dataset.copy]});
+  document.querySelectorAll("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));
+  $("author").href="https://a-samadi.com/"+(lang==="en"?"":lang+"/")+"about.html";
+  $("guide").href=guideURL+(lang==="en"?"":"."+lang)+".md";
+  update();
+}
+function reset(){
+  inputs.forEach((f,i)=>f.value=preset[i]);update();
+}
+inputs.forEach(f=>f.addEventListener("input",update));
+$("reset").addEventListener("click",reset);
+document.querySelectorAll("[data-lang]").forEach(el=>el.addEventListener("click",()=>selectLanguage(el.dataset.lang)));
+reset();
+selectLanguage(["fa","ar"].includes(navigator.language.slice(0,2))?navigator.language.slice(0,2):"en");
+</script></body></html>

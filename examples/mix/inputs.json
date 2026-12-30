@@ -1,0 +1,25 @@
+{
+  "dataset": "BANKING77",
+  "authors": "Casanueva, Temčinas, Gerz, Henderson & Vulić (2020)",
+  "paper": "https://aclanthology.org/2020.nlp4convai-1.5/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Paired model comparison followed by category reweighting. Derived counts only.",
+  "items": [
+    {
+      "name": "test.csv",
+      "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/test.csv",
+      "blob": "799687a8367359432985b8b13d85a2baf73f92dd",
+      "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+      "bytes": 239961
+    },
+    {
+      "name": "train.csv",
+      "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/train.csv",
+      "blob": "98e2543cf482d0dca7bfb175ebe35d98efad95be",
+      "sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+      "bytes": 839073
+    }
+  ],
+  "paired_by_label_sha256": "129110d25e108a03988a85ef370f2a13a9447eabd0fbddade99ab566eb7270df",
+  "weight_table_sha256": "88deeaa2cec754f2e21122c3e745b4a219b7fdd5a4d7ad2a9b8b9e2e11aad166"
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+type: software
+title: "How to compare two AI models on your own ticket mix"
+version: "1.0.0"
+message: "Cite this analysis and calculator alongside the original BANKING77 data and paper. See README.md."
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+    website: "https://a-samadi.com/about.html"
+keywords:
+  - AI evaluation
+  - model comparison
+  - customer support
+  - BANKING77
+url: "https://github.com/ahmadreza-smdi/ai-workflow-cost/tree/routing-mix-v1.0.0/examples/mix"
+date-released: 2026-12-30

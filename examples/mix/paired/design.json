@@ -1,0 +1,12 @@
+{
+  "local_record": "2026-12-22T11:34:42+03:30",
+  "version": "1.0",
+  "author": "Ahmadreza Samadi",
+  "question": "What would a change in routing accuracy hide about the requests that lose a correct decision?",
+  "prior": "The public split and baseline result (619 disagreements with the reference out of 3080) were known from an earlier study. This is a local design record made before computing the challenger, not a registered or blind test.",
+  "inputs": "Use all 10003 training and 3080 test rows in their published order, including duplicates. One reference per request. Keep the 77 labels. No tuning or substitutions.",
+  "model": "Use the earlier multinomial naive Bayes recipe with uniform priors, unit smoothing, lowercase [a-z0-9]+ tokens, ignoring features absent from training. Rank by summed log scores rounded to ten decimals with alphabetical ties. The single challenger adds an ordered bigram feature for every adjacent pair before dropping unseen features. One combined vocabulary, each occurrence counts once. Compare to the original unigrams.",
+  "outcomes": "Account for both correct, new only (gain), old only (loss), both wrong with different labels, both wrong with same label. Report all labels, every changed answer, whole-test results, exact train overlap by normalized word sequence and exclusions as sensitivity. No data rows distributed.",
+  "review": "Compare 308 uniform checks from the whole test with up to 308 uniform checks of changed predictions only. Compute exact chances that the sample difference has the full-test sign, ties or the opposite sign. Report worst-case bounds if only a subset is judged. Prefer the fixed split to any model selection. No claim about deployment.",
+  "limits": "Published labels measure agreement, not human harm. An agreement between the systems can hide two mistakes. The comparison says nothing about whether either system meets an accuracy target in production."
+}
