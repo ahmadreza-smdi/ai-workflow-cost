@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NQU8sgT0X2cOE+W6oFXhk0z3glfXnnKD5rB6giKVHJo='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Negative flips | Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#102f40;background:#f3f8f6;font:17px/1.58 system-ui,Tahoma,sans-serif}
+body{margin:auto;max-width:1120px;padding:24px}
+[hidden]{display:none!important}
+a{color:#005d59;text-underline-offset:.2em}
+header,nav,.options,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,footer{justify-content:space-between}
+header>a{font-weight:750;text-decoration:none}
+button,input{font:inherit;border:1px solid #6c888b;border-radius:10px;background:white;color:#113848;padding:8px 13px;min-height:44px}
+button{cursor:pointer;font-size:.94rem;font-weight:620}
+button[aria-pressed=true]{color:white;background:#085954;border-color:#085954}
+button:hover{box-shadow:0 0 0 2px #65b6ad}
+:focus-visible{outline:3px solid #b44e00;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.95rem,5vw,3.55rem);line-height:1.26;margin:30px 0 12px}
+h2{font-size:1.18rem;line-height:1.45;margin-bottom:12px}
+p{max-width:82ch}
+.intro{font-size:1.08rem}
+.start{margin:27px 0 21px}
+small,.hint,footer{font-size:.89rem;color:#395766}
+.hint{margin-top:12px}
+.box{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+.panel,.output,.ask{background:white;border:1px solid #cadbd7;border-radius:19px;padding:24px;min-width:0}
+.output{background:#0d3545;color:white;position:sticky;top:10px}
+.inputs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px 11px}
+.inputs label{display:flex;flex-direction:column;justify-content:space-between;grid-column:span 2;font-size:.9rem;font-weight:620}
+label.large{grid-column:span 3}
+input{display:block;width:100%;margin-top:6px;min-width:0;font-variant-numeric:tabular-nums}
+input[type=text]{font-size:1.07rem;direction:ltr}
+input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0;accent-color:#085954}
+.check{margin:15px 0 4px;display:flex;align-items:center;gap:10px;cursor:pointer}
+#lost{display:block;font-size:clamp(1.9rem,3.1vw,2.7rem);font-weight:760;line-height:1.3;color:#b9f4d0;margin-bottom:14px}
+#verdict{border-radius:11px;padding:13px;font-weight:700;background:#fff0c8;color:#593a09}
+[data-status=within] #verdict{background:#b9f4d0;color:#154238}
+[data-status=over] #verdict{background:#ffe3d7;color:#7a2c14}
+dl{margin-block:18px}
+dl>div{border-bottom:1px solid #47707d;padding:11px 0;display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+dd{font-weight:700;margin:0;font-size:1.12rem}
+bdi,dd{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+details{margin-top:20px;border-top:1px solid #c5d5cd;padding-top:14px}
+summary{font-weight:700;cursor:pointer}
+details .inputs{margin-top:16px}
+#range{font-size:.9rem;color:#d9ecf0}
+.ask{margin:22px 0;background:#e0f3eb}
+.ask p+p{margin-top:12px}
+footer{padding-bottom:18px}
+@media(max-width:820px){body{padding:16px}.box{grid-template-columns:1fr}.output{position:static}.panel,.output,.ask{padding:18px}h1{margin-top:21px}}
+@media(max-width:530px){.inputs{display:block}.inputs label{margin-bottom:13px;display:grid;align-items:center;grid-template-columns:1fr minmax(0,42%);gap:10px}input{margin-top:0;padding:7px}.options button{flex:1 1 43%}nav{gap:6px}nav button{padding-inline:10px}.panel,.output,.ask{padding:15px}}
+</style>
+<body>
+<header><a href="https://a-samadi.com/about.html" data-t="name"></a>
+<nav aria-label="Language"><button lang="en" data-lang="en">English</button><button lang="fa" data-lang="fa">فارسی</button><button lang="ar" data-lang="ar">العربية</button></nav></header>
+<main>
+<h1 data-t="head"></h1><p class="intro" data-t="intro"></p>
+<div class="start"><h2 data-t="choose"></h2>
+<div class="options"><button id="step0" data-t="step0"></button><button id="step1" data-t="step1"></button><button id="step2" data-t="step2"></button><button id="clear" data-t="clear"></button></div>
+<p class="hint" id="sourceTag"></p></div>
+<div class="box">
+<div class="panel">
+<div class="inputs"><label class="basic"><span data-t="batch"></span><input id="batch" type="text" inputmode="numeric" autocomplete="off"></label><label class="basic"><span data-t="old"></span><input id="old" type="text" inputmode="numeric" autocomplete="off"></label><label class="basic"><span data-t="next"></span><input id="next" type="text" inputmode="numeric" autocomplete="off"></label><label class="large"><span data-t="d"></span><input id="d" type="text" inputmode="numeric" autocomplete="off"></label><label class="large"><span data-t="w"></span><input id="w" type="text" inputmode="numeric" autocomplete="off"></label></div>
+<label class="check"><input type="checkbox" id="binary"><span data-t="binary"></span></label>
+<p class="hint" data-t="hint"></p>
+<details><summary data-t="further"></summary><div class="inputs"><label class="basic"><span data-t="budget"></span><input id="budget" type="text" inputmode="numeric" autocomplete="off"></label><label class="basic"><span data-t="fix"></span><input id="fix" type="text" inputmode="numeric" autocomplete="off"></label><label class="basic"><span data-t="loss"></span><input id="loss" type="text" inputmode="numeric" autocomplete="off"></label></div>
+<p class="hint" data-t="cash"></p></details>
+</div>
+<div class="output" aria-live="polite" aria-atomic="true">
+<p id="error" data-t="bad" hidden></p>
+<div id="answer">
+<h2 data-t="band"></h2>
+<bdi dir="ltr" id="lost"></bdi>
+<p id="verdict"></p>
+<dl><div><dt data-t="rate"></dt><dd id="share" dir="ltr"></dd></div><div><dt data-t="fixed"></dt><dd id="gain" dir="ltr"></dd></div><div><dt data-t="delta"></dt><dd id="net" dir="ltr"></dd></div><div><dt data-t="points"></dt><dd id="value" dir="ltr"></dd></div></dl>
+<p id="range" data-t="range"></p></div>
+</div></div>
+<div class="ask"><h2 data-t="ask"></h2><p data-t="question"></p><p data-t="why"></p></div>
+<noscript>This offline calculator needs JavaScript. See README.md for the calculation and command line.</noscript>
+</main>
+<footer><span data-t="aid"></span><a id="source" data-t="source"></a></footer>
+<script type="application/json" id="data">{"en": {"url": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/negative-flips-v1.0.0/examples/negative-flips/README.md", "lang": "English", "name": "Ahmadreza Samadi", "head": "What did the better score hide?", "intro": "A lost answer was right before the update and wrong afterwards. A fix is the reverse. Compare the same cases against the same answer key.", "choose": "Try the same support test with different evidence", "step0": "1 · Scores only", "step1": "2 · Add changes", "step2": "3 · Add wrong changes", "clear": "Use my counts", "sample": "BANKING77 · 3,080 English requests · Two simple classifiers. These figures describe a benchmark. Costs are illustrative.", "custom": "Your counts · Nothing is saved or sent by this tool.", "batch": "Same cases", "old": "Correct before", "next": "Correct after", "d": "Predicted label changed", "w": "Changed to a different wrong label", "binary": "Only two possible labels", "hint": "One correct label per case. Leave unknown change counts blank. A zero is a measured count. Use whole numbers up to 10,000,000.", "further": "Loss limit and illustrative values", "budget": "Maximum losses allowed", "fix": "Value per fix", "loss": "Cost per loss", "cash": "Values from 0 to 10,000 points each. Count only gains and losses. Ignore all other costs, including errors that stayed wrong.", "band": "Correct answers lost", "rate": "Losses as a share of all cases", "fixed": "Mistakes fixed", "delta": "Net change in correct answers", "points": "Net value in points", "within": "Every possible count meets the loss limit.", "over": "Even the smallest possible loss count exceeds the limit.", "unresolved": "The available counts cannot settle the loss limit.", "range": "The range covers possible counts in this batch under these assumptions. Rates are rounded. It does not predict future results.", "bad": "Check the counts. Complete the three scores and values. Counts must fit one batch. A wrong-to-wrong count requires total changes and cannot be positive with only two labels.", "ask": "What to ask the supplier", "question": "On the same cases, how often did the predicted label change? In how many of those changes were both labels wrong? Ask for the two correct totals and a check of the case IDs and answer key as well.", "why": "In the example, 351 labels changed. Subtract the 116 that stayed wrong. Of the 235 left, fixes exceeded losses by 15. That gives 125 fixes and 110 losses.", "source": "Study, sources and code", "aid": "Prepared with AI assistance. No independent review."}, "fa": {"url": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/negative-flips-v1.0.0/examples/negative-flips/README.fa.md", "lang": "فارسی", "name": "احمدرضا صمدی", "head": "امتیاز بهتر چه چیزی را پنهان کرد؟", "intro": "پاسخ ازدست‌رفته پاسخی است که قبلاً درست بود و بعد از تغییر مدل غلط شد. اصلاح یعنی برعکس این اتفاق. همان موارد را با همان کلید پاسخ مقایسه کنید.", "choose": "یک آزمون پشتیبانی با سه سطح اطلاعات", "step0": "۱ · فقط امتیازها", "step1": "۲ · تعداد تغییرها", "step2": "۳ · تغییرهای غلط به غلط", "clear": "ورود اعداد خودم", "sample": "آزمون BANKING77 با ۳٬۰۸۰ درخواست انگلیسی و دو مدل سادهٔ دسته‌بندی انجام شد. هزینه‌ها فرضی‌اند.", "custom": "اعداد شما · این ابزار چیزی ذخیره یا ارسال نمی‌کند.", "batch": "موارد مشترک", "old": "درست پیش از تغییر", "next": "درست پس از تغییر", "d": "برچسب پیش‌بینی‌شده تغییر کرد", "w": "برچسب غلط به برچسب غلط دیگری تغییر کرد", "binary": "فقط دو برچسب ممکن است", "hint": "هر مورد یک برچسب درست دارد. تعداد تغییرهای نامعلوم را خالی بگذارید. صفر یعنی تعداد را می‌دانید. عدد صحیح تا ۱۰٬۰۰۰٬۰۰۰ مجاز است.", "further": "سقف قابل قبول و ارزش‌های فرضی", "budget": "سقف پاسخ‌های ازدست‌رفته", "fix": "ارزش هر اصلاح", "loss": "هزینهٔ هر پاسخ ازدست‌رفته", "cash": "برای هر مورد از صفر تا ۱۰٬۰۰۰ امتیاز در نظر بگیرید. فقط اصلاح‌ها و پاسخ‌های ازدست‌رفته حساب می‌شوند. سایر هزینه‌ها از جمله پاسخ‌هایی که غلط مانده‌اند در محاسبه نیستند.", "band": "پاسخ‌های درست ازدست‌رفته", "rate": "سهم ازدست‌رفته از کل موارد", "fixed": "اشتباه‌های اصلاح‌شده", "delta": "تغییر خالص تعداد پاسخ‌های درست", "points": "ارزش خالص به امتیاز", "within": "همهٔ حالت‌ها در محدودهٔ مجازند.", "over": "حتی کمترین تعداد ممکن هم از سقف می‌گذرد.", "unresolved": "با این اطلاعات نمی‌توان دربارهٔ رعایت سقف نظر داد.", "range": "بازه، تعدادهای ممکن در همین مجموعه را با این فرض‌ها نشان می‌دهد. درصدها گرد شده‌اند. از این اعداد نمی‌توان نتیجهٔ آینده را پیش‌بینی کرد.", "bad": "اعداد را بررسی کنید. سه عدد اصلی و ارزش‌ها باید کامل باشند و همهٔ اعداد با یک مجموعه سازگار باشند. برای تغییر غلط به غلط، تعداد کل تغییرها لازم است. با دو برچسب، تعداد تغییر غلط به غلط همیشه صفر است.", "ask": "از فروشنده چه بپرسیم؟", "question": "در همان موارد، برچسب پیش‌بینی‌شده چند بار تغییر کرد؟ در چند مورد از این تغییرها هر دو برچسب غلط بودند؟ تعداد پاسخ‌های درست هر دو مدل و تأیید یکسان بودن شناسه‌ها و کلید پاسخ را هم بخواهید.", "why": "در مثال، ۳۵۱ برچسب تغییر کرد. ۱۱۶ موردی را که غلط ماندند کم کنید. از ۲۳۵ مورد باقی‌مانده، تعداد اصلاح‌ها ۱۵ تا بیشتر از پاسخ‌های ازدست‌رفته بود. پس ۱۲۵ اصلاح و ۱۱۰ پاسخ ازدست‌رفته داریم.", "source": "مطالعه، منابع و کد", "aid": "با کمک هوش مصنوعی آماده شده است. بازبینی مستقل انجام نشده است."}, "ar": {"url": "https://github.com/ahmadreza-smdi/ai-workflow-cost/blob/negative-flips-v1.0.0/examples/negative-flips/README.ar.md", "lang": "العربية", "name": "أحمدرضا صمدي", "head": "ما الذي أخفته الدرجة الأفضل؟", "intro": "الإجابة المفقودة كانت صحيحة قبل التحديث وأصبحت خاطئة بعده. التصحيح هو العكس. قارن الحالات نفسها بمفتاح الإجابة نفسه.", "choose": "جرّب اختبار الدعم نفسه بمعلومات مختلفة", "step0": "١ · الدرجتان فقط", "step1": "٢ · أضف التغييرات", "step2": "٣ · أضف التغييرات بين إجابتين خاطئتين", "clear": "أدخل أعدادي", "sample": "اختبار BANKING77 يضم ٣٬٠٨٠ طلبًا بالإنجليزية ونموذجين بسيطين للتصنيف. التكاليف افتراضية.", "custom": "أعدادك · الأداة لا تحفظ البيانات ولا ترسلها.", "batch": "الحالات نفسها", "old": "صحيحة قبل التحديث", "next": "صحيحة بعد التحديث", "d": "تغيّرت الفئة المتوقعة", "w": "تغيّرت من فئة خاطئة إلى أخرى خاطئة", "binary": "فئتان ممكنتان فقط", "hint": "لكل حالة فئة صحيحة واحدة. اترك أعداد التغييرات المجهولة فارغة. الصفر عدد معلوم. استخدم أعدادًا صحيحة حتى ١٠٬٠٠٠٬٠٠٠.", "further": "حد الخسائر وقيم افتراضية", "budget": "أقصى عدد مسموح بفقده", "fix": "قيمة كل تصحيح", "loss": "تكلفة كل إجابة مفقودة", "cash": "لكل منها قيمة من صفر إلى ١٠٬٠٠٠ نقطة. نحسب التصحيحات والإجابات المفقودة فقط. لا نحسب أي تكاليف أخرى بما فيها الإجابات التي بقيت خاطئة.", "band": "الإجابات الصحيحة المفقودة", "rate": "نسبة الفقد من جميع الحالات", "fixed": "أخطاء صُححت", "delta": "صافي التغيّر في عدد الإجابات الصحيحة", "points": "صافي القيمة بالنقاط", "within": "كل الاحتمالات ضمن حد الفقد.", "over": "حتى أقل عدد ممكن يتجاوز الحد.", "unresolved": "الأعداد المتاحة لا تحسم الالتزام بالحد.", "range": "يشمل النطاق الأعداد الممكنة في هذه الدفعة وفق هذه الفرضيات. النسب مقربة. لا يتنبأ بنتائج مستقبلية.", "bad": "راجع الأعداد. أكمل الأعداد الثلاثة الأساسية والقيم. يجب أن تتوافق مع دفعة واحدة. أَدخِل مجموع التغييرات عند إدخال التغييرات بين فئتين خاطئتين. لا يمكن أن تحدث مع فئتين فقط.", "ask": "ماذا نسأل المورّد؟", "question": "كم مرة تغيّرت الفئة المتوقعة في الحالات نفسها؟ في كم تغيير كانت الفئتان خاطئتين؟ اطلب عدد الإجابات الصحيحة لكل نموذج وتأكيد تطابق معرّفات الحالات ومفتاح الإجابة.", "why": "في المثال تغيّرت ٣٥١ فئة. اطرح منها ١١٦ بقيت خاطئة. في الحالات الـ٢٣٥ المتبقية زادت التصحيحات على الخسائر بمقدار ١٥. النتيجة ١٢٥ تصحيحًا و١١٠ إجابات مفقودة.", "source": "الدراسة والمصادر والشفرة", "aid": "أُعدّ بمساعدة الذكاء الاصطناعي ولم يخضع لمراجعة مستقلة."}}</script>
+<script>"use strict";
+const W=JSON.parse(document.getElementById("data").textContent);
+const e=id=>document.getElementById(id);
+let lang="en", example=2;
+const ids=["batch","old","next","d","w","budget","fix","loss"];
+const fixed=[3080,2446,2461,351,116,100,100,125];
+const read=id=>{
+ const raw=e(id).value.trim().replace(/[۰-۹٠-٩]/g,x=>String(x.charCodeAt(0)%16));
+ if(!raw&&["d","w"].includes(id))return null;
+ if(!/^[0-9]{1,8}$/.test(raw)||Number(raw)>(["fix","loss"].includes(id)?10000:10000000))throw Error();
+ return Number(raw);
+};
+const number=(n,dec=0)=>n.toLocaleString(lang==="ar"?"ar-EG":lang,{maximumFractionDigits:dec,minimumFractionDigits:dec});
+const band=(x,y,format=number)=>x===y?format(x):format(x)+" … "+format(y);
+function show(){
+ const words=W[lang];
+ e("sourceTag").textContent=example<0?words.custom:words.sample;
+ for(let i=0;i<3;i++)e("step"+i).setAttribute("aria-pressed",String(example===i));
+ let r;
+ try{
+  const [n,a,b,d,w,limit,p,c]=ids.map(read);
+  if(!n||a>n||b>n||d>n||(w!==null&&(d===null||w>d))||(e("binary").checked&&w))throw Error();
+  const delta=b-a;
+  let lo=Math.max(0,-delta),hi=Math.min(a,n-b);
+  if(d!==null){
+   lo=Math.max(lo,d+a-n); hi=Math.min(hi,Math.floor((d-delta)/2));
+   if(e("binary").checked||w!==null){
+    const value=(d-(w||0)-delta)/2;
+    if(!Number.isInteger(value)||value<lo||value>hi)throw Error();
+    lo=hi=value;
+   }
+  }
+  if(lo>hi)throw Error();
+  const v=[lo,hi].map(x=>(x+delta)*p-x*c);
+  const state=hi<=limit?"within":lo>limit?"over":"unresolved";
+  r={lo,hi,delta,n,v,state};
+ }catch{
+  e("error").textContent=ids.slice(0,5).every(id=>!e(id).value.trim())?words.hint:words.bad;
+  e("error").hidden=false;e("answer").hidden=true;
+  for(const key of ["lost","gain","value","net","verdict","share"])e(key).textContent="";
+  delete e("answer").dataset.status;
+  return;
+ }
+ e("error").hidden=true;e("answer").hidden=false;
+ const {lo,hi,delta,n,v,state}=r;
+ e("lost").textContent=band(lo,hi);
+ e("gain").textContent=band(lo+delta,hi+delta);
+ e("value").textContent=band(Math.min(...v),Math.max(...v));
+ e("net").textContent=(delta>0?"+":"")+number(delta);
+ e("share").textContent=band(lo,hi,x=>number(100*x/n,2)+"%");
+ e("answer").dataset.status=state;
+ e("verdict").textContent=words[state];
+}
+function translate(l){
+ lang=l;
+ document.documentElement.lang=l;
+ document.documentElement.dir=l==="en"?"ltr":"rtl";
+ document.title=W[l].head+" | "+W[l].name;
+ for(const tag of document.querySelectorAll("[data-t]"))tag.textContent=W[lang][tag.dataset.t];
+ for(const b of document.querySelectorAll("[data-lang]"))b.setAttribute("aria-pressed",String(b.dataset.lang===lang));
+ e("source").href=W[l].url;
+ show();
+}
+function loadStep(step){
+ example=step;
+ ids.forEach((id,i)=>e(id).value=(i<5&&(step===-1||i>2+step))?"":fixed[i]);
+ e("binary").checked=false;
+ show();
+}
+for(const button of document.querySelectorAll("[data-lang]"))button.onclick=()=>translate(button.dataset.lang);
+for(const id of [...ids,"binary"])e(id).oninput=()=>{example=-1;show()};
+for(let i=0;i<3;i++)e("step"+i).onclick=()=>loadStep(i);
+e("clear").onclick=()=>{loadStep(-1);e("batch").focus()};
+loadStep(2);
+translate("en");
+
+</script>
+</body></html>

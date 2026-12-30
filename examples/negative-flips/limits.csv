@@ -1,0 +1,11 @@
+sample,evidence,cases,old_correct,new_correct,loss_min,loss_max,fix_min,fix_max,value_min,value_max,allowance_status
+all,totals,3080,2446,2461,0,619,15,634,-13975,1500,unresolved
+all,by_topic,3080,2446,2461,57,557,72,572,-12425,75,unresolved
+all,changes,3080,2446,2461,0,168,15,183,-2700,1500,unresolved
+all,changes_by_topic,3080,2446,2461,59,147,74,162,-2175,25,unresolved
+all,matched,3080,2446,2461,110,110,125,125,-1250,-1250,over
+unique_wording,totals,3072,2439,2454,0,618,15,633,-13950,1500,unresolved
+unique_wording,by_topic,3072,2439,2454,57,556,72,571,-12400,75,unresolved
+unique_wording,changes,3072,2439,2454,0,168,15,183,-2700,1500,unresolved
+unique_wording,changes_by_topic,3072,2439,2454,59,147,74,162,-2175,25,unresolved
+unique_wording,matched,3072,2439,2454,110,110,125,125,-1250,-1250,over

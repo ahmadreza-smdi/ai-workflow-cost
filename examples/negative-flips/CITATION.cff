@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+message: "Exploratory BANKING77 replay. Cite Casanueva et al. (2020) for data and Yan et al. (2021) for negative flips."
+title: "How many correct answers can a better AI model lose?"
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+    website: https://a-samadi.com/about.html
+date-released: 2026-12-30
+url: https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/negative-flips-v1.0.0
+repository-code: https://github.com/ahmadreza-smdi/ai-workflow-cost
+version: "1.0.0"
+license: MIT

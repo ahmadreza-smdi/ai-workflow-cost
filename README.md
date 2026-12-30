@@ -82,6 +82,8 @@ For a quick estimate of what you have already spent, use the AI agent cost calcu
 
 ## How do you compare two AI models on support tickets?
 
+**[How many correct answers can a better AI model lose?](examples/negative-flips/README.md)** In my BANKING77 model comparison, the candidate got 15 more requests right overall. It fixed 125 mistakes and lost 110 previously correct answers. These losses are called negative flips. I used the same requests as the routing study below, with the switch reversed. [Calculate the negative flip rate offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/negative-flips-v1.0.0/Samadi-Negative-Flips.html) · [خطاهای تازهٔ مدل](examples/negative-flips/README.fa.md) · [أخطاء النموذج الجديدة](examples/negative-flips/README.ar.md)
+
 **[Which team pays for a misrouted ticket?](examples/misroutes/README.md)** In a BANKING77 support ticket routing test, A made 15 fewer errors overall. At five times the usual correction cost for one topic, the cheaper model depended on who fixed the error in 10 of 77 comparisons. The prices are hypothetical. [Try the misclassification cost calculator offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/misroutes-v1.0.0/Samadi-Routing-Errors.html) · [فارسی](examples/misroutes/README.fa.md) · [العربية](examples/misroutes/README.ar.md)
 
 In a fictional test, one model wins with equal numbers of delivery and return requests. The other wins when four out of five are about delivery. [Try your own mix offline](https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/download/routing-mix-v1.0.0/Samadi-Compare-Two-Models.html) · [BANKING77 model comparison](examples/mix/README.md)

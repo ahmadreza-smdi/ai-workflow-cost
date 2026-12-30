@@ -1,0 +1,6 @@
+id,truth,prediction
+X1,a,a
+X2,b,a
+X3,c,a
+X4,a,b
+X5,b,b

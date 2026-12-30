@@ -1,0 +1,26 @@
+[
+  {
+    "id": "samadi2026negativeflips",
+    "type": "software",
+    "title": "How many correct answers can a better AI model lose?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          30
+        ]
+      ]
+    },
+    "publisher": "GitHub",
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-workflow-cost/releases/tag/negative-flips-v1.0.0",
+    "note": "Exploratory BANKING77 replay. Cite Casanueva et al. (2020) for data and Yan et al. (2021) for negative flips."
+  }
+]
